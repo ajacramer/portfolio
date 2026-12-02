@@ -8,6 +8,7 @@ import base64, json, os, re, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pages import PAGES
 import menu
+import gridpass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = "--repo" in sys.argv
@@ -401,13 +402,13 @@ SERVICES = """<!DOCTYPE html>
 @@SCHEMA@@
 </script>
 <style>
-  :root{--head:"League Spartan",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--hand:"Caveat",cursive;
+  :root{--gutter:clamp(1.25rem,4vw,3rem);--head:"League Spartan",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--hand:"Caveat",cursive;
     --paper:#E7E3F1;--ink:#14132A;--navy:#201E43;--sun:#B69CFF;--teal:#508C9B;--blue:#134B70;--muted:#BFC6D6;--teal-light:#7FB5C2}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--ink);color:var(--paper);font-family:var(--body);line-height:1.6;font-size:17px}
   a{color:inherit}
   p,h1,h2,h3{text-wrap:pretty}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .wrap{max-width:76rem;margin:0 auto;padding:0 var(--gutter)}
   .skip{position:absolute;left:-999px;top:.5rem;background:var(--sun);color:var(--ink);padding:.5rem 1rem;border-radius:6px;font-weight:600}
   .skip:focus{left:.5rem;z-index:50}
   .site-top{position:sticky;top:0;z-index:100;background:rgba(32,30,67,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -423,20 +424,23 @@ SERVICES = """<!DOCTYPE html>
   h1{font-family:var(--head);font-weight:800;font-size:clamp(40px,5.4vw,64px);line-height:1.05;margin:12px 0 16px}
   h1 em{font-style:normal;color:var(--sun)}
   .intro{font-size:19px;max-width:40rem;margin-bottom:10px}
-  .local{font-weight:600;color:var(--teal-light);margin-bottom:34px}
+  /* subtext on the card grid: lede across the first two card columns, the local line in the third, first baselines shared */
+  @media (min-width:981px){.hub-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;align-items:baseline;margin-bottom:34px}
+    .hub-intro p{max-width:none;margin:0}.hub-intro .intro{grid-column:1/3;font-size:1.3rem;line-height:1.5}.hub-intro .local{grid-column:3}}
+  .local{font-weight:600;color:var(--teal-light);margin-bottom:34px;max-width:65ch}
   .group{padding:26px 0 30px;border-top:1px solid rgba(80,140,155,.3)}
   .group-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 40px;align-items:end;margin-bottom:20px}
   .group h2{font-family:var(--head);font-weight:800;font-size:clamp(28px,3.2vw,38px);line-height:1.05}
   .group-head p{color:var(--muted)}
-  .cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
   .cards a{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:8px;height:100%;min-height:240px;text-decoration:none;background:var(--navy);border-radius:16px;padding:22px;border-top:4px solid var(--teal);
     transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
   .cards a:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg,none) center/cover no-repeat;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
   .cards a:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(32,30,67,.25) 0%,rgba(32,30,67,.72) 50%,rgba(26,24,56,.93) 100%)}
   .cards li:nth-child(even) a{border-top-color:var(--sun)}
   .cards h3{font-family:var(--head);font-size:22px;line-height:1.15;text-shadow:0 1px 12px rgba(20,19,42,.7)}
-  .cards p{font-size:15px;color:#D8DCE8;text-shadow:0 1px 12px rgba(20,19,42,.7)}
-  .cards .go{margin-top:auto;font-family:var(--head);font-weight:700;font-size:12px;color:var(--sun)}
+  .cards p{font-size:16px;color:#D8DCE8;text-shadow:0 1px 12px rgba(20,19,42,.7)}
+  .cards .go{margin-top:auto;font-family:var(--head);font-weight:700;font-size:14px;color:var(--sun)}
   @media (hover:hover){.cards a:hover{transform:translateY(-4px);box-shadow:0 18px 34px -16px rgba(80,140,155,.6)}.cards a:hover:before{transform:scale(1.06)}}
   .btn{display:inline-block;background:var(--sun);color:var(--ink);font:700 1.05rem/1 var(--head);letter-spacing:.01em;padding:1.05rem 1.6rem .95rem;border-radius:999px;text-decoration:none;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
   @media (hover:hover){.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px -10px rgba(182,156,255,.75)}}
@@ -449,7 +453,9 @@ SERVICES = """<!DOCTYPE html>
   footer.site-foot small{color:var(--muted);font-size:.9rem}
   @@FSVC@@
   @media (max-width:760px){.group-head{grid-template-columns:1fr}}
-  @media (max-width:560px){.site-top .wrap{padding:0 16px}.site-top nav{gap:0}.site-top nav a{padding:.42rem .26rem;font-size:.8rem}.site-top .logo,.logo{font-size:14px}}
+  /* group heads on the card grid too: heading across two card columns, description in the third, last baselines shared */
+  @media (min-width:981px){.group-head{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;align-items:last baseline}.group-head h2{grid-column:1/3}.group-head p{grid-column:3;margin:0}}
+  @media (max-width:560px){.site-top nav{gap:0}.site-top nav a{padding:.42rem .26rem;font-size:.8rem}.site-top .logo,.logo{font-size:14px}}
   @@HOME@@
 </style>
 </head>
@@ -464,9 +470,11 @@ SERVICES = """<!DOCTYPE html>
 <main id="main" class="hub">
   <div class="wrap">
     <div class="label">Based in Downingtown, PA</div>
-    <h1>What can we make <em>together?</em></h1>
+    <h1 data-fit="40,150">What can we make <em>together?</em></h1>
+    <div class="hub-intro">
     <p class="intro">@@INTRO@@</p>
     <p class="local">Based in Downingtown, PA, and working with small businesses throughout Chester and Montgomery counties.</p>
+    </div>
 @@GROUPS@@
   </div>
 </main>
@@ -528,12 +536,12 @@ if __name__ == "__main__":
             if s2 != s:
                 open(f, "w", encoding="utf-8").write(s2)
         os.makedirs(os.path.join(site, "services"), exist_ok=True)
-        open(os.path.join(site, "services", "index.html"), "w", encoding="utf-8").write(menu.apply(build_services()))
+        open(os.path.join(site, "services", "index.html"), "w", encoding="utf-8").write(gridpass.apply(menu.apply(build_services())))
         print("built", os.path.join(site, "services", "index.html"))
         if os.path.exists(os.path.join(out, "index.html")):
             os.remove(os.path.join(out, "index.html"))
     for p in PAGES:
         fn = os.path.join(out, ("%s/index.html" % p["slug"]) if REPO else "web-design-%s.html" % p["slug"])
         os.makedirs(os.path.dirname(fn), exist_ok=True)
-        open(fn, "w", encoding="utf-8").write(menu.apply(build(p)))
+        open(fn, "w", encoding="utf-8").write(gridpass.apply(menu.apply(build(p))))
         print("built", fn)

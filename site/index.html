@@ -128,12 +128,12 @@ h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-.02em;margin:0}
 @keyframes jelly{0%{transform:scale(0,0)}30%{transform:scale(1.25,.75)}45%{transform:scale(.8,1.2)}60%{transform:scale(1.12,.9)}75%{transform:scale(.95,1.05)}100%{transform:none}}
 
 .w-peek{animation:peek 1.4s ease both;transform-origin:30% 100%}
-.w-peek::after{content:"?";font-size:.45em;position:absolute;right:-.45em;top:-.1em;opacity:0;animation:qm 1.4s ease .7s both;color:var(--teal)}
+.w-peek::after{content:"?";font-size:.45em;position:absolute;right:-.45em;top:-.1em;opacity:0;animation:qm 1.4s ease .7s both;color:var(--teal-text)}
 @keyframes peek{0%{clip-path:inset(100% 0 0 0);transform:translateY(40%)}45%{clip-path:inset(0);transform:none}65%{transform:rotate(-5deg)}85%{transform:rotate(-5deg)}100%{transform:none}}
 @keyframes qm{0%{opacity:0;transform:translateY(10px)}40%,100%{opacity:1;transform:none}}
 
 .w-paint .ch{animation:paint 1.2s ease both;animation-delay:calc(var(--i) * 70ms)}
-@keyframes paint{0%{color:var(--teal);opacity:0;transform:translateY(10px)}35%{color:var(--paper);opacity:1;transform:none}70%{color:var(--teal)}100%{color:var(--sun)}}
+@keyframes paint{0%{color:var(--teal-text);opacity:0;transform:translateY(10px)}35%{color:var(--paper);opacity:1;transform:none}70%{color:var(--teal-text)}100%{color:var(--sun)}}
 
 .w-write{animation:write 1.3s cubic-bezier(.5,0,.4,1) both}
 @keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -353,9 +353,9 @@ svg.fx{overflow:visible;inset:0;width:100%;height:100%}
 .hero h1{position:relative;z-index:1}
 .hero .hblock{position:relative;display:block}
 .hero .l1,.hero .l3{font:700 clamp(1rem,2.4vw,2.2rem)/1 'Space Mono',ui-monospace,monospace!important;letter-spacing:.02em;text-transform:uppercase;color:var(--paper);position:relative;z-index:3}
-.hero .l1{margin-left:9%;top:.32em}
-.hero .l3{margin-left:auto;margin-right:9%;top:-.32em}
-@media (max-width:700px){.hero .l1{margin-left:6%;top:.15em}.hero .l3{margin-right:4%;top:.55em}}
+.hero .l1{margin-left:var(--fpad,4%);top:.32em}
+.hero .l3{margin-left:auto;margin-right:calc(var(--fpad,4%) - .02em);top:-.32em}
+@media (max-width:700px){.hero .l1{top:.15em}.hero .l3{top:.55em}}
 .hero .hblock{padding:.4rem 0!important}
 .hero{padding-top:clamp(1.5rem,4vh,3rem)!important}
 .hero .lede{margin-top:clamp(1.25rem,2.6vw,2rem)!important}
@@ -464,7 +464,7 @@ svg.fx{overflow:visible;inset:0;width:100%;height:100%}
 .ahsky{position:absolute;inset:0;pointer-events:none;z-index:2}
 .ahsky i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--paper);animation:ahtw 3s ease-in-out infinite}
 @keyframes ahtw{50%{opacity:.15}}
-.ahsky .shoot{width:6rem;height:2px;background:linear-gradient(90deg,transparent,rgba(182,156,255,.7) 60%,#fff);opacity:0}
+.ahsky .shoot{width:6rem;height:2px;background:linear-gradient(90deg,transparent,rgba(182,156,255,.7) 60%,var(--paper));opacity:0}
 .ah2 h3{font:800 clamp(1.8rem,3vw,2.6rem)/1 var(--head);letter-spacing:-.03em;margin:0}
 .ah2 .ahtx>p{margin:.4rem 0 0;color:var(--muted);max-width:30rem}
 .ahtags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.1rem}.ahtags span{padding:.45rem .85rem;border-radius:99px;box-shadow:inset 0 0 0 1.5px rgba(191,198,214,.35);font:600 .85rem/1 var(--body)}
@@ -487,7 +487,7 @@ svg.fx{overflow:visible;inset:0;width:100%;height:100%}
 .ecl.eclipse .corona{animation:ahspin 10s linear infinite,ahcor 11s ease-in-out 1}
 .ecl .halo{inset:-.2rem;box-shadow:0 0 0 2px rgba(231,227,241,.6);opacity:0}
 .ecl.eclipse .halo{animation:ahcor 11s ease-in-out 1}
-.ecl .gem{inset:auto;right:-.2rem;top:1.5rem;width:2.2rem;height:2.2rem;background:#fff;box-shadow:0 0 14px 6px #fff,0 0 40px 16px var(--sun);opacity:0}
+.ecl .gem{inset:auto;right:-.2rem;top:1.5rem;width:2.2rem;height:2.2rem;background:var(--paper);box-shadow:0 0 14px 6px var(--paper),0 0 40px 16px var(--sun);opacity:0}
 .ecl.eclipse .gem{animation:ahgem 11s ease-in-out 1}
 @keyframes ahspin{to{transform:rotate(360deg)}}
 @keyframes ahdisc{0%,6%{transform:translateX(-110%)}32%,70%{transform:translateX(0)}94%,100%{transform:translateX(110%)}}
@@ -517,7 +517,7 @@ html,body{overflow-x:clip}
 @keyframes ahbreathe{0%,100%{box-shadow:0 0 34px rgba(182,156,255,.42)}50%{box-shadow:0 0 54px 4px rgba(182,156,255,.62)}}
 .ecl .mn::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:1;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.28) 48%,transparent 60%);background-size:250% 100%;background-position:120% 0;mix-blend-mode:screen;animation:ahshine 7s ease-in-out infinite}
 @keyframes ahshine{0%,55%{background-position:120% 0}85%,100%{background-position:-30% 0}}
-.ecl .tw{position:absolute;width:.7rem;height:.7rem;z-index:2;pointer-events:none;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:ahtwk 4s ease-in-out infinite}
+.ecl .tw{position:absolute;width:.7rem;height:.7rem;z-index:2;pointer-events:none;background:var(--paper);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:ahtwk 4s ease-in-out infinite}
 @keyframes ahtwk{0%,70%,100%{opacity:0;transform:scale(.3)}80%{opacity:1;transform:scale(1) rotate(45deg)}}
 .wolf{position:absolute;left:4%;bottom:-22%;width:52%;-webkit-mask:linear-gradient(#000 62%,transparent 96%);mask:linear-gradient(#000 62%,transparent 96%);z-index:3;pointer-events:none;overflow:visible;transform:translateY(40%);opacity:0}
 
@@ -690,11 +690,15 @@ footer .fsvc a:hover{color:var(--sun)}
 footer .fsvc .fsvc-h{font:700 .72rem/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:#62A0AF}
 
 /* mobile menu */
-.menu-btn{display:none}
+.menu-btn,.menu-cta{display:none}
+html.menu-lock{overflow:hidden}
 @media (max-width:640px){
   header.top .wrap,header.site-top .wrap{position:relative}
-  .menu-btn{display:grid;place-content:center;gap:5px;width:44px;height:44px;margin-right:-8px;border:0;border-radius:12px;background:transparent;color:var(--paper);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .menu-btn{display:inline-flex;align-items:center;gap:.5rem;height:44px;padding:0 .7rem;margin-right:-.7rem;border:0;border-radius:12px;background:transparent;color:var(--paper);font:700 1rem/1 var(--head);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .menu-btn .bars{display:grid;gap:5px}
   .menu-btn span{display:block;width:22px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
+  .menu-cta{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;margin-right:.35rem;padding:0 1.05rem;border-radius:999px;background:var(--sun);color:var(--ink)!important;font:700 .95rem/1 var(--head);text-decoration:none;white-space:nowrap}
+  .menu-open .menu-cta{visibility:hidden}
   .menu-btn:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
   .menu-open .menu-btn span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
   .menu-open .menu-btn span:nth-child(2){opacity:0}
@@ -705,8 +709,9 @@ footer .fsvc .fsvc-h{font:700 .72rem/1 var(--head);letter-spacing:.14em;text-tra
     visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
   .menu-open nav#main-nav{visibility:visible!important;opacity:1!important;transform:none!important;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1)!important}
   header.top nav#main-nav a,header.site-top nav#main-nav a{font:700 1.35rem/1 var(--head)!important;padding:.85rem .9rem!important;border-radius:14px}
-  header.top nav#main-nav a[aria-current],header.site-top nav#main-nav a[aria-current]{background:var(--blue);color:var(--sun)}
+  header.top nav#main-nav a[aria-current],header.site-top nav#main-nav a[aria-current]{background:var(--blue);color:var(--paper)}
 }
+@media (max-width:380px){.menu-btn .menu-tx{display:none}.menu-btn{padding:0 .55rem;margin-right:-.55rem}.menu-cta{padding:0 .85rem}}
 @media (max-width:640px) and (prefers-reduced-motion:reduce){.menu-btn span,nav#main-nav{transition:none!important}}
 
 /* images carry their real size (no layout jump while loading); CSS still controls display size */
@@ -832,13 +837,65 @@ footer .fsvc .fsvc-h{font:700 .72rem/1 var(--head);letter-spacing:.14em;text-tra
  ]
 }
 </script>
+<style id="gridpass">
+/* grid pass: fitted headings and tracked subtext */
+[data-fit] .fw,[data-fit] .fsp{display:inline;line-height:.94;letter-spacing:var(--fls,0)}
+[data-fit]{min-width:0}
+[data-fit].fit-on{white-space:nowrap!important;font-size:0!important}
+[data-track].trk-on{white-space:nowrap}
+/* tap areas: at least 44px tall without moving anything */
+.logo,.back,.seg,.m-toggle button,.reelbtn{position:relative}
+.logo::after,.back::after,.seg::after,.m-toggle button::after,.vbtn::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+@media (max-width:640px){footer nav a,footer .fsvc a{display:inline-block;padding:.7rem 0}footer .fsvc{row-gap:0!important}}
+.reelbtn::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+/* current page in the main nav: paper on blue passes AA (lilac on blue did not) */
+#main-nav a[aria-current="page"]{color:var(--paper)}
+:root{--teal-text:#62A0AF}
+/* on teal-tinted and blue panels the label tint goes one step lighter */
+.story,.smlist2,.skcap,.pcard .step{--teal-text:#8FC3CF}
+.ppath .strip span{color:rgba(191,198,214,.78)}
+/* body copy at least 16px, readable measure */
+li.rise>div>p,.scard .sd,ol.pipe>li>p,ol.insights>li>p,.box li,.smtext .smtip,.tw p,ol.pr4 li p,ul.mrules li p,ul.why4 li p,figure.rise>figcaption{font-size:1rem!important}
+.box li{line-height:1.5}
+.mtip,.tc{font-size:.875rem}
+.pcard .src{font-size:.875rem;line-height:1.5}
+.sec-head>p,.sec-head>p.tip,.wrap>.rise>p{max-width:65ch}
+/* small teal and lilac text on blue/navy: lighter tints of the same colors so they pass AA */
+.dd2 .lbl[style*="--sun"]{color:#CDBDFF!important}
+.dd2 .note{color:#CDBDFF}
+.pcard .step small{color:#8FC3CF}
+/* range sliders: bigger hit area */
+input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-box}
+
+/* Work sits first now; its heading gets the full width so it can be fitted on one line */
+.work .sec-head{grid-template-columns:minmax(0,1fr)}
+.sec-head h2[data-fit],.contact h2[data-fit]{max-width:none}
+.about h2[data-fit]{max-width:34rem} /* same measure as the About paragraphs, so the stack ends on their edge */
+/* service links: arrow follows the last word instead of floating at the card edge; taller tap area */
+.svc-links li{padding:.3rem 0}
+.svc-links a{display:inline;padding:.65rem 0;line-height:1.45;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.svc-links a:after{display:inline-block;margin-left:.45rem}
+/* subtext on the card grid: lede across the first two card columns, the local line in the third, first baselines shared */
+@media (min-width:981px){
+  .svc-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1rem;align-items:baseline}
+  .svc .sec-head .svc-intro p{max-width:none;margin:0}
+  .svc-intro>p:first-child{grid-column:1/3;font-size:1.3rem;line-height:1.5}
+  .svc-intro .svc-local{grid-column:3}
+  .svc-intro .svc-local .br-d{display:none}
+}
+/* service cards: three equal columns on the grid, headings/copy/links on shared rows */
+@media (min-width:981px){
+  .svc-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto 1fr}
+  .svc-card{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:.7rem;align-content:start}
+}
+</style>
 </head>
 <body data-pat="micro">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Aja Cramer, home">Aja Cramer<i aria-hidden="true"></i></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><i class="bars" aria-hidden="true"><span></span><span></span><span></span></i><b class="menu-tx" aria-hidden="true">Menu</b></button>
     <nav aria-label="Main" id="main-nav">
       <a href="#work">Work</a>
       <a href="/services/">Services</a>
@@ -885,10 +942,28 @@ footer .fsvc .fsvc-h{font:700 .72rem/1 var(--head);letter-spacing:.14em;text-tra
     </div>
   </section>
 
+  <section class="sec work" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="work-h" data-fit="40,170">A few things I've <span class="spot">made.</span></h2>
+      </div>
+      <ol class="projects" id="projects" style="display:none" aria-hidden="true"></ol>
+<ol class="deck wk"><li class="dk" style="--i:0"><a href="vftcb-membership.html">
+  <div class="dkt"><span class="dkk">Web design · 2026</span><h3>Valley Forge Tourism Membership Journey</h3><p>A connected membership experience for a tourism board, from the first pitch through sign-up, onboarding, and renewal.</p><ul class="wtags"><li>Web design</li><li>UI/UX</li><li>Front-end build</li></ul><span class="wgo">Open the case study</span></div>
+  <div class="dkm"><div class="dm k-vftcb" aria-hidden="true"><i class="dmg"></i><div class="dmx sheet" style="--x:14%;--y:-2%;--w:28%;--r:5deg;--d:3"><img width="380" height="492" src="images/deck/onesheet/page2-sm.webp" srcset="images/deck/onesheet/page2-xs.webp 220w, images/deck/onesheet/page2-sm.webp 380w" sizes="(max-width:619px) 22vw, 170px" decoding="async" alt="" loading="lazy"></div><div class="dmx sheet" style="--x:0%;--y:4%;--w:30%;--r:-8deg;--d:2"><img width="480" height="621" src="images/deck/onesheet/page1-sm.webp" srcset="images/deck/onesheet/page1-xs.webp 240w, images/deck/onesheet/page1-sm.webp 480w" sizes="(max-width:619px) 23vw, 185px" decoding="async" alt="" loading="lazy"></div><div class="dml" style="--d:1"><div class="lid"><video muted loop playsinline preload="none" poster="images/vftcb/rec/reel-hub-sm.webp" data-poster-lg="images/vftcb/rec/reel-hub.webp"><source src="images/vftcb/rec/reel-hub.mp4" type="video/mp4"></video></div><div class="base"></div></div><div class="dmp" style="--d:5"><video muted loop playsinline preload="none" poster="images/deck/reel-phone-sm.webp" data-poster-lg="images/deck/reel-phone.webp"><source src="images/deck/reel-phone.mp4?v=2" type="video/mp4"></video></div><i class="dms" style="--sx:88%;--sy:8%"></i><i class="dms b" style="--sx:4%;--sy:78%"></i></div><span class="wnote dkno"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M32 22 C 20 22, 8 16, 5 4"/><path d="M1 10 L 5 2 L 11 9"/></svg><span>Built around the work I do every day.</span></span></div></a></li><li class="dk" style="--i:1"><a href="freedom-from-hunger.html">
+  <div class="dkt"><span class="dkk">Web design · 2025</span><h3>Freedom From Hunger Microsite</h3><p>A campaign microsite that helps neighbors and local businesses take part in an annual food drive.</p><ul class="wtags"><li>Web design</li><li>UX research</li><li>HTML, CSS, JS</li></ul><span class="wgo">Open the case study</span></div>
+  <div class="dkm"><div class="dm k-ffh" aria-hidden="true"><i class="dmg"></i><div class="dmx card" style="--x:-5%;--y:-3%;--w:34%;--r:-7deg;--d:2"><img width="480" height="252" src="images/ffh/sharecard-sm.webp" srcset="images/ffh/sharecard-xs.webp 260w, images/ffh/sharecard-sm.webp 480w" sizes="(max-width:619px) 28vw, 225px" decoding="async" alt="" loading="lazy"></div><div class="dml" style="--d:1"><div class="lid"><video muted loop playsinline preload="none" poster="images/ffh/rec/reel-sm.webp" data-poster-lg="images/ffh/rec/reel.webp"><source src="images/ffh/rec/reel.mp4" type="video/mp4"></video></div><div class="base"></div></div><div class="dmp" style="--d:5"><video muted loop playsinline preload="none" poster="images/ffh/rec/mobile-sm.webp" data-poster-lg="images/ffh/rec/mobile.webp"><source src="images/ffh/rec/mobile.mp4" type="video/mp4"></video></div><i class="dms" style="--sx:88%;--sy:8%"></i><i class="dms b" style="--sx:4%;--sy:78%"></i></div><span class="wnote dkno"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M32 22 C 20 22, 8 16, 5 4"/><path d="M1 10 L 5 2 L 11 9"/></svg><span>My first design for a real campaign!</span></span></div></a></li><li class="dk" style="--i:2"><a href="last-chance-getaways.html">
+  <div class="dkt"><span class="dkk">Interactive · 2024</span><h3>Last Chance Getaways</h3><p>A luxury travel site with a catch. The more you browse, the more the climate crisis shows through.</p><ul class="wtags"><li>Interactive</li><li>Concept</li><li>Storytelling</li></ul><span class="wgo">Open the case study</span></div>
+  <div class="dkm"><div class="dm k-lcg" aria-hidden="true"><i class="dmg"></i><div class="dmx post" style="--x:62%;--y:52%;--w:38%;--r:6deg;--d:4"><span class="pw"><img width="480" height="269" src="images/lcg/venice-before-sm.webp" srcset="images/lcg/venice-before-xs.webp 260w, images/lcg/venice-before-sm.webp 480w" sizes="(max-width:619px) 26vw, 210px" decoding="async" alt="" loading="lazy"><img width="480" height="269" class="aft" src="images/lcg/venice-after-sm.webp" srcset="images/lcg/venice-after-xs.webp 260w, images/lcg/venice-after-sm.webp 480w" sizes="(max-width:619px) 26vw, 210px" decoding="async" alt="" loading="lazy"></span><span class="pc">Wish you were here</span></div><div class="dml" style="--d:1"><div class="lid"><video muted loop playsinline preload="none" poster="images/lcg/rec/reel-sm.webp" data-poster-lg="images/lcg/rec/reel.webp"><source src="images/lcg/rec/reel.mp4" type="video/mp4"></video></div><div class="base"></div></div><i class="dms" style="--sx:88%;--sy:8%"></i><i class="dms b" style="--sx:4%;--sy:78%"></i></div><span class="wnote dkno"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M32 22 C 20 22, 8 16, 5 4"/><path d="M1 10 L 5 2 L 11 9"/></svg><span>My experiment in interactive satire.</span></span></div></a></li><li class="dk" style="--i:3"><a href="beyond-barriers.html">
+  <div class="dkt"><span class="dkk">UI/UX · 2024</span><h3>Beyond Barriers</h3><p>An adaptive fitness app concept designed around different abilities, needs, and ways to move.</p><ul class="wtags"><li>UI/UX</li><li>Accessibility</li><li>Group project</li></ul><span class="wgo">Open the case study</span></div>
+  <div class="dkm"><div class="dm k-bb" aria-hidden="true"><i class="dmg"></i><div class="dml" style="--d:1"><div class="lid"><video muted loop playsinline preload="none" poster="images/bb/rec/reel-sm.webp" data-poster-lg="images/bb/rec/reel.webp"><source src="images/bb/rec/reel.mp4" type="video/mp4"></video></div><div class="base"></div></div><div class="dmp cyc" style="--d:5"><img width="320" height="687" src="images/bb/bb-home-sm.webp" srcset="images/bb/bb-home-xs.webp 160w, images/bb/bb-home-sm.webp 320w" sizes="(max-width:619px) 17vw, 135px" decoding="async" alt="" loading="lazy" style="--n:0"><img width="320" height="687" src="images/bb/bb-workout-sm.webp" srcset="images/bb/bb-workout-xs.webp 160w, images/bb/bb-workout-sm.webp 320w" sizes="(max-width:619px) 17vw, 135px" decoding="async" alt="" loading="lazy" style="--n:1"><img width="320" height="687" src="images/bb/bb-voice-sm.webp" srcset="images/bb/bb-voice-xs.webp 160w, images/bb/bb-voice-sm.webp 320w" sizes="(max-width:619px) 17vw, 135px" decoding="async" alt="" loading="lazy" style="--n:2"><img width="320" height="687" src="images/bb/bb-login-sm.webp" srcset="images/bb/bb-login-xs.webp 160w, images/bb/bb-login-sm.webp 320w" sizes="(max-width:619px) 17vw, 135px" decoding="async" alt="" loading="lazy" style="--n:3"></div><i class="dms" style="--sx:88%;--sy:8%"></i><i class="dms b" style="--sx:4%;--sy:78%"></i></div><span class="wnote dkno"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M32 22 C 20 22, 8 16, 5 4"/><path d="M1 10 L 5 2 L 11 9"/></svg><span>An academic experiment in UI/UX<br>centered around usability</span></span></div></a></li></ol>
+    </div>
+  </section>
+
   <section class="sec svc" id="services" aria-labelledby="svc-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="svc-h">What can we<br> <span class="svc-nw">make <span class="spot">together?</span></span></h2>
+        <h2 id="svc-h" data-fit="40,170">What can we<br> <span class="svc-nw">make <span class="spot">together?</span></span></h2>
         <div class="svc-intro">
           <p>I design websites, interactive presentations and digital graphics for businesses that want something more thoughtful, useful and unmistakably their&nbsp;own.</p>
           <p class="svc-local">Based in Downingtown, PA, and working with small businesses throughout<br class="br-d"> Chester and Montgomery&nbsp;counties.</p>
@@ -922,24 +997,6 @@ footer .fsvc .fsvc-h{font:700 .72rem/1 var(--head);letter-spacing:.14em;text-tra
     </div>
   </section>
 
-  <section class="sec work" id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="work-h">A few things I've <span class="spot">made.</span></h2>
-      </div>
-      <ol class="projects" id="projects" style="display:none" aria-hidden="true"></ol>
-<ol class="deck wk"><li class="dk" style="--i:0"><a href="vftcb-membership.html">
-  <div class="dkt"><span class="dkk">Web design · 2026</span><h3>Valley Forge Tourism Membership Journey</h3><p>A connected membership experience for a tourism board, from the first pitch through sign-up, onboarding, and renewal.</p><ul class="wtags"><li>Web design</li><li>UI/UX</li><li>Front-end build</li></ul><span class="wgo">Open the case study</span></div>
-  <div class="dkm"><div class="dm k-vftcb" aria-hidden="true"><i class="dmg"></i><div class="dmx sheet" style="--x:14%;--y:-2%;--w:28%;--r:5deg;--d:3"><img width="380" height="492" src="images/deck/onesheet/page2-sm.webp" srcset="images/deck/onesheet/page2-xs.webp 220w, images/deck/onesheet/page2-sm.webp 380w" sizes="(max-width:619px) 22vw, 170px" decoding="async" alt="" loading="lazy"></div><div class="dmx sheet" style="--x:0%;--y:4%;--w:30%;--r:-8deg;--d:2"><img width="480" height="621" src="images/deck/onesheet/page1-sm.webp" srcset="images/deck/onesheet/page1-xs.webp 240w, images/deck/onesheet/page1-sm.webp 480w" sizes="(max-width:619px) 23vw, 185px" decoding="async" alt="" loading="lazy"></div><div class="dml" style="--d:1"><div class="lid"><video muted loop playsinline preload="none" poster="images/vftcb/rec/reel-hub-sm.webp" data-poster-lg="images/vftcb/rec/reel-hub.webp"><source src="images/vftcb/rec/reel-hub.mp4" type="video/mp4"></video></div><div class="base"></div></div><div class="dmp" style="--d:5"><video muted loop playsinline preload="none" poster="images/deck/reel-phone-sm.webp" data-poster-lg="images/deck/reel-phone.webp"><source src="images/deck/reel-phone.mp4?v=2" type="video/mp4"></video></div><i class="dms" style="--sx:88%;--sy:8%"></i><i class="dms b" style="--sx:4%;--sy:78%"></i></div><span class="wnote dkno"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M32 22 C 20 22, 8 16, 5 4"/><path d="M1 10 L 5 2 L 11 9"/></svg><span>Built around the work I do every day.</span></span></div></a></li><li class="dk" style="--i:1"><a href="freedom-from-hunger.html">
-  <div class="dkt"><span class="dkk">Web design · 2025</span><h3>Freedom From Hunger Microsite</h3><p>A campaign microsite that helps neighbors and local businesses take part in an annual food drive.</p><ul class="wtags"><li>Web design</li><li>UX research</li><li>HTML, CSS, JS</li></ul><span class="wgo">Open the case study</span></div>
-  <div class="dkm"><div class="dm k-ffh" aria-hidden="true"><i class="dmg"></i><div class="dmx card" style="--x:-5%;--y:-3%;--w:34%;--r:-7deg;--d:2"><img width="480" height="252" src="images/ffh/sharecard-sm.webp" srcset="images/ffh/sharecard-xs.webp 260w, images/ffh/sharecard-sm.webp 480w" sizes="(max-width:619px) 28vw, 225px" decoding="async" alt="" loading="lazy"></div><div class="dml" style="--d:1"><div class="lid"><video muted loop playsinline preload="none" poster="images/ffh/rec/reel-sm.webp" data-poster-lg="images/ffh/rec/reel.webp"><source src="images/ffh/rec/reel.mp4" type="video/mp4"></video></div><div class="base"></div></div><div class="dmp" style="--d:5"><video muted loop playsinline preload="none" poster="images/ffh/rec/mobile-sm.webp" data-poster-lg="images/ffh/rec/mobile.webp"><source src="images/ffh/rec/mobile.mp4" type="video/mp4"></video></div><i class="dms" style="--sx:88%;--sy:8%"></i><i class="dms b" style="--sx:4%;--sy:78%"></i></div><span class="wnote dkno"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M32 22 C 20 22, 8 16, 5 4"/><path d="M1 10 L 5 2 L 11 9"/></svg><span>My first design for a real campaign!</span></span></div></a></li><li class="dk" style="--i:2"><a href="last-chance-getaways.html">
-  <div class="dkt"><span class="dkk">Interactive · 2024</span><h3>Last Chance Getaways</h3><p>A luxury travel site with a catch. The more you browse, the more the climate crisis shows through.</p><ul class="wtags"><li>Interactive</li><li>Concept</li><li>Storytelling</li></ul><span class="wgo">Open the case study</span></div>
-  <div class="dkm"><div class="dm k-lcg" aria-hidden="true"><i class="dmg"></i><div class="dmx post" style="--x:62%;--y:52%;--w:38%;--r:6deg;--d:4"><span class="pw"><img width="480" height="269" src="images/lcg/venice-before-sm.webp" srcset="images/lcg/venice-before-xs.webp 260w, images/lcg/venice-before-sm.webp 480w" sizes="(max-width:619px) 26vw, 210px" decoding="async" alt="" loading="lazy"><img width="480" height="269" class="aft" src="images/lcg/venice-after-sm.webp" srcset="images/lcg/venice-after-xs.webp 260w, images/lcg/venice-after-sm.webp 480w" sizes="(max-width:619px) 26vw, 210px" decoding="async" alt="" loading="lazy"></span><span class="pc">Wish you were here</span></div><div class="dml" style="--d:1"><div class="lid"><video muted loop playsinline preload="none" poster="images/lcg/rec/reel-sm.webp" data-poster-lg="images/lcg/rec/reel.webp"><source src="images/lcg/rec/reel.mp4" type="video/mp4"></video></div><div class="base"></div></div><i class="dms" style="--sx:88%;--sy:8%"></i><i class="dms b" style="--sx:4%;--sy:78%"></i></div><span class="wnote dkno"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M32 22 C 20 22, 8 16, 5 4"/><path d="M1 10 L 5 2 L 11 9"/></svg><span>My experiment in interactive satire.</span></span></div></a></li><li class="dk" style="--i:3"><a href="beyond-barriers.html">
-  <div class="dkt"><span class="dkk">UI/UX · 2024</span><h3>Beyond Barriers</h3><p>An adaptive fitness app concept designed around different abilities, needs, and ways to move.</p><ul class="wtags"><li>UI/UX</li><li>Accessibility</li><li>Group project</li></ul><span class="wgo">Open the case study</span></div>
-  <div class="dkm"><div class="dm k-bb" aria-hidden="true"><i class="dmg"></i><div class="dml" style="--d:1"><div class="lid"><video muted loop playsinline preload="none" poster="images/bb/rec/reel-sm.webp" data-poster-lg="images/bb/rec/reel.webp"><source src="images/bb/rec/reel.mp4" type="video/mp4"></video></div><div class="base"></div></div><div class="dmp cyc" style="--d:5"><img width="320" height="687" src="images/bb/bb-home-sm.webp" srcset="images/bb/bb-home-xs.webp 160w, images/bb/bb-home-sm.webp 320w" sizes="(max-width:619px) 17vw, 135px" decoding="async" alt="" loading="lazy" style="--n:0"><img width="320" height="687" src="images/bb/bb-workout-sm.webp" srcset="images/bb/bb-workout-xs.webp 160w, images/bb/bb-workout-sm.webp 320w" sizes="(max-width:619px) 17vw, 135px" decoding="async" alt="" loading="lazy" style="--n:1"><img width="320" height="687" src="images/bb/bb-voice-sm.webp" srcset="images/bb/bb-voice-xs.webp 160w, images/bb/bb-voice-sm.webp 320w" sizes="(max-width:619px) 17vw, 135px" decoding="async" alt="" loading="lazy" style="--n:2"><img width="320" height="687" src="images/bb/bb-login-sm.webp" srcset="images/bb/bb-login-xs.webp 160w, images/bb/bb-login-sm.webp 320w" sizes="(max-width:619px) 17vw, 135px" decoding="async" alt="" loading="lazy" style="--n:3"></div><i class="dms" style="--sx:88%;--sy:8%"></i><i class="dms b" style="--sx:4%;--sy:78%"></i></div><span class="wnote dkno"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M32 22 C 20 22, 8 16, 5 4"/><path d="M1 10 L 5 2 L 11 9"/></svg><span>An academic experiment in UI/UX<br>centered around usability</span></span></div></a></li></ol>
-    </div>
-  </section>
-
   <section class="sec about" id="about" aria-labelledby="about-h">
     <div class="wrap">
       <div class="about-grid">
@@ -953,7 +1010,7 @@ footer .fsvc .fsvc-h{font:700 .72rem/1 var(--head);letter-spacing:.14em;text-tra
           <span class="ph-name" aria-hidden="true">Aja Cramer<b>Digital designer</b></span>
         </div>
         <div>
-          <h2 id="about-h">A little more about <span class="spot">me.</span></h2>
+          <h2 id="about-h" data-fit="40,150,2">A little more about <span class="spot">me.</span></h2>
           <p>I’m a digital designer with a background in sales and marketing, a love for the little details, and a habit of asking a lot of questions.</p>
           <p>Somewhere along the way, the internet started to look the same. Templates, page builders, and AI make it easier than ever to launch a site, but so many end up feeling interchangeable. I miss the personality of the internet I grew up with. The unexpected details, the playful interactions, the feeling that someone made a space their own.</p>
           <p>I bring that curiosity to my work, alongside the practical questions of who it’s for and what it needs to do. I like figuring out how things work, finding better ways to do them, and making things that feel a little more human.</p>
@@ -1000,7 +1057,7 @@ footer .fsvc .fsvc-h{font:700 .72rem/1 var(--head);letter-spacing:.14em;text-tra
   <section class="sec contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <div class="cgrid">
-      <div class="cleft"><h2 id="contact-h">Let's make<br> something<br> <span class="spot">good.</span></h2>
+      <div class="cleft"><h2 id="contact-h" data-fit="40,200,2">Let's make<br> something<br> <span class="spot">good.</span></h2>
       <div class="row">
         <p>Have an idea, a question, or just want to say hello? I'd love to hear from you.</p>
         <a class="btn" href="mailto:ajacramer@gmail.com">Prefer email? Say hello <span aria-hidden="true">&nearr;</span></a>
@@ -1117,7 +1174,7 @@ fitHeadline();
    Each word animates inside a fixed-size design stage (600 x 150) that is scaled up to fill the headline slot,
    so every effect keeps the proportions it was designed at. */
 const LIL = "#B69CFF", TEAL = "#508C9B", PAPER = "#E7E3F1";
-const STAGE_W = 600, STAGE_H = 150;
+const STAGE_W = 600, STAGE_H = 150, FPAD = 24, FMAX = 128;
 const rnd = (a,b) => a + Math.random()*(b-a);
 const STAR = "polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)";
 const stage = document.getElementById("stage");
@@ -1287,6 +1344,7 @@ function fitStage(){
   const slot = stage.parentElement, k = slot.clientWidth / STAGE_W;
   stage.style.transform = `translate(-50%,-50%) scale(${k})`;
   slot.style.height = (STAGE_H * k) + "px";
+  document.getElementById("hblock").style.setProperty("--fpad", (FPAD * k) + "px");
 }
 function clearStage(){
   gen++; stage._stop = true; clearInterval(stage._t);
@@ -1319,7 +1377,11 @@ function build(d){
   const el = document.createElement("span"); el.className = "word"; stage.appendChild(el);
   Object.assign(el.style,{fontFamily:`"${d.f}"`,fontStyle:d.fst||"normal",fontWeight:d.fw||400,fontSize:(d.fs*1.5)+"rem"});
   const L = split(el, d.show || d.w);
-  let fs = d.fs*1.5; while(el.scrollWidth > STAGE_W - 30 && fs > 1){ fs *= .95; el.style.fontSize = fs+"rem"; }
+  /* grid pass: size the word so it runs exactly between the frame's inner edges (FPAD in from each corner mark).
+     Short words stop growing at FMAX so they stay inside the frame's height. */
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), cap = Math.max(d.fs*1.5*rem, FMAX);
+  let px = d.fs*1.5*rem;
+  for(let n=0;n<3;n++){ const w = el.scrollWidth; if(!w) break; px = Math.min(cap, px*(STAGE_W - 2*FPAD)/w); el.style.fontSize = px+"px"; }
   if(calm){ if(d.hand){ el.style.display = "none"; staticHand(); } return; }
   stage._stop = false;
   d.run(stage, el, L);
@@ -1620,12 +1682,107 @@ parts.forEach(c=>{const k=parseFloat(c.style.getPropertyValue('--d'))||1;c.style
 a.addEventListener('pointerleave',()=>parts.forEach(c=>{c.style.setProperty('--px','0px');c.style.setProperty('--py','0px')}))});})();</script>
 <script>
 (()=>{const h=document.querySelector("header.top,header.site-top"),b=h&&h.querySelector(".menu-btn"),n=document.getElementById("main-nav");if(!b||!n)return;
-const set=o=>{h.classList.toggle("menu-open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Close menu":"Open menu");};
+/* keep the main action in reach on phones: a Contact button beside Menu (points at this page's own form when it has one) */
+const nc=[...n.querySelectorAll("a")].find(a=>/contact/i.test(a.textContent));if(nc&&!h.querySelector(".menu-cta")){const f=document.querySelector("form[name=work-with-me]"),sec=f&&f.closest("[id]");
+const c=document.createElement("a");c.className="menu-cta";c.textContent=nc.textContent.trim();c.href=sec?"#"+sec.id:nc.getAttribute("href");b.before(c);}
+const set=o=>{h.classList.toggle("menu-open",o);document.documentElement.classList.toggle("menu-lock",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Close menu":"Open menu");};
 b.addEventListener("click",e=>{e.stopPropagation();set(!h.classList.contains("menu-open"));if(h.classList.contains("menu-open"))n.querySelector("a").focus({preventScroll:true});});
 n.addEventListener("click",e=>{if(e.target.closest("a"))set(false);});
 document.addEventListener("click",e=>{if(!h.contains(e.target))set(false);});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&h.classList.contains("menu-open")){set(false);b.focus();}});
+document.addEventListener("keydown",e=>{if(!h.classList.contains("menu-open"))return;
+  if(e.key==="Escape"){set(false);b.focus();return;}
+  if(e.key==="Tab"){const f=[b,...n.querySelectorAll("a")],i=f.indexOf(document.activeElement);
+    if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus();}}});
 addEventListener("resize",()=>{if(innerWidth>640)set(false);});})();
 </script>
+<!-- gridpass:start -->
+<script>
+(()=>{
+const fits=[...document.querySelectorAll("[data-fit]")],trks=[...document.querySelectorAll("[data-track]")];
+if(!fits.length&&!trks.length)return;
+/* split every text node in a heading into word spans, keeping the inline markup around them */
+function prep(h){
+  if(h._words)return h._words;
+  {const cs=getComputedStyle(h),ls=parseFloat(cs.letterSpacing)||0;h.style.setProperty("--fls",(ls/parseFloat(cs.fontSize)).toFixed(4)+"em");} /* keep the heading's own tracking */
+  const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();
+      parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){const sp=document.createElement("span");sp.className="fsp";sp.textContent=" ";f.appendChild(sp);}else{const s=document.createElement("span");s.className="fw";s.textContent=p;f.appendChild(s);}});
+      c.replaceWith(f);}
+    else if(c.nodeType===1&&c.tagName==="BR"){const sp=document.createElement("span");sp.className="fsp";sp.textContent=" ";c.replaceWith(sp);}
+    else if(c.nodeType===1&&!c.classList.contains("fw")&&!c.classList.contains("sr"))walk(c);});};
+  walk(h);
+  /* a word that was split across markup (e.g. "made" + ".") stays together: join spans with no space between */
+  h._words=[...h.querySelectorAll(".fw")];return h._words;
+}
+function gaps(ws){ /* true where a space comes before word i */
+  return ws.map((w,i)=>{if(!i)return false;let n=w;while(n&&!n.previousSibling)n=n.parentNode;const p=n&&n.previousSibling;return !!p&&p.nodeType===1&&p.classList.contains("fsp");});
+}
+function fit(h){
+  const ws=prep(h);if(!ws.length)return;
+  const [mn,mx,ml]=(h.dataset.fit||"34,190,1").split(",").map(Number);
+  h.querySelectorAll("br.fbr").forEach(b=>b.remove());
+  const W=h.clientWidth-parseFloat(getComputedStyle(h).paddingLeft)-parseFloat(getComputedStyle(h).paddingRight);
+  if(W<40)return;
+  /* measure every word at 100px on one line */
+  const sps=[...h.querySelectorAll(".fsp")];
+  /* each space takes the size of the next word, so word spacing scales with the line */
+  const sizeSpaces=()=>sps.forEach(s=>{const w=ws.find(x=>s.compareDocumentPosition(x)&4);s.style.fontSize=w?w.style.fontSize:"0px";});
+  h.classList.add("fit-on");ws.forEach(w=>w.style.fontSize="100px");sps.forEach(s=>s.style.fontSize="100px");
+  const r=ws.map(w=>w.getBoundingClientRect());
+  const gp=gaps(ws);
+  const lineW=(a,b)=>r[b].right-r[a].left; /* words a..b inclusive, spaces included */
+  const n=ws.length,starts=[0];for(let i=1;i<n;i++)if(gp[i])starts.push(i);
+  /* candidate break points are only where there is a space */
+  const S=starts.length;let best=null;
+  for(let k=Math.min(ml||1,S);k<=Math.min(4,S);k++){
+    /* balanced split into k lines over break points: minimise the largest line width */
+    const memo=new Map();
+    const go=(i,left)=>{const key=i+","+left;if(memo.has(key))return memo.get(key);
+      const end=n-1;let res;
+      if(left===1){const w=lineW(starts[i],end);res={cost:w,cuts:[]};}
+      else{res={cost:Infinity,cuts:[]};for(let j=i+1;j<=S-left+1;j++){const w=lineW(starts[i],starts[j]-1);const sub=go(j,left-1);const c=Math.max(w,sub.cost);if(c<res.cost)res={cost:c,cuts:[j,...sub.cuts]};}}
+      memo.set(key,res);return res;};
+    const g=go(0,k);
+    const idx=[0,...g.cuts.map(j=>starts[j])],lines=idx.map((a,q)=>[a,(q+1<idx.length?idx[q+1]:n)-1]);
+    const sizes=lines.map(([a,b])=>100*W/lineW(a,b));
+    const lo=Math.min(...sizes);
+    if(lo>=mn||k===Math.min(4,S)){best={lines,sizes};break;}
+  }
+  best.lines.forEach(([a,b],q)=>{const fs=Math.min(mx,best.sizes[q]);for(let i=a;i<=b;i++)ws[i].style.fontSize=fs.toFixed(2)+"px";
+    if(q){const br=document.createElement("br");br.className="fbr";
+      /* break outside any wrapper the line starts in (a <br> inside an inline-block would only break inside it) */
+      let at=ws[a];const prev=n=>{let p=n.previousSibling;while(p&&p.nodeType===3&&!p.textContent.trim())p=p.previousSibling;return p;};
+      while(at.parentNode!==h&&!prev(at))at=at.parentNode;at.before(br);}});
+  /* second pass: correct for rounding so each line lands on the edge to the pixel */
+  sizeSpaces();
+  for(let pass=0;pass<2;pass++){const r2=ws.map(w=>w.getBoundingClientRect());
+    best.lines.forEach(([a,b],q)=>{if(best.sizes[q]>mx)return;const w=r2[b].right-r2[a].left;if(!w)return;const k=W/w;
+      for(let i=a;i<=b;i++)ws[i].style.fontSize=(parseFloat(ws[i].style.fontSize)*k).toFixed(3)+"px";});sizeSpaces();}
+  /* fit-on stays: lines are set with <br>s, and nowrap stops a line that fits to the pixel from wrapping on rounding */
+}
+function track(el){
+  const t=document.querySelector(el.dataset.track);el.style.letterSpacing="";el.style.marginRight="";el.classList.remove("trk-on");
+  if(!t||!el.offsetParent)return;
+  const rng=document.createRange();const tw=(()=>{const ws=t.querySelectorAll(".fw");if(ws.length){let l=1e9,rr=-1e9;ws.forEach(w=>{const b=w.getBoundingClientRect();l=Math.min(l,b.left);rr=Math.max(rr,b.right);});return rr-l;}rng.selectNodeContents(t);const b=rng.getBoundingClientRect();return b.width;})();
+  el.classList.add("trk-on");
+  rng.selectNodeContents(el);let w=rng.getBoundingClientRect().width;
+  const cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),ls0=parseFloat(cs.letterSpacing)||0;
+  const chars=[...el.textContent.trim()].length;
+  let ls=ls0+(tw-w)/Math.max(1,chars);
+  if(ls<fs*.02||ls>fs*.8){el.classList.remove("trk-on");return;} /* too long or too short to track nicely: leave it */
+  el.style.letterSpacing=ls.toFixed(3)+"px";
+  rng.selectNodeContents(el);w=rng.getBoundingClientRect().width-ls; /* trailing space after the last letter doesn't count */
+  ls+= (tw-w)/Math.max(1,chars);el.style.letterSpacing=ls.toFixed(3)+"px";el.style.marginRight=(-ls).toFixed(3)+"px";
+}
+let raf=0;
+function run(){fits.forEach(fit);trks.forEach(track);}
+const again=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(run);};
+run();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(run);
+let lw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;again();}});
+window.gridFit=run;
+})();
+</script>
+<!-- gridpass:end -->
 </body>
 </html>

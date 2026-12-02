@@ -99,8 +99,16 @@ Claude then:
 - Each page's contact form is the same Netlify form as the home page (`work-with-me`, same fields, same thank-you sequence), with a hidden `source-page` field so the email says which page it came from. The home page form has `source-page` = "Home page" so Netlify keeps that field. If the home page form fields change, change `template.html` to match.
 - Rules for these pages: no single word alone on a last line; step numbers 02 and 04 are lilac; each page varies its buttons (hero names the business, "Let's grab coffee" after the steps, "Start the conversation" on the form).
 - The Presentations page shows `vftcb-presentation.html` live in a scaled frame. It works because it's the same site. Don't add headers that block framing from the same origin.
-- The home page has a "What can we make together?" section before Work that links each service by its descriptive name, plus an "Explore all services" button. Every footer has a small Services list (`<nav class="fsvc">`), generated from `pages.py`.
+- The home page has a "What can we make together?" section after Work that links each service by its descriptive name, plus an "Explore all services" button. Every footer has a small Services list (`<nav class="fsvc">`), generated from `pages.py`.
 - `site/sitemap.xml` and `site/robots.txt` list every public page. Add new pages to the sitemap.
+
+## Grid pass (headings fitted to the grid)
+- `landing-pages/gridpass.py` holds the shared script and CSS that lock headings and subtext to the grid. `build.py` adds it to the generated pages; `apply_static.py` adds it to the home page and case studies. Run `python3 -I apply_static.py ../site` from `landing-pages/` after changing either file; it replaces its own earlier copy.
+- `data-fit="min,max,lines"` on a heading sizes each line to run exactly the heading's width, and stacks it into a justified block when one line would get smaller than `min` (px). Copy is never changed; only spans and line breaks are added.
+- `data-track="<selector>"` on a kicker spaces its letters out to the width of that heading, when it fits on one line.
+- The home "What can we make together?" subtext and the Services page groups sit on the same three columns as the cards below them.
+- Small teal text uses `--teal-text` (#62A0AF, or #8FC3CF on blue panels) because the brand teal is under AA contrast for small text on navy. Fills and borders keep `--teal`.
+- The phone menu has a visible "Menu" label and a Contact button beside it, keeps keyboard focus inside the open menu, and locks page scroll (`landing-pages/menu.py`).
 
 ## After hours / blog (not built yet)
 - Right now it's a "Coming soon" card for nail art, coding experiments and fun write-ups.

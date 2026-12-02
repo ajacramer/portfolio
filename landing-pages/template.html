@@ -23,6 +23,7 @@
 
 <style>
   :root{
+    --gutter:clamp(1.25rem,4vw,3rem);
     --head:"League Spartan", system-ui, sans-serif; --body:"Instrument Sans", system-ui, sans-serif; --hand:"Caveat", cursive;
     --paper:#E7E3F1; --ink:#14132A; --navy:#201E43; --sun:#B69CFF;
     --teal:#508C9B; --blue:#134B70; --muted:#BFC6D6;
@@ -31,7 +32,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--ink);color:var(--paper);font-family:"Instrument Sans",sans-serif;line-height:1.6;font-size:17px}
   a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .wrap{max-width:76rem;margin:0 auto;padding:0 var(--gutter)}
   .label{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sun)}
   h1,h2,h3{font-family:"League Spartan",sans-serif;line-height:1.05;letter-spacing:-.01em}
   p{max-width:62ch}
@@ -137,7 +138,7 @@
   .mid-cta{margin-top:34px}
 
   /* cross links + portfolio link */
-  .cta-more{margin-top:18px !important;font-size:15px;color:#DCE6EA}
+  .cta-more{margin-top:18px !important;font-size:16px;color:#DCE6EA}
   .cta-more a{color:var(--sun);text-decoration:underline;text-decoration-color:rgba(182,156,255,.45);text-underline-offset:4px}
   .cta-more a:hover{text-decoration-color:var(--sun)}
   section.more{padding:10px 0 46px;border-top:0}
@@ -254,7 +255,7 @@
   .site-top nav{display:flex;gap:.3rem}
   .site-top nav a{text-decoration:none;font:600 1rem/1 var(--head);padding:.6rem .9rem;border-radius:999px;transition:background .2s,color .2s}
   .site-top nav a:hover{background:var(--blue);color:var(--sun)}
-  @media (max-width:560px){.site-top .wrap{padding:0 16px}.site-top nav{gap:0}.site-top nav a{padding:.42rem .26rem;font-size:.8rem}.site-top .logo,.logo{font-size:14px}}
+  @media (max-width:560px){.site-top nav{gap:0}.site-top nav a{padding:.42rem .26rem;font-size:.8rem}.site-top .logo,.logo{font-size:14px}}
   footer.site-foot{border-top:1px solid rgba(80,140,155,.4);padding:2rem 0 2.6rem;font-family:var(--body);font-size:inherit}
   footer.site-foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap}
   footer.site-foot .made{font:600 1.35rem/1 var(--hand);color:var(--sun)}
