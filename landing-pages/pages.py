@@ -5,9 +5,9 @@
 BR = '<br class="br-d">'
 AREA = "in Chester and Montgomery counties, PA"
 DRAFT_BAR = "PREVIEW · DRAFT COPY FOR AJA TO REWRITE"
-VFTCB_LINK = ("/vftcb-presentation.html", "interactive membership presentation I designed for Valley Forge Tourism",
+VFTCB_LINK = ("/vftcb-presentation.html", "interactive membership presentation concept I designed for Valley Forge Tourism",
               "Want to see how I approach web design? Take a look at the ", ".")
-PROJECT_LINK = ("/vftcb-presentation.html", "Interactive Membership Presentation for Valley Forge Tourism", "See an interactive web project I designed: ", "")
+PROJECT_LINK = ("/vftcb-presentation.html", "Interactive Membership Presentation Concept for Valley Forge Tourism", "See an interactive web project I designed: ", "")
 
 PAGES = []
 
@@ -274,12 +274,12 @@ PAGES.append(dict(
     words=[["punch", ""], ["story", "teal fx-blur"], ["spark", "fx-pop"], ["momentum", "teal fx-swing"], ["wow", "fx-jitter"]],
     hero_p="I’m Aja, a designer based in Downingtown. I build presentations that hold up on the big screen in the room and still make sense when someone clicks through the link on their own later.",
     hero_btn="Tell me about your presentation",
-    band_h2="I designed one for my own pitch.",
-    band_ps=["As Membership Manager at Valley Forge Tourism, I meet with local businesses about joining. I designed an interactive membership presentation for those conversations, and it’s one of my favorite projects.",
-             "I built the presentation so I can show different slides depending on who I’m meeting with. Afterward, I can send a link they can click through on their own."],
-    quiet_link=("/vftcb-presentation.html", "interactive membership presentation I designed for Valley Forge Tourism", "Take a look at the ", "."),
+    band_h2="I designed one with my own pitch in mind.",
+    band_ps=["As Membership Manager at Valley Forge Tourism, I meet with local businesses about joining. I designed a concept for an interactive membership presentation, the kind of tool I’d love to have for those conversations, and it’s one of my favorite projects.",
+             "In my design, the presenter can show different slides depending on who they’re meeting with, then send a link the business can click through on their own afterward."],
+    quiet_link=("/vftcb-presentation.html", "interactive membership presentation concept I designed for Valley Forge Tourism", "Take a look at the ", "."),
     give_h2="Make your pitch easy to follow.",
-    demo=dict(type="embed", caption="Try it: my Valley Forge Tourism presentation",
+    demo=dict(type="embed", caption="Try it: my membership presentation concept for Valley Forge Tourism",
               url="https://vftcb-membership.netlify.app/", link_text="Open it full screen"),
     tiles=[("A story, not a stack of slides", "We’ll shape your content into a clear story first, so every slide moves people toward the next step."),
            ("Interactive, when it helps", "Clickable sections, tabs, and simple animations let people explore the parts they care about without getting lost."),
