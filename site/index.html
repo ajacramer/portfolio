@@ -279,6 +279,7 @@ section{position:relative}
 .contact{padding-bottom:clamp(3rem,8vh,5rem)}
 .contact h2{font-size:clamp(3.2rem,10vw,9rem);line-height:.88;letter-spacing:-.05em;max-width:none}
 .contact h2 .spot{display:inline-block;white-space:nowrap}
+.contact h2 .cl,.contact h2 .spot{letter-spacing:-.05em;white-space:nowrap}
 .contact .row{display:flex;flex-direction:column;gap:1.5rem;align-items:flex-start;margin-top:2rem}
 .contact p{font-size:1.2rem;margin:0;max-width:30rem}
 .email{display:block;margin-top:1.4rem;color:var(--muted);font-size:.98rem}
@@ -839,7 +840,8 @@ html.menu-lock{overflow:hidden}
 </script>
 <style id="gridpass">
 /* grid pass: fitted headings and tracked subtext */
-[data-fit] .fw,[data-fit] .fsp{display:inline;line-height:.94;letter-spacing:var(--fls,0)}
+[data-fit] .fw,[data-fit] .fsp{line-height:.94;letter-spacing:var(--fls,0)}
+[data-fit] .fsp,[data-fit] span.fw:not(.spot){display:inline}
 [data-fit]{min-width:0}
 [data-fit].fit-on{white-space:nowrap!important;font-size:0!important}
 [data-track].trk-on{white-space:nowrap}
@@ -1057,7 +1059,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   <section class="sec contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <div class="cgrid">
-      <div class="cleft"><h2 id="contact-h" data-fit="40,200,2">Let's make<br> something<br> <span class="spot">good.</span></h2>
+      <div class="cleft"><h2 id="contact-h"><span class="cl">Let's make</span><br> <span class="cl">something</span><br> <span class="spot">good.</span></h2>
       <div class="row">
         <p>Have an idea, a question, or just want to say hello? I'd love to hear from you.</p>
         <a class="btn" href="mailto:ajacramer@gmail.com">Prefer email? Say hello <span aria-hidden="true">&nearr;</span></a>
@@ -1549,6 +1551,23 @@ if(innerWidth >= 620) document.querySelectorAll("video[data-poster-lg]").forEach
   const cio = new IntersectionObserver(es => es.forEach(e => { clearInterval(ct); if(e.isIntersecting) ct = setTimeout(() => { swapContact(); ct = setInterval(swapContact, 2800); }, 3600); }), {threshold:.2});
   if(cw) cio.observe(cw);
 
+  /* contact heading locked to the column: "Let's make" and "something" each fill the width,
+     and the rotating word gets the one size at which the longest word in CW fills it, so no word is ever cut off */
+  const ch = document.getElementById("contact-h");
+  const fitContact = () => { if(!ch || !cw) return;
+    const W = ch.clientWidth; if(W < 40) return;
+    const lines = [...ch.querySelectorAll(".cl")];
+    lines.forEach(l => l.style.fontSize = "100px");
+    const probe = document.createElement("span"); probe.className = "spot"; probe.setAttribute("aria-hidden","true");
+    probe.style.cssText = "position:absolute;visibility:hidden;font-size:100px;left:0;top:0"; ch.appendChild(probe);
+    const wMax = Math.max(...CW.map(w => { split(probe, w); return probe.getBoundingClientRect().width; })); probe.remove(); /* measured as letter boxes, the way the rotation builds them */
+    const sizes = lines.map(l => 100 * W / l.offsetWidth).concat(100 * W / wMax);
+    lines.forEach((l,i) => l.style.fontSize = sizes[i].toFixed(2) + "px");
+    cw.style.fontSize = sizes[2].toFixed(2) + "px";
+    ch.style.fontSize = Math.min(...sizes).toFixed(2) + "px"; };
+  fitContact(); document.fonts.ready.then(fitContact);
+  let cwW = innerWidth; addEventListener("resize", () => { if(innerWidth !== cwW){ cwW = innerWidth; fitContact(); } });
+
   /* footer: the line writes itself in; every so often the font-comparison joke flicks through fonts */
   const made = document.querySelector("footer .made");
   once([document.querySelector("footer")], () => { if(!made) return; const m = made; m.classList.add("writing"); anim(m,[{clipPath:"inset(-30% 100% -30% 0)"},{clipPath:"inset(-30% -5% -30% 0)"}],{duration:1800,easing:"cubic-bezier(.45,.1,.4,1)"});
@@ -1709,6 +1728,8 @@ function prep(h){
       parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){const sp=document.createElement("span");sp.className="fsp";sp.textContent=" ";f.appendChild(sp);}else{const s=document.createElement("span");s.className="fw";s.textContent=p;f.appendChild(s);}});
       c.replaceWith(f);}
     else if(c.nodeType===1&&c.tagName==="BR"){const sp=document.createElement("span");sp.className="fsp";sp.textContent=" ";c.replaceWith(sp);}
+    /* an animated word (.spot) is kept whole: page scripts rebuild its letters, so it carries its own size */
+    else if(c.nodeType===1&&c.classList.contains("spot")){c.classList.add("fw");}
     else if(c.nodeType===1&&!c.classList.contains("fw")&&!c.classList.contains("sr"))walk(c);});};
   walk(h);
   /* a word that was split across markup (e.g. "made" + ".") stays together: join spans with no space between */

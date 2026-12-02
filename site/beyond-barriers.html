@@ -1530,7 +1530,8 @@ html.menu-lock{overflow:hidden}
 </style>
 <style id="gridpass">
 /* grid pass: fitted headings and tracked subtext */
-[data-fit] .fw,[data-fit] .fsp{display:inline;line-height:.94;letter-spacing:var(--fls,0)}
+[data-fit] .fw,[data-fit] .fsp{line-height:.94;letter-spacing:var(--fls,0)}
+[data-fit] .fsp,[data-fit] span.fw:not(.spot){display:inline}
 [data-fit]{min-width:0}
 [data-fit].fit-on{white-space:nowrap!important;font-size:0!important}
 [data-track].trk-on{white-space:nowrap}
@@ -1906,6 +1907,8 @@ function prep(h){
       parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){const sp=document.createElement("span");sp.className="fsp";sp.textContent=" ";f.appendChild(sp);}else{const s=document.createElement("span");s.className="fw";s.textContent=p;f.appendChild(s);}});
       c.replaceWith(f);}
     else if(c.nodeType===1&&c.tagName==="BR"){const sp=document.createElement("span");sp.className="fsp";sp.textContent=" ";c.replaceWith(sp);}
+    /* an animated word (.spot) is kept whole: page scripts rebuild its letters, so it carries its own size */
+    else if(c.nodeType===1&&c.classList.contains("spot")){c.classList.add("fw");}
     else if(c.nodeType===1&&!c.classList.contains("fw")&&!c.classList.contains("sr"))walk(c);});};
   walk(h);
   /* a word that was split across markup (e.g. "made" + ".") stays together: join spans with no space between */
