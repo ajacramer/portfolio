@@ -1365,14 +1365,16 @@ const fontSpec = d => `${d.fst||"normal"} ${d.fw||400} 40px "${d.f}"`;
 /* load hero word fonts only when they're about to be needed: the first two now, then always the next one */
 const WEIRD = ["Rubik Glitch","Monoton","Chewy","Abril Fatface","Space Mono","Shrikhand","Special Elite","Bungee","Homemade Apple"];
 const preload = k => { if(!document.fonts) return; const d = W[k % W.length]; if(d.hand) return;
-  document.fonts.load(fontSpec(d)).catch(() => {});
-  if(d.w === "weirdness") WEIRD.forEach(f => document.fonts.load(`400 40px "${f}"`).catch(() => {})); };
+  document.fonts.load(fontSpec(d), d.show || d.w).catch(() => {});
+  if(d.w === "weirdness") WEIRD.forEach(f => document.fonts.load(`400 40px "${f}"`, "weirdness").catch(() => {})); };
 const wfReady = new Promise(r => { const l = document.getElementById('wfonts'); if(!l || l.media === 'all') return r(); l.addEventListener('load', r); l.addEventListener('error', r); setTimeout(r, 4000); });
 wfReady.then(() => { preload(0); preload(1); });
 function show(k){
   clearStage();
   const d = W[k], g0 = gen;
-  if(document.fonts && !document.fonts.check(fontSpec(d))){ document.fonts.load(fontSpec(d)).catch(() => {}).then(() => { if(gen === g0) build(d); }); return; }
+  /* always wait for this word's own letters: check() can report a subset font as ready before it is,
+     and a word measured in the fallback font comes out too big once the real one arrives */
+  if(document.fonts && !d.hand){ document.fonts.load(fontSpec(d), d.show || d.w).catch(() => {}).then(() => { if(gen === g0) build(d); }); return; }
   build(d);
 }
 function build(d){
@@ -1383,7 +1385,10 @@ function build(d){
      Short words stop growing at FMAX so they stay inside the frame's height. */
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), cap = Math.max(d.fs*1.5*rem, FMAX);
   let px = d.fs*1.5*rem;
-  for(let n=0;n<3;n++){ const w = el.scrollWidth; if(!w) break; px = Math.min(cap, px*(STAGE_W - 2*FPAD)/w); el.style.fontSize = px+"px"; }
+  const fit = () => { for(let n=0;n<3;n++){ const w = el.scrollWidth; if(!w) break; px = Math.min(cap, px*(STAGE_W - 2*FPAD)/w); el.style.fontSize = px+"px"; } };
+  fit();
+  /* safety net: if the real font still lands after this, shrink the word back inside the frame */
+  if(document.fonts && !d.hand) document.fonts.ready.then(() => { if(el.isConnected && el.scrollWidth > STAGE_W - 2*FPAD + 2) fit(); });
   if(calm){ if(d.hand){ el.style.display = "none"; staticHand(); } return; }
   stage._stop = false;
   d.run(stage, el, L);
@@ -1396,7 +1401,7 @@ function schedule(){ clearTimeout(timer); preload(wi+1); if(!paused) timer = set
 function stop(){ clearTimeout(timer); timer = null; }
 
 fitStage();
-wfReady.then(() => document.fonts ? document.fonts.load(fontSpec(W[wi])).catch(() => {}).then(() => document.fonts.ready) : 0).then(() => { fitStage(); show(wi); if(!calm) schedule(); });
+wfReady.then(() => document.fonts ? document.fonts.load(fontSpec(W[wi]), W[wi].show || W[wi].w).catch(() => {}).then(() => document.fonts.ready) : 0).then(() => { fitStage(); show(wi); if(!calm) schedule(); });
 addEventListener("resize", () => { fitHeadline(); fitStage(); });
 if(!calm){
   document.addEventListener("visibilitychange", () => { if(document.hidden){ paused = true; stop(); } else { paused = false; schedule(); } });
