@@ -488,7 +488,30 @@ footer.site-foot .fsvc .fsvc-h{font:700 .72rem/1 var(--head);letter-spacing:.14e
 /* tap areas: at least 44px tall without moving anything */
 .logo,.back,.seg,.m-toggle button,.reelbtn{position:relative}
 .logo::after,.back::after,.seg::after,.m-toggle button::after,.vbtn::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
-@media (max-width:640px){footer nav a,footer .fsvc a{display:inline-block;padding:.7rem 0}footer .fsvc{row-gap:0!important}}
+/* footer (same on every page): page links in a bold grid, services as a tidy list, the handwritten note and business line beside them.
+   !important because the hand-built pages and the generated pages each carry their own older footer rules */
+footer{padding:clamp(2.4rem,5vw,3.6rem) 0 clamp(1.6rem,3vw,2.2rem)!important}
+footer .wrap{display:grid!important;grid-template-columns:minmax(0,1fr);gap:1.8rem!important;align-items:start!important;justify-content:stretch!important}
+footer nav[aria-label=Footer]{order:1;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem!important}
+footer nav[aria-label=Footer] a{display:flex!important;align-items:center;min-height:48px;padding:0!important;border-bottom:1px solid rgba(80,140,155,.22);font:800 1.2rem/1 var(--head)!important;color:var(--paper)!important;text-decoration:none}
+footer .fsvc{order:2;flex-basis:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr);gap:0 16px!important;padding:0!important;border:0!important;font-size:1rem!important}
+footer .fsvc a{display:flex!important;align-items:center;min-height:44px;padding:.35rem 0!important;border-bottom:1px solid rgba(80,140,155,.22);color:var(--muted)!important;font:600 .98rem/1.25 var(--body)!important;text-decoration:none}
+footer .fsvc .fsvc-h{grid-column:1/-1;min-height:0;border:0;padding:0 0 .55rem!important;font:700 .78rem/1 var(--head)!important;letter-spacing:.16em;text-transform:uppercase;color:#62A0AF!important}
+footer nav[aria-label=Footer] a:hover,footer .fsvc a:hover{color:var(--sun)!important}
+footer nav a:focus-visible,footer .fsvc a:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+footer .made{order:3;justify-self:start}
+footer small{order:4;font-size:.85rem!important;color:var(--muted)}
+@media (min-width:600px) and (max-width:899px){footer .fsvc{grid-template-columns:repeat(2,minmax(0,1fr))}footer nav[aria-label=Footer]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){
+  footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);grid-template-rows:auto 1fr;column-gap:16px!important;row-gap:.6rem!important}
+  footer .made{grid-column:1;grid-row:1}
+  footer small{grid-column:1;grid-row:2;align-self:start}
+  footer:not(:has(.made)) small{grid-row:1}
+  footer nav[aria-label=Footer]{grid-column:2;grid-row:1/3;grid-template-columns:minmax(0,1fr);padding-top:1.33rem!important} /* = the Services label above the list, so the first rows line up */
+  footer .made,footer small{margin-top:1.33rem}
+  footer .made + nav + small{margin-top:0}
+  footer .fsvc{grid-column:3;grid-row:1/3;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .reelbtn::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
 /* current page in the main nav: paper on blue passes AA (lilac on blue did not) */
 #main-nav a[aria-current="page"]{color:var(--paper)}
