@@ -671,11 +671,21 @@ a:hover .wgo::after,a:focus-visible .wgo::after{transform:translateX(5px)}
 .svc-card:nth-child(2):before{background:var(--sun)}
 .svc-card h3{margin:0;font:800 clamp(1.35rem,2.2vw,1.65rem)/1.1 var(--head);letter-spacing:-.02em;text-wrap:balance}
 .svc-card>p{margin:0;color:var(--muted);text-wrap:pretty}
-.svc-links{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.15rem}
-.svc-links a{display:inline-flex;gap:.45rem;align-items:baseline;text-decoration:none;font:600 .98rem/1.35 var(--body);color:var(--paper);padding:.3rem 0;background:linear-gradient(var(--sun),var(--sun)) left bottom/0 1.5px no-repeat;transition:background-size .3s,color .2s}
-.svc-links a:after{content:"\2192";color:var(--sun);transition:transform .25s}
-.svc-links a:hover{color:var(--sun);background-size:100% 1.5px}
-.svc-links a:hover:after{transform:translateX(4px)}
+/* service links: one row per service, big line icon first, name, arrow. "Website Design" stays in the link for SEO and screen readers but is hidden, since the card title already says it */
+.svc-links{list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:10px;align-self:start}
+.svc-links li{margin:0;padding:0}
+.svc-links a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;min-height:84px;padding:12px 20px 12px 14px;border-radius:18px;background:rgba(80,140,155,.13);box-shadow:inset 0 0 0 1.5px rgba(80,140,155,.38);color:var(--paper);text-decoration:none;font:800 1.12rem/1.1 var(--head);letter-spacing:-.01em;text-wrap:balance;transition:background .25s,box-shadow .25s,transform .3s cubic-bezier(.3,1.4,.5,1)}
+.svc-links a:after{content:"\2197";color:var(--sun);font:700 1.15rem/1 var(--head);transition:transform .25s}
+.svc-links .ic{display:block;width:56px;height:56px;color:var(--sun)}
+.svc-links .ic svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.svc-links .svc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.svc-links a:hover{background:rgba(182,156,255,.16);box-shadow:inset 0 0 0 1.5px var(--sun);transform:translateY(-3px)}
+.svc-links a:hover:after{transform:translate(3px,-3px)}
+.svc-links a:hover .ic svg{animation:svcIc .6s cubic-bezier(.3,1.6,.5,1)}
+.svc-links a:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+@keyframes svcIc{40%{transform:translateY(-4px) rotate(-8deg) scale(1.08)}}
+/* icons draw themselves in, one after another, when the card scrolls into view (script below; skipped with reduced motion) */
+@media (min-width:981px){.svc-links a{min-height:76px}.svc-links .ic{width:48px;height:48px}.svc-links a{font-size:1.05rem}}
 @media (hover:hover){.svc-card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1.5px var(--teal),0 18px 34px -18px rgba(80,140,155,.7)}}
 .svc-btn{margin-top:clamp(1.4rem,3vw,2rem)}
 @media (max-width:980px){.svc-grid{grid-template-columns:1fr 1fr}.svc-card:first-child{grid-column:1/-1}}
@@ -873,10 +883,6 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 .work .sec-head{grid-template-columns:minmax(0,1fr)}
 .sec-head h2[data-fit],.contact h2[data-fit]{max-width:none}
 .about h2[data-fit]{max-width:34rem} /* same measure as the About paragraphs, so the stack ends on their edge */
-/* service links: arrow follows the last word instead of floating at the card edge; taller tap area */
-.svc-links li{padding:.3rem 0}
-.svc-links a{display:inline;padding:.65rem 0;line-height:1.45;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.svc-links a:after{display:inline-block;margin-left:.45rem}
 /* subtext on the card grid: lede across the first two card columns, the local line in the third, first baselines shared */
 @media (min-width:981px){
   .svc-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1rem;align-items:baseline}
@@ -976,23 +982,32 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
           <h3>Websites for local businesses</h3>
           <p>Responsive websites, redesigns and landing pages created around what your customers actually need to do.</p>
           <ul class="svc-links">
-            <li><a href="/web-design/restaurants/">Restaurant Website&nbsp;Design</a></li>
-            <li><a href="/web-design/breweries-wineries-distilleries/">Brewery, Winery &amp; Distillery Website&nbsp;Design</a></li>
-            <li><a href="/web-design/retail/">Retail &amp; Small Shop Website&nbsp;Design</a></li>
-            <li><a href="/web-design/attractions-events/">Attraction &amp; Event Venue Website&nbsp;Design</a></li>
-            <li><a href="/web-design/contractors-home-services/">Contractor &amp; Home Services Website&nbsp;Design</a></li>
+            <li style="--i:0"><a href="/web-design/restaurants/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v6a2 2 0 0 0 4 0V3"/><path d="M9 11v10"/><path d="M17 21V3c-2 1.6-3 4.2-3 7v4h3"/></svg></span><span class="nm">Restaurant<span class="svc-sr"> Website&nbsp;Design</span></span></a></li>
+            <li style="--i:1"><a href="/web-design/breweries-wineries-distilleries/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8l-.4 5.2a3.6 3.6 0 0 1-7.2 0z"/><path d="M8.3 6.5h7.4"/><path d="M12 12v8"/><path d="M8.5 21h7"/></svg></span><span class="nm">Brewery, Winery &amp; Distillery<span class="svc-sr"> Website&nbsp;Design</span></span></a></li>
+            <li style="--i:2"><a href="/web-design/retail/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 13H6.2z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg></span><span class="nm">Retail &amp; Small Shop<span class="svc-sr"> Website&nbsp;Design</span></span></a></li>
+            <li style="--i:3"><a href="/web-design/attractions-events/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 7h17v3.2a1.8 1.8 0 0 0 0 3.6V17h-17v-3.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v1.5"/><path d="M14.5 11.2v1.6"/><path d="M14.5 15v1.5"/></svg></span><span class="nm">Attraction &amp; Event Venue<span class="svc-sr"> Website&nbsp;Design</span></span></a></li>
+            <li style="--i:4"><a href="/web-design/contractors-home-services/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 4.5l8.5 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span><span class="nm">Contractor &amp; Home Services<span class="svc-sr"> Website&nbsp;Design</span></span></a></li>
           </ul>
         </div>
         <div class="svc-card">
           <h3>Interactive presentations</h3>
           <p>Pitch decks and browser-based presentations designed to work in the room and as a link afterward.</p>
           <ul class="svc-links">
-            <li><a href="/web-design/presentations/">Interactive Presentation&nbsp;Design</a></li>
+            <li style="--i:0"><a href="/web-design/presentations/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M8 10h7"/><path d="M12.5 7.5 15 10l-2.5 2.5"/></svg></span><span class="nm">Sales pitches</span></a></li>
+            <li style="--i:1"><a href="/web-design/presentations/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a5.5 5.5 0 1 1 0 11a5.5 5.5 0 1 1 0-11z"/><path d="M8.6 12.8 7 21l5-2.5 5 2.5-1.6-8.2"/></svg></span><span class="nm">Membership &amp; sponsorship decks</span></a></li>
+            <li style="--i:2"><a href="/web-design/presentations/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16v4H4z"/><path d="M7 6.5V8M12 6.5V8M17 6.5V8"/><path d="M7 16v1.5M12 16v1.5M17 16v1.5"/></svg></span><span class="nm">Board meetings</span></a></li>
+            <li style="--i:3"><a href="/web-design/presentations/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3"/><path d="M9 10h6M9 13h6"/><path d="M9 17.5c1-1.2 2-1.2 2.5 0s1.5 1.2 3.5-.5"/></svg></span><span class="nm">Partner proposals</span></a></li>
+            <li style="--i:4"><a href="/web-design/presentations/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18v11H3z"/><path d="M12 15v4.5"/><path d="M8 21l4-1.5 4 1.5"/><path d="M10.5 7.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/></svg></span><span class="nm">Screens at events</span></a></li>
           </ul>
         </div>
         <div class="svc-card">
           <h3>Digital graphics</h3>
           <p>Email graphics, social media templates and coordinated campaign visuals for launches, events and seasonal promotions.</p>
+          <ul class="svc-links">
+            <li style="--i:0"><a href="/services/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3.5 6.8 12 13l8.5-6.2"/></svg></span><span class="nm">Email graphics</span></a></li>
+            <li style="--i:1"><a href="/services/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7z"/><path d="M10.5 18.5h3"/><path d="M12 14.2l-2.2-2.1a1.4 1.4 0 0 1 2.2-1.7 1.4 1.4 0 0 1 2.2 1.7z"/></svg></span><span class="nm">Social media templates</span></a></li>
+            <li style="--i:2"><a href="/services/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l8 4V6l-8 4z"/><path d="M18 9.5a3.5 3.5 0 0 1 0 5"/><path d="M7 14l1 5h2.2"/></svg></span><span class="nm">Campaign visuals</span></a></li>
+          </ul>
         </div>
       </div>
       <a class="btn svc-btn" href="/services/">Explore all services <span aria-hidden="true">&rarr;</span></a>
@@ -1555,6 +1570,14 @@ if(innerWidth >= 620) document.querySelectorAll("video[data-poster-lg]").forEach
     if(CW[ci] === "good.") setTimeout(() => confetti(cw), 350); };
   const cio = new IntersectionObserver(es => es.forEach(e => { clearInterval(ct); if(e.isIntersecting) ct = setTimeout(() => { swapContact(); ct = setInterval(swapContact, 2800); }, 3600); }), {threshold:.2});
   if(cw) cio.observe(cw);
+  /* service icons draw in when their card scrolls into view */
+  /* uses real path lengths (like the handwritten notes) because Safari ignores pathLength on dashes */
+  if(!calm && "IntersectionObserver" in window){ document.querySelectorAll(".svc-links").forEach(ul => {
+    const ps = [...ul.querySelectorAll(".ic path")].map(p => { const L = Math.ceil(p.getTotalLength()) + 2; p.style.strokeDasharray = L + " " + L; p.style.strokeDashoffset = L; return p; });
+    const o = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) return; o.disconnect();
+      ps.forEach(p => { const i = +getComputedStyle(p.closest("li")).getPropertyValue("--i") || 0;
+        p.style.transition = `stroke-dashoffset .9s cubic-bezier(.5,0,.2,1) ${150 + i*140}ms`; requestAnimationFrame(() => requestAnimationFrame(() => p.style.strokeDashoffset = 0)); }); }), {threshold:.25});
+    o.observe(ul); }); }
 
   /* contact heading locked to the column: "Let's make" and "something" each fill the width,
      and the rotating word gets the one size at which the longest word in CW fills it, so no word is ever cut off */

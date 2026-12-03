@@ -43,10 +43,6 @@ CSS_HOME = """
 .work .sec-head{grid-template-columns:minmax(0,1fr)}
 .sec-head h2[data-fit],.contact h2[data-fit]{max-width:none}
 .about h2[data-fit]{max-width:34rem} /* same measure as the About paragraphs, so the stack ends on their edge */
-/* service links: arrow follows the last word instead of floating at the card edge; taller tap area */
-.svc-links li{padding:.3rem 0}
-.svc-links a{display:inline;padding:.65rem 0;line-height:1.45;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.svc-links a:after{display:inline-block;margin-left:.45rem}
 /* subtext on the card grid: lede across the first two card columns, the local line in the third, first baselines shared */
 @media (min-width:981px){
   .svc-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1rem;align-items:baseline}
