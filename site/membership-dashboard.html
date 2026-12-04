@@ -675,6 +675,7 @@ img[data-zoom]{cursor:zoom-in}
 .gchips{list-style:none;margin:1.2rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
 .gchips li{font:600 .82rem/1 var(--body);padding:.45rem .75rem;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--teal)}
 .gcta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .reelbtn{margin-left:auto;width:1.6rem;height:1.6rem;border-radius:50%;border:0;cursor:pointer;background:rgba(80,140,155,.25);color:var(--paper);display:grid;place-items:center;flex:none}
 .reelbtn:hover{color:var(--sun)}
 .reelbtn svg{width:.7rem;height:.7rem}
@@ -1025,7 +1026,7 @@ main .browser{width:100%!important}
 
 <main id="main">
   <!-- Built from Aja's handoff brief (Dec 4). Copy is hers, word for word. "Screen to add" / "Reel to add" boxes are placeholders
-       for captures from the SAMPLE dashboard (fictional figures only). Held: "Explore the Dashboard" buttons until the public demo URL exists. -->
+       for captures from the SAMPLE dashboard (fictional figures only). The "Explore the Dashboard" buttons open the hosted sample at /dashboard-demo/. -->
   <section class="intro">
     <div class="wrap">
       <a class="back" href="index.html#work"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Work</a>
@@ -1043,7 +1044,7 @@ main .browser{width:100%!important}
           <p class="concept"><b>Context:</b> A self-initiated project created to support my professional role, not a commissioned design project.</p>
           <p class="concept disclaim"><b>All figures are sample data.</b> All figures shown throughout this case study and the interactive demo are fictional sample data created to protect the organization’s information.</p>
           <div class="gcta">
-            <!-- HELD until the public sample dashboard URL exists: <a class="btn" href="PUBLIC-URL">Explore the Dashboard</a> -->
+            <a class="btn" href="dashboard-demo/" target="_blank" rel="noopener">Explore the Dashboard<span class="sr-only"> (opens in a new tab)</span></a>
             <a class="btn" href="#story" data-readstory>Behind the Design <span aria-hidden="true">&darr;</span></a>
           </div>
         </div>
@@ -1429,7 +1430,7 @@ main .browser{width:100%!important}
           <p>I’ve created a separate version of the dashboard using fictional sample data, so you can click around, experiment with the visualizations, and see how everything works together.</p>
           <h3 class="subh">A few things to try</h3>
           <ul class="mlist"><li>Press Play on the Map page.</li><li>Explore individual towns in the circular visualization.</li><li>Select a business type in the streamgraph.</li><li>Switch between years on the Growth page.</li><li>Press G on desktop to reveal the underlying grid.</li><li>Open the information panel on any page.</li></ul>
-          <!-- HELD until the public URL is confirmed: <div class="gcta"><a class="btn" href="PUBLIC-URL">Explore the Interactive Dashboard</a></div> -->
+          <div class="gcta"><a class="btn" href="dashboard-demo/" target="_blank" rel="noopener">Explore the Interactive Dashboard<span class="sr-only"> (opens in a new tab)</span></a></div>
           <p class="concept">This demonstration uses entirely fictional sample figures. It does not contain the organization’s actual membership or financial data.</p>
         </div>
         <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Sample dashboard</span></div><div class="shot"><div class="todo-shot" role="img" aria-label="Placeholder preview"><b>Preview to add</b>Links to the public sample dashboard once it’s hosted</div></div></div>

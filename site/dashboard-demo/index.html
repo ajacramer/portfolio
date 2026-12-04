@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Membership Dashboard (sample data) | Aja Cramer Designs</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A clickable sample of the membership dashboard Aja Cramer designed. Every number is invented.">
+<meta name="theme-color" content="#171B37">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="fonts/BarlowCondensed-ExtraBoldItalic.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/Barlow-Regular.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:'Barlow';src:url(fonts/Barlow-Bold.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow';src:url(fonts/Barlow-BoldItalic.woff) format('woff');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'Barlow';src:url(fonts/Barlow-ExtraBold.woff) format('woff');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow';src:url(fonts/Barlow-ExtraBoldItalic.woff) format('woff');font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:'Barlow';src:url(fonts/Barlow-Medium.woff) format('woff');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow';src:url(fonts/Barlow-Regular.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow';src:url(fonts/Barlow-SemiBold.woff) format('woff');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(fonts/BarlowCondensed-Black.woff) format('woff');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(fonts/BarlowCondensed-BlackItalic.woff) format('woff');font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(fonts/BarlowCondensed-Bold.woff) format('woff');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(fonts/BarlowCondensed-BoldItalic.woff) format('woff');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(fonts/BarlowCondensed-ExtraBold.woff) format('woff');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(fonts/BarlowCondensed-ExtraBoldItalic.woff) format('woff');font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(fonts/BarlowCondensed-SemiBold.woff) format('woff');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(fonts/BarlowCondensed-SemiBoldItalic.woff) format('woff');font-weight:600;font-style:italic;font-display:swap}
+html,body{margin:0;background:#171B37;color:#F4F9FC;font-family:Barlow,system-ui,sans-serif;font-size:17px}
+#dash-root{--cds-radius:22px;min-height:100vh}
+.dash-skeleton{position:relative;min-height:2em;border-radius:12px;background:linear-gradient(90deg,rgba(184,190,214,.08),rgba(184,190,214,.16),rgba(184,190,214,.08));background-size:200% 100%;animation:dashSk 1.4s ease-in-out infinite}
+@keyframes dashSk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.dash-skeleton{animation:none}}
+</style>
+<link rel="stylesheet" href="vf-a.css">
+<link rel="stylesheet" href="vf-b.css">
+<link rel="stylesheet" href="vf-c.css">
+<script src="d3.min.js"></script>
+<script src="dash-shim.js"></script>
+</head>
+<body>
+<div id="dash-root">
+<div class="vf">
+  <div class="vf-side">
+  <nav class="vf-nav" id="side-nav" aria-label="Dashboard sections">
+    <div class="vf-nav-brand"><svg viewBox="0 0 194 186" aria-hidden="true"><path fill="url(#vfLogoGrad)" fill-rule="evenodd" d="M97 0 74 48 66 62 0 71 48 120 37 186 38 186 98 155 157 186 146 120 194 72 160 66 155 66 98 124 96 124 64 90 64 90 80 74 98 90 126 61 126 58Z"/></svg><span><b>Membership</b><small>Progress 2026</small></span></div>
+    <p class="vf-nav-label">Report</p>
+    <button type="button" data-go="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Overview</button>
+    <button type="button" data-go="growth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Growth</button>
+    <button type="button" data-go="retention"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Retention</button>
+    <button type="button" data-go="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button>
+    <button type="button" class="vf-nav-morebtn" aria-expanded="false" aria-controls="nav-more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>More</button>
+    <div class="vf-nav-more" id="nav-more" role="group" aria-label="More sections">
+    <button type="button" data-go="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Map</button>
+    <button type="button" data-go="members"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Members</button>
+    <p class="vf-nav-label">Revenue</p>
+    <button type="button" data-go="revenue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.6 5 3 5 1.4 5 3.5-2.2 3-5 3-5-1.1-5-3"/></svg>Co-op revenue</button>
+    </div>
+    <p class="vf-nav-sample" id="sample-note" role="note"><i aria-hidden="true">!</i><b>Sample data — not real figures</b><span>Every number here is invented for this portfolio copy; the trends follow the real dashboard.</span></p>
+  </nav>
+  <button type="button" class="vf-notes-btn" aria-haspopup="dialog" aria-controls="notes"><span class="vf-notes-i" aria-hidden="true">i</span><span class="vf-notes-t">How these numbers are defined</span></button>
+  <dialog class="vf-notes" id="notes" aria-labelledby="notes-h">
+    <h2 class="vf-notes-h" id="notes-h">About the numbers on this page</h2>
+    <ul>
+      <li data-for="overview growth retention history map members revenue"><b>Sample data, not real figures.</b> This is a portfolio copy of a dashboard I built for myself as Membership Sales Manager at the Valley Forge Tourism &amp; Convention Board, to track my numbers and report them to my supervisors. Every number on it is invented. The trends follow the real dashboard: steady growth, a pandemic drop and recovery, one renewal season each winter since 2022, and co-op revenue climbing toward its goal.</li>
+      <li data-for="overview"><b>Current members</b> is the latest month-end count. “This time last year” is the count at the same month-end last year.</li>
+      <li data-for="overview"><b>New members this year</b> counts the new and reinstated members logged each month since January.</li>
+      <li data-for="members"><b>Business type share</b> is each type’s share of that year’s members, so the shares in each year add up to 100%. 2022–2025 stand in for official figures; the other years stand in for estimates made from the year-end rosters.</li>
+      <li data-for="members"><b>Members by dues level</b> groups members on the latest roster by the dues they pay and their member type. Hotels and gratis members with no dues are shown separately; “other no-dues” covers reciprocal and complimentary members and anyone else listed with no dues.</li>
+      <li data-for="overview growth retention history"><b>Renewal timing</b> changed in January 2022: every member now renews in January, and mid-year joiners are pro-rated to the end of the year. Before that, each member renewed on the anniversary of joining, so cancellations were spread across the year.</li>
+      <li data-for="map"><b>The map</b> counts members by town. Dots sit at approximate town centres. The county outline is Montgomery County’s official boundary (Montgomery County GIS via PASDA, 2022), simplified for the map. Members outside Montgomery County are listed beside the map instead. The map steps through every monthly roster (a few months have no roster and are skipped), and the last step is today’s member list. “Joined” and “left” compare each roster with the one before.</li>
+      <li data-for="retention"><b>With us 10+ years</b> uses each member’s join date.</li>
+      <li data-for="overview"><b>Goal</b> is the year’s membership target (current count plus members still to go).</li>
+      <li data-for="retention"><b>Renewal-season low</b> is the lowest count recorded in the year, usually right after February–March cancellations.</li>
+      <li data-for="revenue"><b>Co-op &amp; sponsorship revenue</b> covers co-op advertising (billboards, guide advertising, digital advertising and other co-op) and event sponsorship (golf outing, annual luncheon and, from 2026, the women’s event). There is no 2020 sheet. The latest year runs through its latest month with revenue logged, and “vs last year” compares the same months.</li>
+      <li data-for="revenue"><b>Goals</b> in this sample are $280,000 for 2024, $310,000 for 2025 and $365,000 for 2026, with stretch goals of $300,000, $325,000 and $380,000. 2023 shows a $160,000 budget instead.</li>
+      <li data-for="revenue">Totals only: no sponsor names or what any single sponsor paid.</li>
+      <li data-for="growth"><b>Ins &amp; outs</b> uses the new, reinstated and canceled counts logged each month, starting from the previous December’s count.</li>
+      <li data-for="overview retention"><b>Renewal rate</b> is the share of businesses on last November’s roster that are on the latest roster.</li>
+      <li data-for="retention"><b>Members who came back</b> are businesses on the latest roster that weren’t on last November’s but had been members before. <b>First-time members</b> had never appeared on a roster.</li>
+      <li data-for="retention"><b>Already collected</b> is the share of deposits so far that are assigned to next year or later.</li>
+      <li data-for="history">The long view uses the month-end counts and monthly dues revenue.</li>
+    </ul>
+    <button type="button" class="vf-notes-close">Close</button>
+  </dialog>
+  </div>
+  <div class="vf-main">
+  <header class="vf-hero" id="hero" data-view="overview">
+    <div>
+      <h1 class="vf-logo"><svg class="vf-logo-svg" viewBox="0 0 938 189" role="img" aria-label="Valley Forge &amp; Montgomery County, PA Membership"><defs><linearGradient id="vfLogoGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--c4)"/><stop offset=".45" style="stop-color:var(--c0)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient></defs><path fill="url(#vfLogoGrad)" fill-rule="evenodd" d="M97 0 74 48 66 62 0 71 48 120 37 186 38 186 98 155 157 186 146 120 194 72 160 66 155 66 98 124 96 124 64 90 64 90 80 74 98 90 126 61 126 58ZM924 74 919 71 914 70 878 70 876 71 862 182 862 186 884 186 884 186 890 142 891 140 908 140 918 136 924 132 932 122 934 116 936 107 936 92 932 82ZM897 90 907 90 909 92 913 96 914 100 914 106 912 114 910 116 904 121 894 122 892 120 896 93ZM860 70 841 70 838 73 825 182 826 186 846 186 848 186 862 72ZM764 70 761 72 756 116 755 119 755 124 747 185 748 186 768 186 770 185 776 140 776 138 792 138 793 146 791 156 788 186 810 186 810 185 810 181 812 178 812 173 812 170 812 165 814 162 818 124 818 122 818 116 824 72 822 70 804 70 802 71 796 118 794 118 779 118 778 117 784 76 784 71 782 70ZM614 70 612 72 611 77 611 82 610 85 610 90 609 94 598 186 599 186 620 186 620 186 626 140 628 138 632 138 634 140 640 184 641 186 662 186 664 186 664 183 654 136 664 127 670 116 672 108 672 92 670 85 668 80 663 75 655 71 650 70ZM633 90 644 90 648 94 650 98 650 107 648 113 644 118 638 120 630 120 628 119 632 100 632 94ZM544 70 541 72 537 108 536 111 536 116 535 119 535 124 527 185 528 186 586 186 586 185 588 173 588 170 588 167 554 167 552 166 556 140 556 138 576 138 578 136 580 126 580 119 578 118 558 118 560 104 562 90 597 90 598 88 600 72 598 70ZM468 70 466 71 465 74 461 112 460 115 460 120 452 180 452 186 491 186 501 184 508 179 513 174 518 166 520 154 520 144 518 134 511 126 518 120 522 113 526 100 526 92 524 84 519 78 512 73 505 71 496 70ZM482 135 492 136 496 140 498 143 498 153 496 160 491 165 486 167 478 167 476 165 478 154 480 140ZM486 90 496 90 498 92 502 96 503 99 503 104 501 111 497 116 493 118 482 118 486 92ZM380 70 377 73 377 78 376 81 371 128 370 130 370 136 369 138 369 144 364 179 364 186 385 186 386 184 394 114 396 113 397 114 397 116 406 140 407 140 422 114 424 114 416 185 416 186 437 186 438 184 452 72 450 70 430 70 411 103 410 102 400 72 398 70ZM310 70 307 72 306 77 306 82 305 86 293 186 294 186 351 186 352 184 354 172 354 169 354 167 320 167 318 166 322 140 322 138 343 138 346 124 346 119 344 118 325 118 324 118 326 102 326 100 327 92 328 90 363 90 364 88 366 72 364 70ZM221 70 219 72 218 76 205 186 226 186 228 186 236 113 238 113 247 140 248 140 264 114 266 112 266 114 265 116 257 186 278 186 280 186 294 72 292 70 272 70 254 101 252 103 250 100 242 72 240 70ZM728 70 723 69 712 69 702 72 697 75 691 80 685 90 683 98 683 112 687 122 696 132 714 148 717 152 717 159 714 164 709 168 704 168 700 164 698 160 700 154 699 151 679 150 677 152 676 166 678 174 681 178 685 182 692 186 700 188 708 188 721 184 732 176 738 166 740 158 740 146 736 138 727 127 716 118 708 110 705 104 706 98 708 92 712 90 717 89 719 90 723 94 724 106 744 106 746 102 746 90 744 84 740 78 736 74Z"/><path style="fill:var(--color-fg-muted)" fill-rule="evenodd" d="M866 46 864 46 862 46 861 54 864 54 866 46ZM916 24 912 24 911 26 903 50 904 52 907 51 909 46 914 46 916 52 918 51 918 34ZM914 32 914 42 910 43 910 39ZM898 25 888 24 884 50 884 51 886 52 888 51 890 40 896 40 900 34 900 28ZM895 28 896 30 896 34 892 37 890 36 891 30 892 28ZM859 24 855 25 852 34 850 34 850 26 848 24 845 25 848 38 848 46 847 48 848 52 850 52 852 50 852 40 860 26ZM838 24 825 24 824 26 824 28 829 29 826 50 827 52 830 52 830 50 832 30 834 28 838 28ZM804 24 802 30 800 51 803 52 804 50 804 42 806 38 806 37 810 50 810 52 814 52 814 50 818 25 814 24 813 26 812 38 811 38 808 25ZM794 24 791 24 790 26 788 46 786 48 784 48 782 46 784 24 782 24 780 26 778 46 779 49 782 52 786 52 792 48 794 28ZM720 24 716 24 715 26 712 34 710 32 710 26 709 24 706 25 709 40 708 51 708 52 712 51 712 41 720 26ZM686 24 683 51 687 51 688 40 690 40 692 50 694 52 696 52 697 50 695 39 698 36 700 32 698 27 695 24ZM694 28 695 30 695 34 692 36 690 36 689 36 690 30 690 28ZM667 24 666 27 664 51 675 52 676 50 676 48 669 48 668 46 668 41 670 40 674 39 674 36 670 36 670 32 671 28 678 28 680 26 679 24ZM643 24 642 26 639 51 642 52 644 50 645 36 646 36 648 40 648 40 652 35 652 38 651 51 654 52 656 48 658 25 654 24 649 32 646 25ZM592 24 578 25 578 28 582 29 581 45 580 48 580 52 583 52 584 50 586 30 588 28 592 28 592 28ZM558 24 556 28 556 34 555 36 554 50 554 52 558 51 558 40 560 38 561 38 564 50 564 52 567 52 568 50 572 25 568 24 567 26 566 38 565 38 564 36 562 26 560 24ZM512 24 510 29 508 51 511 52 512 50 514 36 514 35 516 40 518 40 520 36 521 36 520 51 523 52 524 45 526 25 523 24 518 32 516 30 515 25ZM443 24 440 51 452 52 452 50 452 48 445 48 444 46 444 41 446 40 450 40 450 36 446 36 446 30 447 28 454 28 456 27 456 25ZM400 24 397 51 401 51 402 40 404 40 406 50 408 52 411 51 409 39 412 36 414 32 412 27 409 24ZM408 28 409 30 409 34 406 36 404 36 403 36 404 30 404 28ZM372 24 360 24 359 26 359 30 356 50 357 52 360 52 360 50 362 40 362 40 367 40 368 38 367 36 363 36 362 35 363 29 371 28 372 27ZM340 24 336 25 334 32 332 34 332 32 331 26 330 24 326 25 330 40 328 51 330 52 332 51 334 40 341 26ZM308 24 307 26 304 50 305 52 316 52 317 50 317 48 310 48 308 46 310 40 310 40 315 40 316 36 310 36 310 30 312 28 319 28 320 25ZM288 24 285 51 297 52 298 50 298 48 290 47 292 25ZM270 24 268 30 266 51 278 52 278 48 270 47 273 25ZM256 24 252 24 251 26 243 50 244 52 247 51 249 46 254 46 255 51 258 51 258 32ZM254 33 254 42 250 43 250 40 252 34ZM241 24 237 25 233 40 232 41 231 38 230 25 226 24 226 26 228 50 230 52 232 52 234 50 242 26ZM768 24 765 24 762 25 760 26 758 30 756 48 757 49 760 52 765 52 767 50 770 48 770 46 772 28 772 27ZM766 28 768 30 767 42 766 46 763 48 760 46 762 34 762 30ZM748 24 744 24 741 25 739 26 737 30 736 48 736 49 740 52 744 52 746 50 748 48 750 46 749 44 746 44 742 48 740 46 740 35 742 30 745 28 747 30 748 32 750 32 751 32 750 27ZM628 24 622 26 620 30 618 40 618 48 622 52 626 52 628 50 632 47 634 28 631 25ZM627 28 630 31 628 44 627 46 624 48 622 46 624 31ZM606 24 600 26 598 30 596 48 597 49 600 52 605 52 607 50 610 48 610 46 611 38 605 37 604 38 604 40 606 42 606 46 603 48 600 46 602 30 606 28 608 30 608 33 612 33 612 32 612 27 610 25ZM542 24 537 26 534 30 532 46 533 49 536 52 540 52 543 50 546 48 546 44 548 29 548 27 546 25ZM542 28 544 31 543 40 542 46 538 48 536 46 538 32 538 30ZM478 24 476 26 474 30 474 33 476 37 472 41 471 44 471 48 474 52 480 52 483 50 486 52 488 52 486 46 490 42 487 40 484 43 482 39 482 38 486 33 486 28 484 25 482 24ZM478 41 481 45 481 46 479 48 476 48 475 46 476 43ZM482 28 482 31 480 34 478 31 480 28ZM430 24 427 24 424 25 422 26 420 31 418 48 419 49 422 52 427 52 429 50 432 48 432 46 432 41 434 38 432 37 427 37 426 38 426 40 428 41 428 44 427 47 425 48 422 46 424 35 425 30 428 28 430 30 430 33 434 32 434 28ZM386 24 380 26 378 28 377 32 376 48 380 52 384 52 387 50 390 46 392 28 389 25ZM385 28 387 30 386 44 385 46 382 48 380 45 380 42 380 36 382 30 383 28Z"/></svg></h1>
+      <p class="vf-sub" data-fit="w" data-fit-min="16" data-fit-max="44">Progress report · through <span data-draw="asof">—</span> <span data-draw="yr" data-source="kpi" data-field="year" data-row="0">—</span></p>
+      <div class="vf-big"><span class="vf-bignum" data-fit="rest" data-fit-max="420" data-draw="h-big" data-source="kpi" data-field="current" data-row="0" data-fetchpriority="high">—</span><span class="vf-bigside"><span class="vf-bigicon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><span class="vf-biglbl" data-fit="h">Current<br>members</span></span></div>
+      <p class="vf-lede">That’s <b data-draw="h-lead" data-source="kpi" data-field="change_abs" data-row="0">—</b> <span data-draw="h-leadword">—</span> where we stood at this point last year<span class="vf-if-short"> — and just <b data-draw="h-togo" data-source="kpi" data-field="to_goal" data-row="0">—</b> away from the <b data-draw="h-goal" data-source="kpi" data-field="goal" data-row="0">—</b>-member goal.</span><span class="vf-if-met" hidden> — and past the <b data-draw="h-goal2" data-source="kpi" data-field="goal" data-row="0">—</b>-member goal.</span><span data-draw="goalstate"></span></p>
+      <div class="vf-insights" data-draw="insights" data-source="kpi retNow payments mapStats duesNow" aria-label="Highlights"></div>
+    </div>
+    <div class="vf-ring" id="goal-ring" data-draw="gauge" data-source="kpi" role="img" aria-label="Progress toward the membership goal"></div>
+    <div class="vf-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <section class="vf-bento" id="kpis" data-view="overview" aria-label="This year at a glance">
+    <div class="vf-card vf-pulse vf-span-3"><div class="vf-minis" id="ministats" data-draw="ministats" data-source="yearStats retNow payments monthly retention" aria-label="This year at a glance"></div></div>
+    <div class="vf-card vf-span-2">
+      <div class="vf-card-head"><p class="vf-kpi-label" data-draw="t-traj" data-source="kpi"></p><div class="vf-chips vf-chips-sm" data-draw="yearchips" data-source="fluctuation" role="group" aria-label="Highlight a year"></div></div>
+      <div class="vf-chart" data-draw="traj" data-source="fluctuation kpi" id="traj-chart" style="min-height:280px"></div>
+    </div>
+    <div class="vf-card vf-score"><p class="vf-kpi-label" style="margin:0 0 6px" data-draw="t-score" data-source="kpi yearStats duesNow retention"></p><ul class="vf-goals" data-draw="goals" data-source="kpi yearStats duesNow retention" id="goal-list"></ul></div>
+  </section>
+
+  <section class="vf-sec" id="lows" data-view="retention">
+    <p class="vf-kicker">Retention · Renewal season</p>
+    <h2 class="vf-h2"><span class="vf-h2-t" data-fit="w"><span class="vf-l">A higher floor</span> <span class="vf-l">every renewal season</span></span></h2>
+    <p class="vf-note">This year’s lowest point was <b data-draw="n-lowgap" data-source="kpi" data-field="low_gap_abs" data-row="0">—</b> members <span data-draw="n-lowword">—</span> the best low of any year since 2022, so the climb starts from a higher base.</p>
+    <div class="vf-card">
+      <div class="vf-chart" data-draw="dumbbell" data-source="lows" id="lows-chart" style="min-height:240px"></div>
+      <ul class="vf-legend"><li><span class="vf-sw vf-sw-low"></span>Lowest count</li><li><span class="vf-sw vf-sw-hi"></span>Latest / year-end count</li></ul>
+    </div>
+    <div class="vf-stats" id="retention-stats">
+      <div class="vf-card vf-stat"><p class="vf-kpi-label">Renewal rate</p><div class="vf-liquid-row"><div class="vf-liquid" id="renewal-liquid" data-draw="r-liquid" data-source="retNow"></div><span class="vf-kpi-sub"><b data-draw="r-kept" data-source="retNow" data-field="still_members" data-row="0">—</b> of the <b data-draw="r-then" data-source="retNow" data-field="members_then" data-row="0">—</b> members in <span data-draw="r-from" data-source="retNow" data-field="from" data-row="0">—</span> are still members today</span></div></div>
+      <div class="vf-card vf-stat"><p class="vf-kpi-label">Members who came back</p><div class="vf-liquid-row"><div class="vf-liquid" data-draw="ring-wins" data-source="retNow" id="ring-wins"></div><div class="vf-stat-text"><span class="vf-stat-num" data-draw="r-wins" data-source="retNow" data-field="winbacks" data-row="0">—</span><span class="vf-kpi-sub">former members rejoined this year, alongside <b data-draw="r-first" data-source="retNow" data-field="first_time" data-row="0">—</b> first-time members</span></div></div></div>
+      <div class="vf-card vf-stat"><p class="vf-kpi-label">With us 10+ years</p><div class="vf-liquid-row"><div class="vf-liquid" data-draw="ring-ten" data-source="tenureStats kpi" id="ring-ten"></div><div class="vf-stat-text"><span class="vf-stat-num" data-draw="t-ten" data-source="tenureStats" data-field="ten_plus" data-row="0">—</span><span class="vf-kpi-sub">of today’s members joined in <b data-draw="t-cutoff" data-source="tenureStats" data-field="cutoff" data-row="0">—</b> or earlier; the longest-standing has been a member since <b data-draw="t-oldest" data-source="tenureStats" data-field="oldest_year" data-row="0">—</b></span></div></div></div>
+    </div>
+    <div class="vf-two">
+      <div class="vf-card"><p class="vf-kpi-label" data-draw="t-retline" data-source="retention"></p><div class="vf-chart" data-draw="retline" data-source="retention" id="retention-chart" style="min-height:220px"></div></div>
+      <div class="vf-card"><p class="vf-kpi-label" data-draw="t-dots" data-source="tenure kpi"></p><div class="vf-chart vf-dots" data-draw="memberdots" data-source="tenure kpi" id="member-dots" style="min-height:220px"></div></div>
+    </div>
+  </section>
+
+  <section class="vf-sec" id="flow" data-view="growth">
+    <p class="vf-kicker">Growth · Ins &amp; outs</p>
+    <h2 class="vf-h2"><span class="vf-h2-t" data-fit="w"><span class="vf-l">Where the year’s</span> <span class="vf-l">change came from</span></span></h2>
+    <p class="vf-note">Every new member and cancellation logged in <b data-draw="f-year" data-source="flowFocus" data-field="year" data-row="0">—</b>, month by month. Tap a year to compare.</p>
+    <div class="vf-chips" data-draw="yearchips" data-source="fluctuation" role="group" aria-label="Highlight a year"></div>
+    <div class="vf-split">
+    <div class="vf-card">
+      <div class="vf-eq" id="flow-equation">
+        <div class="vf-eq-item"><span class="vf-eq-num" data-draw="f-start" data-source="flowFocus" data-field="start" data-row="0">—</span><span class="vf-eq-lbl">Started the year</span></div>
+        <span class="vf-eq-op" aria-hidden="true">−</span>
+        <div class="vf-eq-item"><span class="vf-eq-num vf-loss" data-draw="f-lost" data-source="flowFocus" data-field="lost" data-row="0">—</span><span class="vf-eq-lbl">Canceled</span></div>
+        <span class="vf-eq-op" aria-hidden="true">+</span>
+        <div class="vf-eq-item"><span class="vf-eq-num vf-gain" data-draw="f-gained" data-source="flowFocus" data-field="gained" data-row="0">—</span><span class="vf-eq-lbl">Joined</span></div>
+        <span class="vf-eq-op" aria-hidden="true">=</span>
+        <div class="vf-eq-item"><span class="vf-eq-num" data-draw="f-end" data-source="flowFocus" data-field="end" data-row="0">—</span><span class="vf-eq-lbl" data-draw="f-endlbl">—</span></div>
+      </div>
+      <div class="vf-chart" data-draw="flowfall" data-source="flow flowFocus" id="flow-chart" style="min-height:260px;margin-top:22px"></div>
+      <ul class="vf-legend"><li><span class="vf-sw vf-sw-c1"></span>Canceled</li><li><span class="vf-sw vf-sw-c2"></span>Joined (new &amp; reinstated)</li><li><span class="vf-sw vf-sw-c0"></span>Member count</li></ul>
+    </div>
+    <div class="vf-card vf-tablewrap" role="region" aria-label="Month by month table" tabindex="0"><p class="vf-kpi-label" style="margin:0 0 8px">Month by month in <span data-draw="monthlog-year">—</span></p>
+      <table class="vf-table vf-log" data-source="monthly" id="month-log">
+        <thead><tr><th>Month</th><th>Joined</th><th>Lost</th><th>Net</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody data-draw="monthlog"></tbody>
+      </table>
+    </div>
+    </div>
+  </section>
+
+  <section class="vf-sec" id="new-members" data-view="growth">
+    <p class="vf-kicker">Growth · Recruitment</p>
+    <h2 class="vf-h2"><span class="vf-h2-t" data-fit="w" data-draw="h2-new" data-source="kpi"></span></h2>
+    <p class="vf-note">Through <span data-draw="n-newmonth">—</span>, <b data-draw="n-new" data-source="kpi" data-field="ytd_new" data-row="0">—</b> new members have joined this year, against <b data-draw="n-newprior" data-source="kpi" data-field="prior_ytd_new" data-row="0">—</b> by the same month last year.</p>
+    <div class="vf-chips" data-draw="yearchips" data-source="fluctuation" role="group" aria-label="Highlight a year"></div>
+    <div class="vf-two">
+    <div class="vf-card"><p class="vf-kpi-label" data-draw="t-joins" data-source="kpi"></p><div class="vf-chart" data-draw="joins" data-source="newjoins kpi" id="joins-chart" style="min-height:260px"></div></div>
+    <div class="vf-card"><p class="vf-kpi-label" data-draw="t-dotcols" data-source="monthly fluctuation"></p><div class="vf-chart" data-draw="dotcols" data-source="monthly" id="dot-columns" style="min-height:220px"></div><ul class="vf-legend" data-draw="dotcols-key" style="margin-top:10px"></ul></div>
+    </div>
+  </section>
+
+  <section class="vf-sec" id="dues-ahead" data-view="retention">
+    <p class="vf-kicker">Retention · Paying ahead</p>
+    <h2 class="vf-h2"><span class="vf-h2-t" data-fit="w"><span class="vf-l">More members</span> <span class="vf-l">paying ahead</span></span></h2>
+    <p class="vf-note">A growing share of members now pay for two or more years at once, so part of next year’s dues is already in the bank before renewal season starts.</p>
+    <div class="vf-two">
+      <div class="vf-card" id="banked-card"><div data-draw="banked" data-source="banked duesYear" id="banked-viz"></div></div>
+      <div class="vf-card"><p class="vf-kpi-label" style="margin:0 0 4px" data-draw="t-multi" data-source="payments"></p><div class="vf-chart" data-draw="multicols" data-source="payments" id="multiyear-chart" style="min-height:230px"></div><p class="vf-kpi-sub" data-draw="multi-sub" data-source="payments" style="margin:8px 0 0">—</p></div>
+    </div>
+  </section>
+
+  <section class="vf-sec" id="long-view" data-view="history">
+    <p class="vf-kicker">History · The long view</p>
+    <h2 class="vf-h2"><span class="vf-h2-t" data-fit="w" data-draw="h2-long" data-source="monthly"></span></h2>
+    <div class="vf-card"><p class="vf-kpi-label" data-draw="t-long" data-source="monthly"></p><div class="vf-chart" data-draw="longnotes" data-source="monthly" id="long-chart" style="min-height:260px"></div></div>
+    <div class="vf-two">
+    <div class="vf-card"><p class="vf-kpi-label">Since 2022, cancellations arrive in one winter wave</p><p class="vf-kpi-sub" style="margin:0 0 12px">Brighter squares are busier months. Since 2022, cancellations land together each winter instead of trickling in all year.</p><div class="vf-chart" data-draw="heatmap" data-source="monthly" id="month-heatmap" style="min-height:300px"></div></div>
+    <div class="vf-card"><p class="vf-kpi-label" data-draw="t-duesmonth" data-source="duesNow"></p><div class="vf-chart" data-draw="duesmonth" data-source="monthly" id="dues-month" style="min-height:330px"></div></div>
+    </div>
+  </section>
+
+  <section class="vf-sec" id="where" data-view="map">
+    <p class="vf-kicker">Map · Where members are</p>
+    <h2 class="vf-h2"><span class="vf-h2-t" data-fit="w"><span class="vf-l">Member hot spots</span> <span class="vf-l">across the county</span></span></h2>
+    <div class="vf-map-wrap">
+      <div class="vf-card"><div class="vf-map" data-draw="maphist" data-source="mapmonths mapplaces" id="member-map" style="min-height:320px"></div></div>
+      <div class="vf-map-side">
+      <div class="vf-card vf-tv-card"><p class="vf-kpi-label" data-draw="t-townvor" data-source="mapdata"></p><div class="vf-chart vf-tv" data-draw="townvor" data-source="mapdata" id="town-voronoi" style="min-height:320px"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="vf-sec" id="mix" data-view="members">
+    <p class="vf-kicker">Members · Who we serve</p>
+    <h2 class="vf-h2"><span class="vf-h2-t" data-fit="w" data-draw="h2-mix" data-source="mixall"></span></h2>
+    <p class="vf-note">Each band is a business type’s share of members at year end, from 2015 to today. Tap a type to pick it out.</p>
+    <div class="vf-bento vf-bento-mem">
+      <div class="vf-card vf-mem-stream"><p class="vf-kpi-label" data-draw="t-mixbars" data-source="mixall"></p><div class="vf-chart" data-draw="mixstream" data-source="mixall" id="mix-stream" style="min-height:300px"></div></div>
+      <div class="vf-card"><p class="vf-kpi-label" data-draw="t-mixflow" data-source="mixflow"></p><div class="vf-chart" data-draw="mixflow" data-source="mixflow" id="mix-flow" style="min-height:220px"></div><p class="vf-kpi-sub" style="margin:6px 0 0">Year-end roster against the year before. Business types are estimated from business names.</p></div>
+      <div class="vf-card"><p class="vf-kpi-label" data-draw="t-dues" data-source="duesGroups"></p><div data-draw="duesstack" data-source="duesGroups" id="dues-stack" style="min-height:200px"></div></div>
+    </div>
+    <details class="vf-card vf-tablewrap vf-asTable"><summary>Show as a table</summary>
+      <table class="vf-table" data-source="mixall" id="mix-table">
+        <thead><tr data-draw="mixhead"></tr></thead>
+        <tbody data-draw="mixtable"></tbody>
+      </table>
+      <p class="vf-kpi-sub" style="margin:8px 0 0">* Estimated from the year-end rosters.</p>
+    </details>
+  </section>
+
+  <section class="vf-sec" id="coop" data-view="revenue">
+    <p class="vf-kicker">Revenue · Co-op &amp; sponsorship</p>
+    <h2 class="vf-h2"><span class="vf-h2-t" data-fit="w" data-draw="h2-coop" data-source="coopYears"></span></h2>
+    <div class="vf-bento">
+      <div class="vf-card vf-span-3"><div class="vf-coop-band" data-draw="coopband" data-source="coopYears coopmonthly" id="coop-band" style="min-height:180px"></div></div>
+      <div class="vf-card vf-span-2"><p class="vf-kpi-label" data-draw="t-coopcum" data-source="coopYears coopmonthly"></p><div class="vf-chart" data-draw="coopcum" data-source="coopmonthly coopYears" id="coop-cum" style="min-height:300px"></div></div>
+      <div class="vf-card"><p class="vf-kpi-label" data-draw="t-coopmix" data-source="coopYears coopmonthly"></p><div data-draw="coopmix" data-source="coopmonthly coopYears" id="coop-mix" style="min-height:260px"></div></div>
+      <div class="vf-card vf-span-2"><p class="vf-kpi-label" data-draw="t-coopyears" data-source="coopYears"></p><div class="vf-chart" data-draw="coopyears" data-source="coopYears coopmonthly" id="coop-years" style="min-height:280px"></div></div>
+      <div class="vf-card"><p class="vf-kpi-label" data-draw="t-coopevents" data-source="coopmonthly"></p><div data-draw="coopevents" data-source="coopmonthly" id="coop-events" style="min-height:260px"></div></div>
+    </div>
+  </section>
+
+  </div>
+</div>
+</div>
+<script src="vf-data.js"></script>
+<script src="vf-charts.js"></script>
+<script src="vf-icons.js"></script>
+<script src="vf-draw.js"></script>
+<script src="vf-more.js"></script>
+<script src="vf-map.js"></script>
+<script src="vf-viz.js"></script>
+<script src="vf-viz2.js"></script>
+<script src="vf-maphist.js"></script>
+<script src="vf-viz3.js"></script>
+<script src="vf-viz4.js"></script>
+<script src="vf-coop.js"></script>
+<script src="vf-voronoi.js"></script>
+<script src="vf-viz5.js"></script>
+<script src="vf-titles.js"></script>
+<script src="vf-app.js"></script>
+</body>
+</html>

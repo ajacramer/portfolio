@@ -19,3 +19,14 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
     Access-Control-Allow-Origin = "*"
+
+# The sample dashboard is a demo linked from the case study, not a page for search results
+[[headers]]
+  for = "/dashboard-demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/dashboard-demo/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
