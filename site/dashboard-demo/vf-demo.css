@@ -3,3 +3,5 @@
 .vf-hero .vf-bignum{letter-spacing:.02em!important;padding-right:.12em!important;margin-right:-.06em}
 .vf-mini-num,.vf-bank-num,.vf-dl-big,.vf-cb-big,.vf-tv-num,.vf-stat-num,.vf-eq-num,.vf-map-stats b,.vf-hero .vf-ins-n,
 #retention-stats .vf-stat:first-child .vf-kpi-sub>b:first-child{letter-spacing:.015em!important}
+/* Phones: the count, its label and the sentence under it sit centered */
+@media (max-width:760px){.vf-hero .vf-big{justify-content:center!important}.vf-hero .vf-lede{text-align:center!important;margin-inline:auto!important}}
