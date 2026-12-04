@@ -881,6 +881,57 @@ img[data-zoom]{cursor:zoom-in}
 @media (max-width:860px){.ds-steps .xs-step span{display:inline}.ds-steps .xs-step{font-size:1rem}.ds-p>*{grid-column:1/-1}.ds-vis{order:-1;margin-bottom:1.4rem}.ds .xs-steps.ds-steps{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:.8rem}.ds .ds-steps .xs-step{grid-column:auto}.ds-swatches{grid-template-columns:1fr;row-gap:.8rem}.ds-swatches li{display:grid;grid-template-columns:3rem 1fr;column-gap:1rem;align-items:center}.ds-swatches i{grid-row:1/3;aspect-ratio:1;margin:0}.dt-row{grid-template-columns:1fr}.dt-m{margin-top:.3rem}}
 .xs-vis .circlefig .xs-notes{justify-self:stretch;width:100%}
 .ds-fig .ds-top{max-width:none;justify-content:flex-end;padding-right:calc(28.4% - 8px);margin:0 0 .3rem;transform:rotate(-2deg)}
+.ai-sec .head-row.head-stack{row-gap:0}.ai-sec .head-row.head-stack>.sec-head{margin-bottom:0}
+.ai-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);margin-top:1.1rem;align-items:start}
+.ai-copy{grid-column:1/7;width:auto}.ai-copy p{margin:0 0 .9rem}
+.rules{grid-column:8/13;list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.55rem}
+.rules li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 1.6rem;column-gap:1rem;align-items:center;padding:.85rem 1.1rem;border-radius:14px;background:rgba(20,19,42,.35);box-shadow:inset 0 0 0 1.5px rgba(182,156,255,0);transform:translateX(1.2rem);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s,box-shadow .35s,background .35s}
+.rules .rl{grid-column:1;font:700 .74rem/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
+.rules .rt{grid-column:1;font:600 1rem/1.35 var(--body);color:var(--paper);margin-top:.25rem}
+.rules .rk{grid-column:2;grid-row:1/3;width:1.6rem;height:1.6rem;fill:none;stroke:var(--teal-text);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s ease}
+.rules li.in{transform:none;opacity:1}
+.rules li.scan{box-shadow:inset 0 0 0 1.5px var(--sun);background:rgba(182,156,255,.1)}
+.rules li.ok .rk{stroke-dashoffset:0}
+.ai-sub{margin-top:clamp(2.6rem,5vw,3.6rem)}
+.lanes{position:relative;margin-top:1.2rem;display:grid;grid-template-columns:5.5rem minmax(0,1fr);column-gap:var(--g)}
+.ln-tags{grid-column:1;position:relative;z-index:1;display:grid;grid-template-rows:var(--split,50%) 1fr;padding-left:1.2rem}
+.ln-tag{display:flex;align-items:center;font:700 .8rem/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
+.ln-tag-ai{color:var(--teal-text)}
+.lanes::before,.lanes::after{content:"";position:absolute;left:0;right:0;border-radius:16px;z-index:0}
+.lanes::before{top:0;height:var(--split,50%);border-radius:16px 16px 0 0;background:rgba(182,156,255,.07)}
+.lanes::after{top:var(--split,50%);bottom:0;border-radius:0 0 16px 16px;background:rgba(80,140,155,.14)}
+.ln-steps{grid-column:2;position:relative;z-index:1;list-style:none;margin:0;padding:0 1.1rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;column-gap:var(--g);padding-bottom:1.2rem}
+.ln-steps li{position:relative;padding:1rem 1.1rem;border-radius:14px;background:#1B2A52;box-shadow:0 18px 40px -24px rgba(10,9,30,.9);opacity:0;transform:translateY(.8rem);transition:opacity .5s ease calc(var(--i)*.55s + .2s),transform .5s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.55s + .2s);margin:1.2rem 0 0}
+.ln-me{grid-row:1}
+.ln-we{grid-row:1;margin-top:6.5rem!important;box-shadow:inset 0 0 0 1.5px rgba(143,195,207,.45),0 18px 40px -24px rgba(10,9,30,.9)!important}
+.ln-steps li:nth-child(1){grid-column:1}.ln-steps li:nth-child(2){grid-column:2}.ln-steps li:nth-child(3){grid-column:3}.ln-steps li:nth-child(4){grid-column:4}
+.ln-n{display:block;font:800 .8rem/1 var(--head);letter-spacing:.1em;color:var(--sun);margin-bottom:.5rem}
+.ln-we .ln-n{color:var(--teal-text)}
+.ln-steps h4{margin:0 0 .4rem;font:700 1.08rem/1.2 var(--head);color:var(--paper)}
+.ln-steps p{margin:0;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.lanes.in .ln-steps li{opacity:1;transform:none}
+.ln-path{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.ln-path path{fill:none;stroke:var(--sun);stroke-width:2;stroke-dasharray:6 7;opacity:0;transition:opacity .6s ease 1.6s}.lanes.in .ln-path path{opacity:.85}
+.wide-st.ai-st{width:auto!important}
+.ai-st span{white-space:nowrap}
+.pipe2{list-style:none;margin:clamp(2.2rem,4vw,3rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--g)}
+.pipe2 li{display:flex;flex-direction:column}
+.p-trk{position:relative;display:block;height:4px;border-radius:4px;background:rgba(231,227,241,.14);overflow:hidden;margin-bottom:1rem}
+.p-trk i{position:absolute;inset:0;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.4,0,.2,1) calc(var(--i)*.7s)}
+.p-ai .p-trk i{background:var(--teal)}
+.p-n{font:800 clamp(2.6rem,5vw,4.2rem)/.9 var(--head);color:rgba(231,227,241,.16);transition:color .5s ease calc(var(--i)*.7s + .35s)}
+.pipe2 h4{margin:.6rem 0 0;font:700 1.1rem/1.2 var(--head);color:var(--paper)}
+.pipe2.in .p-trk i{transform:none}
+.pipe2.in .p-n{color:var(--sun)}
+.pipe2.in .p-ai .p-n{color:var(--teal-text)}
+@media (prefers-reduced-motion:reduce){.rules li,.ln-steps li{opacity:1;transform:none;transition:none}.rules .rk{stroke-dashoffset:0}.p-trk i{transform:none;transition:none}.p-n{color:var(--sun);transition:none}}
+@media (max-width:860px){.ai-copy,.rules{grid-column:1/-1}.rules{margin-top:1.2rem}
+.lanes{display:block}.lanes::before,.lanes::after,.ln-tags,.ln-path{display:none}
+.ln-steps{grid-template-columns:1fr;grid-template-rows:none;row-gap:.8rem}.ln-steps{padding:0!important}.ln-steps li{grid-column:1!important;grid-row:auto!important;margin:0!important}
+.ln-steps li::after{content:"Me";position:absolute;top:1rem;right:1.1rem;font:700 .72rem/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
+.ln-we::after{content:"Me + Claude"!important;color:var(--teal-text)!important}
+.ai-st span{white-space:normal}
+.pipe2{grid-template-columns:1fr;row-gap:1.1rem}.pipe2 li{display:grid;grid-template-columns:4.2rem 1fr;align-items:center}.p-trk{grid-column:1/-1;margin-bottom:.6rem}.p-n{font-size:2.6rem}.pipe2 h4{margin:0}}
 @media (prefers-reduced-motion:reduce){.xs-p{transition:none}}
 @media (max-width:860px){.xs-steps{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:.4rem}.xs-step span{display:none}.xs-p>*{grid-column:1/-1}.xs-p{align-content:start;align-items:start}.xs-vis{order:-1;margin-bottom:1.2rem}.xs-panels{margin-top:1.2rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -1384,40 +1435,34 @@ main .browser{width:100%!important}
 <div class="dt-row"><span class="dt-s dt-b">Supporting text that explains the numbers.</span><span class="dt-m">Supporting text<br>Barlow 400</span></div></div></div></div><div class="ds-p" role="tabpanel" id="dsp2" aria-labelledby="dst2" inert><div class="ds-copy"><h3>Everything lands somewhere</h3><div class="copy"><p>I’m a big believer in designing with a grid.</p>
           <p>The desktop dashboard uses a 12-column grid, with layouts and typography fitted to its structure. Section headings are sized to span eight columns, with a graphic rule filling the remaining four.</p>
           <p>Even the oversized numbers are fitted to the grid.</p>
-          <p>I added a toggle that lets me reveal the grid directly on the dashboard so I can check alignment as I work.</p></div></div><div class="ds-vis"><figure class="ds-fig"><p class="hn ds-top" aria-hidden="true"><span>Exactly eight columns.</span><svg viewBox="0 0 64 50"><path d="M6 6 C 30 6, 50 20, 54 44"/><path d="M47 37 L 54 44 L 60 35"/></svg></p><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Press G</span></div><div class="shot"><video class="glv" muted loop playsinline preload="none" poster="images/dash/loop-grid.webp" aria-label="The grid overlay switching on and off behind a fitted heading and the chart edges"><source src="images/dash/loop-grid.mp4" type="video/mp4"></video></div></div><div class="xs-notes"><p class="hn hn-ul" aria-hidden="true"><svg viewBox="0 0 64 50"><path d="M58 44 C 34 42, 14 28, 10 6"/><path d="M4 14 L 10 6 L 17 13"/></svg><span>Press G to see the grid.</span></p></div></figure></div></div></div>
+          </div></div><div class="ds-vis"><figure class="ds-fig"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="shot"><video class="glv" muted loop playsinline preload="none" poster="images/dash/loop-grid.webp" aria-label="The 12-column grid overlay switched on while the dashboard moves through Overview, Growth, Retention, Map and Members"><source src="images/dash/loop-grid.mp4" type="video/mp4"></video></div></div></figure></div></div></div>
       </div>
     </div>
   </section>
 
   <!-- 08 -->
-  <section class="sec decisions" data-nav="AI" aria-labelledby="s08">
+  <section class="sec decisions ai-sec" data-nav="AI" aria-labelledby="s08">
     <div class="wrap">
-      <div class="cols alt rise">
-        <div class="copy"><div class="sec-head"><p class="label" data-track="#s08">My process</p><h2 data-fit="28,80" id="s08">My developer buddy <span class="spot">has rules</span></h2></div>
+      <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s08">My process</p><h2 data-fit="28,80" id="s08">My developer AI <span class="spot">has rules</span></h2></div></div>
+      <div class="ai-row">
+        <div class="copy ai-copy rise">
         <p>I use AI as a development partner, but I’m still making the design decisions.</p>
         <p>After working on several projects this way, I realized I was repeatedly explaining the same standards: how I approach typography, how I use grids, how I want layouts to behave on mobile, and what I consider good visual hierarchy.</p>
         <p>So I started putting those standards together into my own design field guide.</p>
         <p>Rather than waiting until something was built and then asking for a long list of fixes, I could give Claude a consistent reference to work from throughout the project.</p>
         <p>I could also ask it to review the dashboard against those standards as we went.</p>
         <p>It didn’t eliminate the need for feedback or experimentation, but it gave us a much better starting point.</p>
-      </div><!-- Field guide excerpts: quoted from Aja's saved Design Field Guide. Aja to confirm which to show. -->
-      <ul class="guide guide-side" aria-label="From my design field guide">
-        <li><span>Grid</span>Lock everything to the grid, every time.</li>
-        <li><span>Hierarchy</span>Settle the order of importance first.</li>
-        <li><span>Data visualization</span>Title each chart with its takeaway, not its topic.</li>
-        <li><span>Mobile</span>Design the phone version on purpose, not as a squeezed desktop.</li>
-        <li><span>Motion</span>Motion explains change and respects reduced-motion.</li>
-        <li><span>Color</span>Never pure white or pure black.</li>
-      </ul></div>
-      <h3 class="subh rise">How we work together</h3>
-      <ul class="why4">
-        <li class="rise"><span class="ic" aria-hidden="true">1</span><div><h3>I establish the direction.</h3><p>The narrative, creative concept, visual references, and design standards.</p></div></li>
-        <li class="rise"><span class="ic" aria-hidden="true">2</span><div><h3>We explore the possibilities.</h3><p>Claude helps me investigate the data, develop alternatives, and build interactive prototypes.</p></div></li>
-        <li class="rise"><span class="ic" aria-hidden="true">3</span><div><h3>I evaluate and refine.</h3><p>I review the results, challenge decisions, test interactions, and decide what stays and what goes.</p></div></li>
-        <li class="rise"><span class="ic" aria-hidden="true">4</span><div><h3>We check against the standards.</h3><p>The design field guide helps maintain consistency as the project evolves.</p></div></li>
-      </ul>
-      <p class="statement wide-st rise">AI helps me build the things I imagine. <span>It doesn’t decide what I should imagine.</span></p>
-      <ol class="pipe"><li class="rise" style="--d:0s"><span class="pn">1</span><h3>My direction</h3></li><li class="rise" style="--d:.08s"><span class="pn">2</span><h3>AI-assisted build</h3></li><li class="rise" style="--d:.16s"><span class="pn">3</span><h3>My review</h3></li><li class="rise" style="--d:.24s"><span class="pn">4</span><h3>Refinement</h3></li><li class="rise" style="--d:.32s"><span class="pn">5</span><h3>Standards check</h3></li></ol>
+        </div><!-- Field guide excerpts: quoted from Aja's saved Design Field Guide. -->
+        <ul class="rules" data-rules aria-label="From my design field guide"><li><span class="rl">Grid</span><span class="rt">Lock everything to the grid, every time.</span><svg class="rk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li><span class="rl">Hierarchy</span><span class="rt">Settle the order of importance first.</span><svg class="rk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li><span class="rl">Data visualization</span><span class="rt">Title each chart with its takeaway, not its topic.</span><svg class="rk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li><span class="rl">Mobile</span><span class="rt">Design the phone version on purpose, not as a squeezed desktop.</span><svg class="rk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li><span class="rl">Motion</span><span class="rt">Motion explains change and respects reduced-motion.</span><svg class="rk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li><span class="rl">Color</span><span class="rt">Never pure white or pure black.</span><svg class="rk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li></ul>
+      </div>
+      <h3 class="subh ai-sub rise">How we work together</h3>
+      <div class="lanes rise" data-lanes>
+        <div class="ln-tags" aria-hidden="true"><span class="ln-tag ln-tag-me">Me</span><span class="ln-tag ln-tag-ai">Claude</span></div>
+        <svg class="ln-path" aria-hidden="true" preserveAspectRatio="none"><path/></svg>
+        <ol class="ln-steps"><li class="ln-me" style="--i:0"><span class="ln-n">01</span><h4>I establish the direction.</h4><p>The narrative, creative concept, visual references, and design standards.</p></li><li class="ln-we" style="--i:1"><span class="ln-n">02</span><h4>We explore the possibilities.</h4><p>Claude helps me investigate the data, develop alternatives, and build interactive prototypes.</p></li><li class="ln-me" style="--i:2"><span class="ln-n">03</span><h4>I evaluate and refine.</h4><p>I review the results, challenge decisions, test interactions, and decide what stays and what goes.</p></li><li class="ln-we" style="--i:3"><span class="ln-n">04</span><h4>We check against the standards.</h4><p>The design field guide helps maintain consistency as the project evolves.</p></li></ol>
+      </div>
+      <p class="statement wide-st ai-st rise">AI helps me build the things I imagine. <span>It doesn’t decide what I should imagine.</span></p>
+      <ol class="pipe2" data-pipe aria-label="How a project moves"><li class="" style="--i:0"><i class="p-trk" aria-hidden="true"><i></i></i><span class="p-n">01</span><h4>My direction</h4></li><li class="p-ai" style="--i:1"><i class="p-trk" aria-hidden="true"><i></i></i><span class="p-n">02</span><h4>AI-assisted build</h4></li><li class="" style="--i:2"><i class="p-trk" aria-hidden="true"><i></i></i><span class="p-n">03</span><h4>My review</h4></li><li class="" style="--i:3"><i class="p-trk" aria-hidden="true"><i></i></i><span class="p-n">04</span><h4>Refinement</h4></li><li class="" style="--i:4"><i class="p-trk" aria-hidden="true"><i></i></i><span class="p-n">05</span><h4>Standards check</h4></li></ol>
     </div>
   </section>
 
@@ -1683,6 +1728,13 @@ go(0)})();</script>
 const go=i=>{st.forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1});ps.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i;const v=p.querySelector('video');if(v){if(k===i){v.preload='auto';v.play().catch(()=>{})}else v.pause()}})};
 st.forEach((b,i)=>{b.addEventListener('click',()=>go(i));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const j=(i+d+st.length)%st.length;go(j);st[j].focus()})})})();</script>
 <script>/*TIPAT*/(()=>{const fit=()=>document.querySelectorAll('.xs-notes-mid').forEach(n=>{const c=n.closest('.xs-vis').querySelector('.circle-v');if(!c)return;n.style.marginLeft='0px';const sv=n.querySelector('svg').getBoundingClientRect(),cr=c.getBoundingClientRect();n.style.marginLeft=(cr.left+cr.width/2-(sv.left+sv.width*10/64))+'px'});addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit()})();</script>
+<script>/*AI*/(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const once=(el,fn,th=.3)=>{if(!el)return;if(rm){fn(true);return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn(false)}},{threshold:th});io.observe(el)};
+const R=document.querySelector('[data-rules]');if(R){const li=[...R.children];once(R,inst=>{li.forEach((l,i)=>{if(inst){l.classList.add('in','ok');return}setTimeout(()=>l.classList.add('in'),i*90);setTimeout(()=>{li.forEach(x=>x.classList.remove('scan'));l.classList.add('scan','ok')},700+i*520)});if(!inst)setTimeout(()=>li.forEach(x=>x.classList.remove('scan')),700+li.length*520)},.35)}
+const L=document.querySelector('[data-lanes]');if(L){const sv=L.querySelector('.ln-path'),pa=sv.querySelector('path'),st=[...L.querySelectorAll('.ln-steps li')];
+const draw=()=>{const r=L.getBoundingClientRect();if(getComputedStyle(sv).display==='none')return;const we=L.querySelector('.ln-we').getBoundingClientRect();L.style.setProperty('--split',(we.top-r.top+we.height/2)+'px');sv.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);const pts=st.map(e=>{const b=e.getBoundingClientRect();return [b.left-r.left,b.right-r.left,b.top-r.top+b.height/2]});let d='';pts.forEach((p,i)=>{if(i){const q=pts[i-1],x1=q[1],x2=p[0],mx=(x1+x2)/2;d+=`M${x1} ${q[2]} C ${mx} ${q[2]}, ${mx} ${p[2]}, ${x2} ${p[2]} `}});pa.setAttribute('d',d)};
+addEventListener('resize',draw);addEventListener('load',draw);document.fonts&&document.fonts.ready.then(draw);draw();once(L,()=>{L.classList.add('in');draw()},.25)}
+const P=document.querySelector('[data-pipe]');once(P,()=>P.classList.add('in'),.4)})();</script>
 <script>/*GLV*/(()=>{const vs=document.querySelectorAll('.glv');if(!vs.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.closest('[inert]')){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.3});vs.forEach(v=>io.observe(v))})();</script>
 <script>
 //INK
