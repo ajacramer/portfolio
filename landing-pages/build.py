@@ -350,7 +350,6 @@ footer .fsvc .fsvc-h{font:700 .72rem/1 var(--head);letter-spacing:.14em;text-tra
 def site_footer(prefix="/"):
     return """<footer class="site-foot">
   <div class="wrap">
-    <span class="made">Made with care.</span>
     <nav aria-label="Footer"><a href="%s#work">Work</a><a href="/services/">Services</a><a href="%s#about">About</a><a href="%s#contact">Contact</a><a href="https://www.linkedin.com/in/ajacramer/" rel="noopener">LinkedIn</a></nav>
     <small>Aja Cramer Designs | Digital Designer</small>
     %s

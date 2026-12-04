@@ -108,10 +108,11 @@ Claude then:
 - `data-track="<selector>"` on a kicker spaces its letters out to the width of that heading, when it fits on one line.
 - The home "What can we make together?" subtext and the Services page groups sit on the same three columns as the cards below them.
 - Small teal text uses `--teal-text` (#62A0AF, or #8FC3CF on blue panels) because the brand teal is under AA contrast for small text on navy. Fills and borders keep `--teal`.
-- The footer layout (same on every page) lives in `gridpass.py`: page links in a bold grid, a "Services" label over one service per row, and "Made with care." plus the business line. Desktop is three columns (note and business line, page links, services in two columns) with the first rows lined up. Footer words are unchanged; only the layout is shared.
+- The footer layout (same on every page) lives in `gridpass.py`: the page links in one row across the top, then a "Services" label over the services in columns (three on desktop, two on tablets, one on phones), then the business line. Aja removed "Made with care." from the footer (Dec 2026).
 - The phone menu has a visible "Menu" label and a Contact button beside it, keeps keyboard focus inside the open menu, and locks page scroll (`landing-pages/menu.py`).
 
 ## After hours / blog (not built yet)
+- The home page card is hidden for now (Dec 2026): it is wrapped in an HTML comment in `index.html`. Remove the comment wrapper to bring it back.
 - Right now it's a "Coming soon" card for nail art, coding experiments and fun write-ups.
 - Building it out probably means an `after-hours.html` index page plus one page per post. The posts should follow the same style as the rest of the site, and the night-sky look of the card can carry over.
 - Ask Aja what the first posts are before designing the layout.
