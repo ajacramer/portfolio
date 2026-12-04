@@ -979,6 +979,11 @@ img[data-zoom]{cursor:zoom-in}
 .ds .xs-steps.mo-steps{grid-template-columns:repeat(12,minmax(0,1fr))}
 @media (max-width:860px){.ds .xs-steps.mo-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mo .ds-vis{margin-bottom:1rem}}
 .mo-rm{margin:1.2rem 0 0;font-size:.9rem;color:var(--muted)}
+.ds .xs-steps.mob-steps{grid-template-columns:repeat(12,minmax(0,1fr))}.mob-steps .xs-step{grid-column:span 6!important}
+.mob-phones{gap:var(--g);justify-content:center;flex-wrap:nowrap}
+.mob-phones .dv-phone{width:min(46%,15.5rem)!important}
+.mob-notes{justify-content:center;margin-top:1.2rem}
+@media (max-width:860px){.ds .xs-steps.mob-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mob-steps .xs-step{grid-column:auto!important}.mob-notes{justify-content:start}}
 @media (prefers-reduced-motion:reduce){.xs-p{transition:none}}
 @media (max-width:860px){.xs-steps{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:.4rem}.xs-step span{display:none}.xs-p>*{grid-column:1/-1}.xs-p{align-content:start;align-items:start}.xs-vis{order:-1;margin-bottom:1.2rem}.xs-panels{margin-top:1.2rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -1513,41 +1518,21 @@ main .browser{width:100%!important}
   </section>
 
     <!-- 10 -->
-  <section class="sec" data-nav="Mobile" aria-labelledby="s10">
+  <section class="sec ds-sec mob-sec" data-nav="Mobile" aria-labelledby="s10">
     <div class="wrap">
-      <div class="cols head-row rise"><div class="sec-head"><p class="label" data-track="#s10">Designing for smaller screens</p><h2 data-fit="28,80" id="s10">Same information. <span class="spot">Much smaller screen.</span></h2></div><div class="copy">
+      <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label">Designing for smaller screens</p><h2 data-fit="28,80" id="s10">Same information. <span class="spot">Much smaller screen.</span></h2></div><div class="copy">
         <p>Making the dashboard work on a phone meant more than stacking a few boxes.</p>
         <p>Some visualizations needed different layouts. Labels needed to move. Navigation needed to change. And information that made sense on a desktop wasn’t always necessary on a smaller screen.</p>
         <p>I regularly tested the dashboard on my own phone, reviewing everything from the overall layout to the placement of individual chart labels.</p>
       </div></div>
-      <div class="tabset rise" data-tabset>
-        <div class="tabbar" role="tablist" aria-label="Designing for smaller screens"><button type="button" role="tab" aria-selected="true">Navigation</button><button type="button" role="tab" aria-selected="false">Charts</button></div>
-        <div class="tabpanels"><div class="tabp"><div class="cols">
-        <div class="copy">
-          <h3 class="subh" style="margin-top:0">Rethinking the navigation</h3>
-          <p>The desktop sidebar becomes a bottom navigation bar on mobile, with additional sections accessible through a More menu.</p>
+      <div class="ds mob rise" data-ds>
+        <div class="xs-steps ds-steps mob-steps" role="tablist" aria-label="Designing for smaller screens"><button type="button" role="tab" class="xs-step" id="mbt0" aria-controls="mbp0" aria-selected="true"><i class="xs-trk" aria-hidden="true"><i></i></i><b>01</b><span>Navigation</span></button><button type="button" role="tab" class="xs-step" id="mbt1" aria-controls="mbp1" aria-selected="false" tabindex="-1"><i class="xs-trk" aria-hidden="true"><i></i></i><b>02</b><span>Charts</span></button></div>
+        <div class="ds-panels"><div class="ds-p on" role="tabpanel" id="mbp0" aria-labelledby="mbt0"><div class="ds-copy"><h3>Rethinking the navigation</h3><div class="copy"><p>The desktop sidebar becomes a bottom navigation bar on mobile, with additional sections accessible through a More menu.</p>
           <p>Getting that navigation to stay in the right place took a few attempts. At one point, my AI partner told me it couldn’t be done within the preview environment.</p>
           <p>I’d done it before on other projects, so I wasn’t quite ready to accept that answer.</p>
-          <p>We kept working through it until we found the actual cause and got it working.</p>
-        </div>
-        <div class="phones">
-          <div class="dv-phone"><video class="glv" muted loop playsinline preload="none" poster="images/dash/loop-m-scroll.webp" aria-label="Scrolling the Overview on a phone while the nav stays pinned at the bottom"><source src="images/dash/loop-m-scroll.mp4" type="video/mp4"></video></div>
-          <div class="dv-phone"><img src="images/dash/m-more.webp" width="780" height="1688" alt="The More menu open on a phone" loading="lazy" decoding="async"></div>
-        </div>
-      </div></div><div class="tabp"><div class="cols">
-        <div class="copy">
-          <h3 class="subh" style="margin-top:0">Rethinking the charts</h3>
-          <p>Rather than shrinking desktop charts until everything technically fit, I reconsidered how their information could be presented.</p>
-          <p>Side labels moved into the charts or became part of their controls. Cards were rearranged. Some visualizations became larger, and redundant information was removed altogether.</p>
-        </div>
-        <div class="phones notefig">
-          <p class="hn hn-dr hn-top" aria-hidden="true"><span>Not just a smaller desktop.</span><svg viewBox="0 0 64 50"><path d="M6 6 C 30 6, 50 20, 54 44"/><path d="M47 37 L 54 44 L 60 35"/></svg></p>
-          <div class="dv-phone"><img src="images/dash/m-stream.webp" width="780" height="1688" alt="The streamgraph on a phone with labels inside the bands" loading="lazy" decoding="async"></div>
-          <div class="dv-phone"><img src="images/dash/m-retention.webp" width="780" height="1688" alt="Retention cards on a phone with rings beside their numbers" loading="lazy" decoding="async"></div>
-          <p class="hn hn-ul" aria-hidden="true"><svg viewBox="0 0 64 50"><path d="M58 44 C 34 42, 14 28, 10 6"/><path d="M4 14 L 10 6 L 17 13"/></svg><span>Much better use of this space.</span></p>
-        </div></div></div>
+          <p>We kept working through it until we found the actual cause and got it working.</p></div></div><div class="ds-vis"><div class="phones mob-phones"><div class="dv-phone"><video class="glv" muted loop playsinline preload="none" poster="images/dash/loop-m-scroll.webp" aria-label="Scrolling the Overview on a phone while the nav stays pinned at the bottom"><source src="images/dash/loop-m-scroll.mp4" type="video/mp4"></video></div><div class="dv-phone"><img src="images/dash/m-more.webp" width="780" height="1688" alt="The More menu open on a phone" loading="lazy" decoding="async"></div></div></div></div><div class="ds-p" role="tabpanel" id="mbp1" aria-labelledby="mbt1" inert><div class="ds-copy"><h3>Rethinking the charts</h3><div class="copy"><p>Rather than shrinking desktop charts until everything technically fit, I reconsidered how their information could be presented.</p>
+          <p>Side labels moved into the charts or became part of their controls. Cards were rearranged. Some visualizations became larger, and redundant information was removed altogether.</p></div></div><div class="ds-vis"><div class="phones mob-phones"><div class="dv-phone"><img src="images/dash/m-stream.webp" width="780" height="1688" alt="The streamgraph on a phone with labels inside the bands" loading="lazy" decoding="async"></div><div class="dv-phone"><img src="images/dash/m-retention.webp" width="780" height="1688" alt="Retention cards on a phone with rings beside their numbers" loading="lazy" decoding="async"></div></div><div class="xs-notes mob-notes"><p class="hn hn-ul" aria-hidden="true"><svg viewBox="0 0 64 50"><path d="M58 44 C 34 42, 14 28, 10 6"/><path d="M4 14 L 10 6 L 17 13"/></svg><span>Not just a smaller desktop.</span></p><p class="hn hn-ul" aria-hidden="true"><svg viewBox="0 0 64 50"><path d="M58 44 C 34 42, 14 28, 10 6"/><path d="M4 14 L 10 6 L 17 13"/></svg><span>Much better use of this space.</span></p></div></div></div></div>
       </div>
-</div>
     </div>
   </section>
 
