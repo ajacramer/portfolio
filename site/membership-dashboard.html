@@ -707,6 +707,33 @@ img[data-zoom]{cursor:zoom-in}
 .gallery.gallery-side{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}.gallery.gallery-side .g-big{grid-column:1/-1}
 @media (max-width:860px){.cols.alt.alt-r>*,.head-row>*{grid-column:1/-1!important;grid-row:auto!important}.head-row>.copy{margin-top:1.4rem}}
 .idea-vis{display:flex;flex-direction:column;gap:clamp(1.4rem,3vw,2rem)}.idea-vis figure{margin:0}
+.desk{display:grid;gap:1rem}
+.desk-stage{position:relative;aspect-ratio:16/12;border-radius:22px;background:radial-gradient(120% 90% at 30% 20%,rgba(80,140,155,.18),transparent 60%),var(--navy-2);box-shadow:inset 0 0 0 1.5px rgba(80,140,155,.35);overflow:hidden}
+.tool{position:absolute;width:44%;padding:.7rem;border-radius:14px;background:#E7E3F1;box-shadow:0 18px 34px rgba(10,8,30,.45);transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s ease;transition-delay:var(--d,0s)}
+.tool .tl{display:block;margin:0 0 .5rem;font:700 .72rem/1 var(--head);letter-spacing:.08em;text-transform:uppercase;color:#14132A}
+.t-sheet{left:4%;top:6%;--x:0;--y:0;--r:-6deg;--d:.0s}
+.t-crm{right:5%;top:4%;--x:0;--y:0;--r:5deg;--d:.06s}
+.t-flourish{left:7%;bottom:7%;--x:0;--y:0;--r:4deg;--d:.12s}
+.t-ppt{right:4%;bottom:5%;--x:0;--y:0;--r:-4deg;--d:.18s}
+.sheet{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:#BFC6D6;border:2px solid #BFC6D6;border-radius:4px}
+.sheet i{height:.75rem;background:#F1EEF8}.sheet i:nth-child(-n+5){background:#508C9B}.sheet i:nth-child(5n+1){background:#D9D4E8}
+.crm p{display:flex;align-items:center;gap:.45rem;margin:0 0 .4rem}.crm b{width:.9rem;height:.9rem;border-radius:50%;background:#134B70;flex:none}.crm i{height:.45rem;width:var(--w);border-radius:99px;background:#BFC6D6}
+.bars{display:flex;align-items:flex-end;gap:5%;height:4.2rem;padding:0 .2rem;border-bottom:2px solid #BFC6D6}.bars i{flex:1;height:var(--h);border-radius:3px 3px 0 0;background:#B69CFF}.bars i:nth-child(even){background:#508C9B}
+.slide{aspect-ratio:16/9;border-radius:4px;background:#F7F5FC;box-shadow:inset 0 0 0 2px #BFC6D6;padding:.55rem;display:grid;align-content:start;gap:.3rem}.slide b{height:.6rem;width:70%;border-radius:2px;background:#201E43}.slide i{height:.35rem;width:var(--w,85%);border-radius:99px;background:#BFC6D6}
+.desk-dash{position:absolute;inset:9% 8%;display:grid;place-items:center;opacity:0;transform:scale(.7);transition:transform .8s cubic-bezier(.2,.8,.2,1) .25s,opacity .5s ease .25s}
+.desk-dash .browser{width:100%}
+.desk[data-state=now] .tool{opacity:0;transform:translate(var(--cx),var(--cy)) rotate(0) scale(.35)}
+.desk[data-state=now] .t-sheet{--cx:55%;--cy:60%}.desk[data-state=now] .t-crm{--cx:-55%;--cy:60%}.desk[data-state=now] .t-flourish{--cx:55%;--cy:-60%}.desk[data-state=now] .t-ppt{--cx:-55%;--cy:-60%}
+.desk[data-state=now] .desk-dash{opacity:1;transform:none}
+.desk-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem}
+.desk-tabs{display:inline-flex;gap:.25rem;padding:.25rem;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(80,140,155,.6)}
+.desk-tabs button{all:unset;cursor:pointer;padding:.5rem 1rem;border-radius:999px;font:600 .95rem/1 var(--head);color:var(--muted)}
+.desk-tabs button[aria-pressed=true]{background:var(--sun);color:var(--ink)}.desk-tabs button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.desk-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem .5rem;font:500 .92rem/1.3 var(--body);color:var(--muted)}
+.desk-steps[hidden]{display:none}.desk-ctl{min-height:5.2rem;align-content:flex-start}
+.desk-steps li+li::before{content:"\2192";margin-right:.5rem;color:var(--sun)}
+@media (prefers-reduced-motion:reduce){.tool,.desk-dash{transition:none}}
+@media (max-width:860px){.tool .tl{font-size:.62rem}.tool{padding:.5rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .reelbtn{margin-left:auto;width:1.6rem;height:1.6rem;border-radius:50%;border:0;cursor:pointer;background:rgba(80,140,155,.25);color:var(--paper);display:grid;place-items:center;flex:none}
 .reelbtn:hover{color:var(--sun)}
@@ -1100,9 +1127,19 @@ main .browser{width:100%!important}
           <p>It worked, but it took time. And I wanted to do more than report on the numbers. I wanted to explore them.</p>
           <p>What if I could bring everything together, make it easier to see the bigger picture, and have a little fun with the design along the way?</p>
         </div>
-        <div class="flows" aria-label="How reporting worked before and after">
-          <div class="flow before"><span class="ft">Before</span><ol><li>CRM reports + spreadsheets</li><li>Flourish visualizations</li><li>PowerPoint presentations</li></ol></div>
-          <div class="flow after"><span class="ft">Now</span><ol><li>Existing data sources</li><li>AI-assisted processing</li><li>Interactive dashboard</li></ol></div>
+        <div class="desk" data-desk>
+          <div class="desk-stage" role="img" aria-label="Before: spreadsheets, CRM reports, Flourish visualizations and PowerPoint slides scattered across the desk. Now: one interactive dashboard.">
+            <div class="tool t-sheet" aria-hidden="true"><span class="tl">Spreadsheets</span><div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="tool t-crm" aria-hidden="true"><span class="tl">CRM reports</span><div class="crm"><p><b></b><i style="--w:80%"></i></p><p><b></b><i style="--w:55%"></i></p><p><b></b><i style="--w:68%"></i></p><p><b></b><i style="--w:40%"></i></p></div></div>
+            <div class="tool t-flourish" aria-hidden="true"><span class="tl">Flourish visualizations</span><div class="bars"><i style="--h:45%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:85%"></i><i style="--h:62%"></i><i style="--h:92%"></i></div></div>
+            <div class="tool t-ppt" aria-hidden="true"><span class="tl">PowerPoint presentations</span><div class="slide"><b></b><i></i><i></i><i style="--w:60%"></i></div></div>
+            <div class="desk-dash" aria-hidden="true"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Membership dashboard</span></div><div class="shot"><img src="images/dash/page-overview.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async"></div></div></div>
+          </div>
+          <div class="desk-ctl">
+            <div class="desk-tabs" role="group" aria-label="Show reporting"><button type="button" aria-pressed="true" data-s="before">Before</button><button type="button" aria-pressed="false" data-s="now">Now</button></div>
+            <ol class="desk-steps" data-for="before"><li>CRM reports + spreadsheets</li><li>Flourish visualizations</li><li>PowerPoint presentations</li></ol>
+            <ol class="desk-steps" data-for="now" hidden><li>Existing data sources</li><li>AI-assisted processing</li><li>Interactive dashboard</li></ol>
+          </div>
         </div>
       </div>
     </div>
@@ -1547,6 +1584,11 @@ document.querySelectorAll('video.glv,video.reel').forEach(v=>v.addEventListener(
 ps.forEach((p,i)=>{p.id=p.id||('tp'+n+'-'+i);p.setAttribute('role','tabpanel');bs[i].id='tb'+n+'-'+i;bs[i].setAttribute('aria-controls',p.id);p.setAttribute('aria-labelledby',bs[i].id)});
 const show=i=>{bs.forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1});ps.forEach((p,k)=>{const on=k===i;p.inert=!on;p.setAttribute('aria-hidden',String(!on));p.querySelectorAll('video').forEach(v=>{if(!on)v.pause();else if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!v.dataset.user){const r=v.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){v.preload='auto';v.play().catch(()=>{})}}})})};
 bs.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const j=(i+d+bs.length)%bs.length;show(j);bs[j].focus()})});show(0)})})();</script>
+<script>/*DESK*/(()=>{const d=document.querySelector('[data-desk]');if(!d)return;const bs=[...d.querySelectorAll('.desk-tabs button')],st=[...d.querySelectorAll('.desk-steps')];let user=false;
+const set=v=>{d.dataset.state=v;bs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===v)));st.forEach(o=>o.hidden=o.dataset.for!==v)};
+bs.forEach(b=>b.addEventListener('click',()=>{user=true;set(b.dataset.s)}));set('before');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>{if(!user)set('now')},1800)}},{threshold:.6});io.observe(d.querySelector('.desk-stage'))})();</script>
 <script>/*GLV*/(()=>{const vs=document.querySelectorAll('.glv');if(!vs.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.closest('[inert]')){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.3});vs.forEach(v=>io.observe(v))})();</script>
 <script>
 //INK
