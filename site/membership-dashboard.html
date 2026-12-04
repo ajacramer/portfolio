@@ -908,6 +908,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 .subh{margin:clamp(2.5rem,5vw,3.5rem) 0 1rem;font:700 clamp(1.3rem,2vw,1.6rem)/1.2 var(--head);color:var(--paper)}
 .statement{margin:0;font:700 clamp(1.8rem,3.4vw,2.8rem)/1.05 var(--head);color:var(--paper);letter-spacing:-.01em;text-wrap:balance}
 .statement span{display:block;color:var(--sun)}
+.wide-st{width:var(--span8)!important;max-width:none!important}
 .wide-st{margin:clamp(2.5rem,5vw,3.5rem) 0 0;max-width:22ch}
 .flows{display:grid;gap:1rem}
 .flow{padding:1.1rem 1.2rem;border-radius:18px;background:var(--navy-2);box-shadow:inset 0 0 0 1.5px rgba(80,140,155,.45)}
@@ -979,6 +980,28 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 .credits dt{font:700 .75rem/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-text);margin-bottom:.4rem}
 .credits dd{margin:0;font:500 .95rem/1.45 var(--body);color:var(--paper)}
 @media (max-width:860px){.credits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- field-guide pass (Dec 4): one 12-column grid, 24px gutters, for every block on this page ---- */
+main{--g:1.5rem}
+.sec .wrap{--span8:calc((100% - 11*var(--g))/12*8 + 7*var(--g));--span7:calc((100% - 11*var(--g))/12*7 + 6*var(--g))}
+.sec .sec-head{display:block!important;width:var(--span8);max-width:none}
+.sec .sec-head h2{display:block}
+.sec-head+.copy,.xp>.copy,.sec .wrap>.copy{width:var(--span7);max-width:none}
+.cols{grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:var(--g)!important}
+.cols>:first-child{grid-column:1/8}.cols>:last-child{grid-column:8/13}
+.cols .copy{width:auto}
+.pair{grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:var(--g)!important}
+.pair>:nth-child(1){grid-column:1/6}.pair>:nth-child(2){grid-column:6/8}.pair>:nth-child(3){grid-column:8/13}
+main .browser{width:100%!important}
+.seven{grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:var(--g)!important}
+.seven-tabs{grid-column:1/4}.seven-panel{grid-column:4/13}
+.guide,.why4,.motion2,.gallery,.credits,.cuts,.roles{column-gap:var(--g)!important;row-gap:var(--g)!important}
+@media (max-width:860px){.sec .sec-head,.sec-head+.copy,.xp>.copy,.sec .wrap>.copy{width:auto}.cols>*,.pair>*{grid-column:1/-1!important}.pair>span:empty{display:none}}
+@media (max-width:760px){.seven-tabs,.seven-panel{grid-column:1/-1}}
+/* contrast on the blue sections: the brand lilac is 4.05:1 there, this lighter lilac is 5.1:1 (small labels and handwritten notes) */
+.decisions .xn,.decisions .hn,.decisions .hand,.decisions .guide span,.decisions .label{color:#C9B6FF!important}
+/* small text floor: 14px for labels this page added */
+.flow .ft,.xp .xn,.guide span,.credits dt{font-size:.875rem!important}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&family=Barlow+Condensed:wght@700;900&display=swap" media="print" onload="this.media='all'">
 </head>
@@ -1034,7 +1057,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   <!-- 02 -->
   <section class="sec" id="story" data-nav="The starting point" aria-labelledby="s02">
     <div class="wrap">
-      <div class="sec-head"><p class="label">The starting point</p><h2 id="s02">There has to be <span class="spot">a better way to do this</span></h2></div>
+      <div class="sec-head"><p class="label" data-track="#s02">The starting point</p><h2 data-fit="28,80" id="s02">There has to be <span class="spot">a better way to do this</span></h2></div>
       <div class="cols rise">
         <div class="copy">
           <p>Spreadsheets, CRM reports, Flourish visualizations, PowerPoint presentations. That’s what reporting on membership looked like for me.</p>
@@ -1053,7 +1076,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   <!-- 03 -->
   <section class="sec" data-nav="The idea" aria-labelledby="s03">
     <div class="wrap">
-      <div class="sec-head"><p class="label">The idea</p><h2 id="s03">Who says a dashboard <span class="spot">has to be boring?</span></h2></div>
+      <div class="sec-head"><p class="label" data-track="#s03">The idea</p><h2 data-fit="28,80" id="s03">Who says a dashboard <span class="spot">has to be boring?</span></h2></div>
       <div class="cols rise">
         <div class="copy">
           <p>My day job isn’t a design job, but that doesn’t mean I can’t find opportunities to be creative within it.</p>
@@ -1074,7 +1097,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   <!-- 04 -->
   <section class="sec" data-nav="Finding the story" aria-labelledby="s04">
     <div class="wrap">
-      <div class="sec-head"><p class="label">My approach</p><h2 id="s04">Start with the story, <span class="spot">not the charts</span></h2></div>
+      <div class="sec-head"><p class="label" data-track="#s04">My approach</p><h2 data-fit="28,80" id="s04">Start with the story, <span class="spot">not the charts</span></h2></div>
       <div class="cols rise">
         <div class="copy">
           <p>Before deciding what the dashboard should look like, I thought about what I actually wanted it to tell me.</p>
@@ -1091,7 +1114,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   <!-- 05 -->
   <section class="sec" data-nav="Organizing" aria-labelledby="s05">
     <div class="wrap">
-      <div class="sec-head"><p class="label">Information architecture</p><h2 id="s05">It was getting <span class="spot">a little crowded</span></h2></div>
+      <div class="sec-head"><p class="label" data-track="#s05">Information architecture</p><h2 data-fit="28,80" id="s05">It was getting <span class="spot">a little crowded</span></h2></div>
       <div class="copy rise">
         <p>My first version put everything on one long page. There were charts, numbers, boxes, and then some more boxes.</p>
         <p>The information was there, but finding what I wanted meant scrolling through everything else.</p>
@@ -1135,7 +1158,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   <!-- 06 -->
   <section class="sec decisions" data-nav="Experiments" aria-labelledby="s06">
     <div class="wrap">
-      <div class="sec-head"><p class="label">Creative exploration</p><h2 id="s06">What else could <span class="spot">this data look like?</span></h2></div>
+      <div class="sec-head"><p class="label" data-track="#s06">Creative exploration</p><h2 data-fit="28,80" id="s06">What else could <span class="spot">this data look like?</span></h2></div>
       <div class="copy rise">
         <p>This was one of my favorite parts of the project.</p>
         <p>Rather than defaulting to the most familiar chart for every piece of information, I kept exploring alternatives. Sometimes that meant finding a more interesting way to communicate something. Sometimes it meant realizing that a simpler visualization actually worked better.</p>
@@ -1201,7 +1224,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   <!-- 07 -->
   <section class="sec" data-nav="Design system" aria-labelledby="s07">
     <div class="wrap">
-      <div class="sec-head"><p class="label">Visual design</p><h2 id="s07">A little method <span class="spot">to the madness</span></h2></div>
+      <div class="sec-head"><p class="label" data-track="#s07">Visual design</p><h2 data-fit="28,80" id="s07">A little method <span class="spot">to the madness</span></h2></div>
       <div class="copy rise">
         <p>As much as I enjoy experimenting, I also really like structure.</p>
         <p>The dashboard needed to feel like one cohesive experience, even with seven pages, different types of data, and a wide variety of visualizations.</p>
@@ -1260,7 +1283,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   <!-- 08 -->
   <section class="sec decisions" data-nav="Designing with AI" aria-labelledby="s08">
     <div class="wrap">
-      <div class="sec-head"><p class="label">My process</p><h2 id="s08">My developer buddy <span class="spot">has rules</span></h2></div>
+      <div class="sec-head"><p class="label" data-track="#s08">My process</p><h2 data-fit="28,80" id="s08">My developer buddy <span class="spot">has rules</span></h2></div>
       <div class="copy rise">
         <p>I use AI as a development partner, but I’m still making the design decisions.</p>
         <p>After working on several projects this way, I realized I was repeatedly explaining the same standards: how I approach typography, how I use grids, how I want layouts to behave on mobile, and what I consider good visual hierarchy.</p>
@@ -1293,7 +1316,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   <!-- 09 -->
   <section class="sec" data-nav="Motion" aria-labelledby="s09">
     <div class="wrap">
-      <div class="sec-head"><p class="label">Bringing it to life</p><h2 id="s09">Making the <span class="spot">numbers move</span></h2></div>
+      <div class="sec-head"><p class="label" data-track="#s09">Bringing it to life</p><h2 data-fit="28,80" id="s09">Making the <span class="spot">numbers move</span></h2></div>
       <div class="copy rise">
         <p>I wanted the dashboard to feel like something you could explore, not just something you could read.</p>
         <p>Some of the motion serves a practical purpose, like watching membership change over time, seeing a chart build, or following progress toward a goal.</p>
@@ -1311,7 +1334,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   <!-- 10 -->
   <section class="sec" data-nav="Responsive" aria-labelledby="s10">
     <div class="wrap">
-      <div class="sec-head"><p class="label">Designing for smaller screens</p><h2 id="s10">Same information. <span class="spot">Much smaller screen.</span></h2></div>
+      <div class="sec-head"><p class="label" data-track="#s10">Designing for smaller screens</p><h2 data-fit="28,80" id="s10">Same information. <span class="spot">Much smaller screen.</span></h2></div>
       <div class="copy rise">
         <p>Making the dashboard work on a phone meant more than stacking a few boxes.</p>
         <p>Some visualizations needed different layouts. Labels needed to move. Navigation needed to change. And information that made sense on a desktop wasn’t always necessary on a smaller screen.</p>
@@ -1349,7 +1372,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   <!-- 11 -->
   <section class="sec" data-nav="Refinement" aria-labelledby="s11">
     <div class="wrap">
-      <div class="sec-head"><p class="label">Editing the design</p><h2 id="s11">Sometimes the best addition <span class="spot">is a subtraction</span></h2></div>
+      <div class="sec-head"><p class="label" data-track="#s11">Editing the design</p><h2 data-fit="28,80" id="s11">Sometimes the best addition <span class="spot">is a subtraction</span></h2></div>
       <div class="cols rise">
         <div class="copy">
           <p>Not every idea made it into the finished dashboard.</p>
@@ -1373,7 +1396,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   <!-- 12 -->
   <section class="sec decisions" data-nav="The result" aria-labelledby="s12">
     <div class="wrap">
-      <div class="sec-head"><p class="label">Putting it all together</p><h2 id="s12">A better way to work <span class="spot">with the numbers</span></h2></div>
+      <div class="sec-head"><p class="label" data-track="#s12">Putting it all together</p><h2 data-fit="28,80" id="s12">A better way to work <span class="spot">with the numbers</span></h2></div>
       <div class="cols rise">
         <div class="copy">
           <p>What started as a way to improve my membership reporting became an opportunity to explore data visualization, experiment with new ideas, and bring more of my design background into my everyday work.</p>
@@ -1396,7 +1419,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   <!-- 13 -->
   <section class="sec" data-nav="Try it yourself" aria-labelledby="s13">
     <div class="wrap">
-      <div class="sec-head"><p class="label">Try it yourself</p><h2 id="s13">Go ahead. <span class="spot">Play with the numbers.</span></h2></div>
+      <div class="sec-head"><p class="label" data-track="#s13">Try it yourself</p><h2 data-fit="28,80" id="s13">Go ahead. <span class="spot">Play with the numbers.</span></h2></div>
       <div class="cols rise">
         <div class="copy">
           <p>The best way to experience this project is to explore it yourself.</p>
