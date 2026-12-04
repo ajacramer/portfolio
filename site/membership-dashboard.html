@@ -737,6 +737,17 @@ img[data-zoom]{cursor:zoom-in}
 .secnav .t{flex:none}
 .secnav a{padding:.5rem .7rem .45rem}
 @media (max-width:1100px){.secnav .wrap{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.5rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.5rem),transparent)}}
+.copy p.statement.st-in{margin:clamp(1.6rem,3vw,2.2rem) 0 0;font:700 clamp(1.6rem,2.8vw,2.3rem)/1.05 var(--head);color:var(--paper);letter-spacing:-.01em}
+.path-wrap{align-self:center}
+.path{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:clamp(1.5rem,3.2vw,2.4rem)}
+.path-line{position:absolute;left:1.4rem;top:1.4rem;bottom:1.4rem;width:2px;transform:translateX(-1px);background:repeating-linear-gradient(180deg,rgba(80,140,155,.7) 0 8px,transparent 8px 14px)}
+.path-line i{position:absolute;left:0;top:0;width:100%;height:calc(var(--p,0)*100%);background:var(--sun);box-shadow:0 0 12px rgba(182,156,255,.6)}
+.path li{position:relative;display:grid;grid-template-columns:2.8rem 1fr;column-gap:1.1rem;align-items:center}
+.path .pn{position:relative;z-index:1;display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--navy);box-shadow:inset 0 0 0 2px var(--teal);color:var(--teal-text);font:800 1.1rem/1 var(--head);transition:background .35s,color .35s,box-shadow .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.path h3{margin:0;font:800 clamp(1.15rem,1.8vw,1.45rem)/1.15 var(--head);color:var(--muted);transition:color .35s,transform .35s}
+.path li.on .pn{background:var(--sun);color:var(--ink);box-shadow:0 0 0 6px rgba(182,156,255,.18);transform:scale(1.08)}
+.path li.on h3{color:var(--paper);transform:translateX(.2rem)}
+@media (prefers-reduced-motion:reduce){.path .pn,.path h3{transition:none}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .reelbtn{margin-left:auto;width:1.6rem;height:1.6rem;border-radius:50%;border:0;cursor:pointer;background:rgba(80,140,155,.25);color:var(--paper);display:grid;place-items:center;flex:none}
 .reelbtn:hover{color:var(--sun)}
@@ -1172,10 +1183,10 @@ main .browser{width:100%!important}
           <p>Where are we now? How did we get here? What’s changing? And what should I be paying attention to?</p>
           <p>I already understood the context behind the numbers. I worked with them every day. I used Claude to help explore my existing data sources and identify ways the information could support the narrative I wanted to tell.</p>
           <p>From there, I could start experimenting with how to communicate it visually.</p>
+          <p class="statement st-in">The data supports the story. <span>It doesn’t dictate the design.</span></p>
         </div>
-        <p class="statement">The data supports the story. <span>It doesn’t dictate the design.</span></p>
+        <div class="path-wrap"><ol class="path" data-path aria-label="My approach, step by step"><span class="path-line" aria-hidden="true"><i></i></span><li><span class="pn" aria-hidden="true">1</span><h3><span class="sr-only">Step 1: </span>Identify the story</h3></li><li><span class="pn" aria-hidden="true">2</span><h3><span class="sr-only">Step 2: </span>Explore available data</h3></li><li><span class="pn" aria-hidden="true">3</span><h3><span class="sr-only">Step 3: </span>Find supporting information</h3></li><li><span class="pn" aria-hidden="true">4</span><h3><span class="sr-only">Step 4: </span>Experiment with visualizations</h3></li><li><span class="pn" aria-hidden="true">5</span><h3><span class="sr-only">Step 5: </span>Refine</h3></li></ol></div>
       </div>
-      <ol class="pipe"><li class="rise" style="--d:0s"><span class="pn">1</span><h3>Identify the story</h3></li><li class="rise" style="--d:.08s"><span class="pn">2</span><h3>Explore available data</h3></li><li class="rise" style="--d:.16s"><span class="pn">3</span><h3>Find supporting information</h3></li><li class="rise" style="--d:.24s"><span class="pn">4</span><h3>Experiment with visualizations</h3></li><li class="rise" style="--d:.32s"><span class="pn">5</span><h3>Refine</h3></li></ol>
     </div>
   </section>
 
@@ -1592,6 +1603,12 @@ const set=v=>{d.dataset.state=v;bs.forEach(b=>b.setAttribute('aria-pressed',Stri
 bs.forEach(b=>b.addEventListener('click',()=>{user=true;set(b.dataset.s)}));set('before');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>{if(!user)set('now')},1800)}},{threshold:.6});io.observe(d.querySelector('.desk-stage'))})();</script>
+<script>/*PATH*/(()=>{const o=document.querySelector('[data-path]');if(!o)return;const li=[...o.querySelectorAll('li')],line=o.querySelector('.path-line');
+const all=()=>{o.style.setProperty('--p',1);li.forEach(l=>l.classList.add('on'))};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){all();return}
+let raf=0;const upd=()=>{raf=0;const r=line.getBoundingClientRect();const p=Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height));o.style.setProperty('--p',p.toFixed(3));
+li.forEach((l,i)=>{const n=l.querySelector('.pn').getBoundingClientRect();const c=(n.top+n.height/2-r.top)/r.height;l.classList.toggle('on',p>=c-.02)})};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();</script>
 <script>/*GLV*/(()=>{const vs=document.querySelectorAll('.glv');if(!vs.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.closest('[inert]')){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.3});vs.forEach(v=>io.observe(v))})();</script>
 <script>
 //INK
