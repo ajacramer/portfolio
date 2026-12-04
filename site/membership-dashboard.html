@@ -942,8 +942,33 @@ img[data-zoom]{cursor:zoom-in}
 .lanes.go .ln-dot{opacity:1}
 .lanes{margin-bottom:5rem}
 .ln-n{text-transform:uppercase;font-size:.72rem!important;letter-spacing:.12em!important;line-height:1.3!important}
-.ai-st{margin-top:clamp(2rem,4vw,3rem)!important}
+.ai-st{margin-top:clamp(2.4rem,5vw,3.6rem)!important}
 @media (max-width:860px){.lanes{margin-bottom:0;padding-left:1.6rem}.ln-path{display:block!important}.ln-steps li::after{display:none}.ln-steps{row-gap:1.6rem!important}}
+.cycle{position:relative;margin:1.4rem 0 0;--cy-mode:ring}
+.cy-steps{position:relative;z-index:2;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto var(--cy-gap,14rem) auto;column-gap:var(--g)}
+.cy-steps li{position:relative;padding:1rem 1.15rem;border-radius:14px;background:#1B2A52;box-shadow:inset 0 0 0 1.5px rgba(182,156,255,.45),0 18px 40px -24px rgba(10,9,30,.9);opacity:0;transform:scale(.94);transition:opacity .5s ease calc(var(--i)*.5s + .2s),transform .5s cubic-bezier(.2,.9,.3,1.2) calc(var(--i)*.5s + .2s)}
+.cy-we{box-shadow:inset 0 0 0 1.5px rgba(143,195,207,.6),0 18px 40px -24px rgba(10,9,30,.9)!important}
+.cy-p0{grid-column:5/9;grid-row:1}
+.cy-p1{grid-column:9/13;grid-row:1/4;align-self:center}
+.cy-p2{grid-column:5/9;grid-row:3}
+.cy-p3{grid-column:1/5;grid-row:1/4;align-self:center}
+.cycle.in .cy-steps li{opacity:1;transform:none}
+.cy-n{display:block;font:800 .72rem/1.3 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--sun);margin-bottom:.5rem}
+.cy-we .cy-n{color:var(--teal-text)}
+.cy-steps h4{margin:0 0 .35rem;font:700 1.08rem/1.2 var(--head);color:var(--paper)}
+.cy-steps p{margin:0;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.cy-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible;pointer-events:none}
+.cy-ring{fill:none;stroke:rgba(231,227,241,.07);stroke-width:26}
+.cy-svg .cy-segs path{fill:none;stroke:var(--sun);stroke-width:2.2;stroke-dasharray:6 7;opacity:0;transition:opacity .6s ease 2s}
+.cycle.in .cy-svg .cy-segs path{opacity:.95}
+.cy-svg marker path.cy-ah{fill:none;stroke:var(--sun);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cy-dot{fill:var(--teal-text);opacity:0;transition:opacity .4s;filter:drop-shadow(0 0 7px rgba(143,195,207,.95))}
+.cycle.go .cy-dot{opacity:1}
+.cy-core{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;gap:.5rem;justify-items:start}
+.cy-k{display:flex;align-items:center;gap:.5rem;font:700 .74rem/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cy-k::before{content:"";width:.9rem;height:.9rem;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--sun)}
+.cy-k-we::before{box-shadow:inset 0 0 0 1.5px var(--teal-text)}
+@media (max-width:860px){.cycle{--cy-mode:list;padding-left:1.6rem}.cy-steps{display:flex;flex-direction:column;gap:1.6rem}.cy-core{position:static;transform:none;grid-auto-flow:column;justify-content:start;gap:1.2rem;margin:0 0 1.4rem -1.6rem}.cy-ring{display:none}}
 @media (prefers-reduced-motion:reduce){.xs-p{transition:none}}
 @media (max-width:860px){.xs-steps{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:.4rem}.xs-step span{display:none}.xs-p>*{grid-column:1/-1}.xs-p{align-content:start;align-items:start}.xs-vis{order:-1;margin-bottom:1.2rem}.xs-panels{margin-top:1.2rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -1468,10 +1493,10 @@ main .browser{width:100%!important}
         <ul class="rules" data-rules aria-label="From my design field guide"><li><span class="rl">Grid</span><span class="rt">Lock everything to the grid, every time.</span><svg class="rk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li><span class="rl">Hierarchy</span><span class="rt">Settle the order of importance first.</span><svg class="rk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li><span class="rl">Data visualization</span><span class="rt">Title each chart with its takeaway, not its topic.</span><svg class="rk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li><span class="rl">Mobile</span><span class="rt">Design the phone version on purpose, not as a squeezed desktop.</span><svg class="rk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li><span class="rl">Motion</span><span class="rt">Motion explains change and respects reduced-motion.</span><svg class="rk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li><span class="rl">Color</span><span class="rt">Never pure white or pure black.</span><svg class="rk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li></ul>
       </div>
       <h3 class="subh ai-sub rise">How we work together</h3>
-      <div class="lanes rise" data-lanes>
-        <div class="ln-tags" aria-hidden="true"><span class="ln-tag ln-tag-me">Me</span><span class="ln-tag ln-tag-ai">Claude</span></div>
-        <svg class="ln-path" aria-hidden="true" preserveAspectRatio="none"><defs><marker id="lnArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9" class="ln-ah"/></marker></defs><g class="ln-segs"></g><path class="ln-run" id="lnRun"/><circle class="ln-dot" r="5"/></svg>
-        <ol class="ln-steps"><li class="ln-me" style="--i:0"><span class="ln-n">01 · My direction</span><h4>I establish the direction.</h4><p>The narrative, creative concept, visual references, and design standards.</p></li><li class="ln-we" style="--i:1"><span class="ln-n">02 · AI-assisted build</span><h4>We explore the possibilities.</h4><p>Claude helps me investigate the data, develop alternatives, and build interactive prototypes.</p></li><li class="ln-me" style="--i:2"><span class="ln-n">03 · My review · Refinement</span><h4>I evaluate and refine.</h4><p>I review the results, challenge decisions, test interactions, and decide what stays and what goes.</p></li><li class="ln-we" style="--i:3"><span class="ln-n">04 · Standards check</span><h4>We check against the standards.</h4><p>The design field guide helps maintain consistency as the project evolves.</p></li></ol>
+      <div class="cycle rise" data-cycle>
+        <svg class="cy-svg" aria-hidden="true"><defs><marker id="cyArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9" class="cy-ah"/></marker></defs><circle class="cy-ring"/><g class="cy-segs"></g><circle class="cy-dot" r="6"/></svg>
+        <div class="cy-core" aria-hidden="true"><span class="cy-k cy-k-me">I lead</span><span class="cy-k cy-k-we">Me + Claude</span></div>
+        <ol class="cy-steps"><li class="cy-me cy-p0" style="--i:0"><span class="cy-n">01 · My direction</span><h4>I establish the direction.</h4><p>The narrative, creative concept, visual references, and design standards.</p></li><li class="cy-we cy-p1" style="--i:1"><span class="cy-n">02 · AI-assisted build</span><h4>We explore the possibilities.</h4><p>Claude helps me investigate the data, develop alternatives, and build interactive prototypes.</p></li><li class="cy-me cy-p2" style="--i:2"><span class="cy-n">03 · My review · Refinement</span><h4>I evaluate and refine.</h4><p>I review the results, challenge decisions, test interactions, and decide what stays and what goes.</p></li><li class="cy-we cy-p3" style="--i:3"><span class="cy-n">04 · Standards check</span><h4>We check against the standards.</h4><p>The design field guide helps maintain consistency as the project evolves.</p></li></ol>
       </div>
       <p class="statement wide-st ai-st rise">AI helps me build the things I imagine. <span>It doesn’t decide what I should imagine.</span></p>
     </div>
@@ -1745,21 +1770,21 @@ st.forEach((b,i)=>{b.addEventListener('click',()=>go(i));b.addEventListener('key
 <script>/*AI*/(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const once=(el,fn,th=.3)=>{if(!el)return;if(rm){fn(true);return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn(false)}},{threshold:th});io.observe(el)};
 const R=document.querySelector('[data-rules]');if(R){const li=[...R.children];once(R,inst=>{li.forEach((l,i)=>{if(inst){l.classList.add('in','ok');return}setTimeout(()=>l.classList.add('in'),i*90);setTimeout(()=>{li.forEach(x=>x.classList.remove('scan'));l.classList.add('scan','ok')},700+i*520)});if(!inst)setTimeout(()=>li.forEach(x=>x.classList.remove('scan')),700+li.length*520)},.35)}
-const L=document.querySelector('[data-lanes]');if(L){const sv=L.querySelector('.ln-path'),G=sv.querySelector('.ln-segs'),run=sv.querySelector('.ln-run'),dot=sv.querySelector('.ln-dot'),st=[...L.querySelectorAll('.ln-steps li')];let len=0,t0=0;
-const draw=()=>{const r=L.getBoundingClientRect();const we=L.querySelector('.ln-we').getBoundingClientRect();const vert=getComputedStyle(L.querySelector('.ln-steps')).gridTemplateColumns.split(' ').length<2;
-if(!vert)L.style.setProperty('--split',(we.top-r.top+we.height/2)+'px');sv.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
-const B=st.map(e=>{const b=e.getBoundingClientRect();return {l:b.left-r.left,r:b.right-r.left,t:b.top-r.top,b:b.bottom-r.top,y:b.top-r.top+b.height/2,x:b.left-r.left+b.width/2}});
-const segs=[];let full='';
-if(!vert){for(let i=1;i<B.length;i++){const q=B[i-1],p=B[i],mx=(q.r+p.l)/2;segs.push(`M${q.r} ${q.y} C ${mx} ${q.y}, ${mx} ${p.y}, ${p.l-2} ${p.y}`)}
-const f=B[0],z=B[B.length-1],by=r.height+34,ox=Math.min(26,(r.width-z.r)+20);
-segs.push(`M${z.r} ${z.y} C ${z.r+ox} ${z.y}, ${z.r+ox} ${by}, ${z.r-30} ${by} L ${f.l+30} ${by} C ${f.l-ox-10} ${by}, ${f.l-ox-10} ${f.y}, ${f.l-2} ${f.y}`);
-full=`M${f.x} ${f.y} `+B.slice(1).map(p=>`L${p.x} ${p.y}`).join(' ')+` L ${z.r+ox*.6} ${z.y} C ${z.r+ox} ${by}, ${z.r+ox} ${by}, ${z.r-30} ${by} L ${f.l+30} ${by} C ${f.l-ox-10} ${by}, ${f.l-ox-10} ${f.y}, ${f.x} ${f.y}`}
-else{for(let i=1;i<B.length;i++){const q=B[i-1],p=B[i];segs.push(`M${q.l+28} ${q.b} L ${p.l+28} ${p.t-2}`)}
-const f=B[0],z=B[B.length-1],lx=8;segs.push(`M${z.l} ${z.y} C ${lx} ${z.y}, ${lx} ${z.y}, ${lx} ${z.y-20} L ${lx} ${f.y+20} C ${lx} ${f.y}, ${lx} ${f.y}, ${f.l-2} ${f.y}`);
-full=`M${f.x} ${f.y} L ${z.x} ${z.y} L ${lx} ${z.y} L ${lx} ${f.y} Z`}
-G.innerHTML=segs.map(d=>`<path d="${d}" marker-end="url(#lnArr)"/>`).join('');run.setAttribute('d',full);len=run.getTotalLength()};
-const rmv=matchMedia('(prefers-reduced-motion: reduce)').matches;const tick=ts=>{if(len){const p=run.getPointAtLength(((ts-t0)/9000%1)*len);dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y)}requestAnimationFrame(tick)};
-addEventListener('resize',draw);addEventListener('load',draw);document.fonts&&document.fonts.ready.then(draw);draw();once(L,()=>{L.classList.add('in');draw();if(!rmv){setTimeout(()=>{L.classList.add('go');t0=performance.now();requestAnimationFrame(tick)},2400)}},.25)}
+const C=document.querySelector('[data-cycle]');if(C){const sv=C.querySelector('.cy-svg'),ring=sv.querySelector('.cy-ring'),G=sv.querySelector('.cy-segs'),dot=sv.querySelector('.cy-dot'),st=[...C.querySelectorAll('.cy-steps li')];let geo=null,t0=0;
+const draw=()=>{const r=C.getBoundingClientRect();sv.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);const ol=C.querySelector('.cy-steps');
+if(getComputedStyle(ol).display!=='grid'||getComputedStyle(C).getPropertyValue('--cy-mode').trim()==='list'){
+ const B=st.map(e=>{const b=e.getBoundingClientRect();return {l:b.left-r.left,t:b.top-r.top,b:b.bottom-r.top,y:b.top-r.top+b.height/2}});const lx=8,f=B[0],z=B[B.length-1];
+ ring.setAttribute('r',0);G.innerHTML=B.slice(1).map((p,i)=>`<path d="M${B[i].l+28} ${B[i].b} L ${p.l+28} ${p.t-2}" marker-end="url(#cyArr)"/>`).join('')+`<path d="M${z.l} ${z.y} L ${lx+10} ${z.y} Q ${lx} ${z.y} ${lx} ${z.y-10} L ${lx} ${f.y+10} Q ${lx} ${f.y} ${lx+10} ${f.y} L ${f.l-2} ${f.y}" marker-end="url(#cyArr)"/>`;geo={list:true,B,lx};return}
+ const bx=e=>e.getBoundingClientRect();let R=bx(st[1]).left-r.left+56-r.width/2;const gap=Math.max(40,2*R-bx(st[0]).height/2-bx(st[2]).height/2);if(Math.abs(gap-(+C.dataset.gap||0))>1){C.dataset.gap=gap;C.style.setProperty('--cy-gap',gap+'px');return draw()}
+ const r2=C.getBoundingClientRect(),cx=r2.width/2,cy=(bx(st[0]).top+bx(st[0]).height/2+bx(st[2]).top+bx(st[2]).height/2)/2-r2.top;sv.setAttribute('viewBox',`0 0 ${r2.width} ${r2.height}`);ring.setAttribute('cx',cx);ring.setAttribute('cy',cy);ring.setAttribute('r',R);
+ const ang=[-90,0,90,180];const rect=st.map(e=>{const b=e.getBoundingClientRect();return [b.left-r.left-12,b.top-r.top-12,b.right-r.left+12,b.bottom-r.top+12]});
+ const inR=(k,d)=>{const x=cx+R*Math.cos(d*Math.PI/180),y=cy+R*Math.sin(d*Math.PI/180),q=rect[k];return x>q[0]&&x<q[2]&&y>q[1]&&y<q[3]};
+ const half=ang.map((a,k)=>{let h=0;while(h<80&&inR(k,a+h))h++;return h});
+ const P=d=>[cx+R*Math.cos(d*Math.PI/180),cy+R*Math.sin(d*Math.PI/180)];
+ G.innerHTML=ang.map((a,k)=>{const n=(k+1)%4,s0=a+half[k],e0=(k===3?270:ang[n])-half[n];const p0=P(s0),p1=P(e0);return `<path d="M${p0[0]} ${p0[1]} A ${R} ${R} 0 0 1 ${p1[0]} ${p1[1]}" marker-end="url(#cyArr)"/>`}).join('');geo={cx,cy,R}};
+const rmv=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick=ts=>{if(geo){const u=((ts-t0)/10000)%1;let x,y;if(geo.list){const B=geo.B,f=B[0],z=B[B.length-1],tot=(z.y-f.y)*2,d=u*tot;if(d<z.y-f.y){x=B[0].l+28;y=f.y+d}else{x=geo.lx;y=z.y-(d-(z.y-f.y))}}else{const a=(-90+u*360)*Math.PI/180;x=geo.cx+geo.R*Math.cos(a);y=geo.cy+geo.R*Math.sin(a)}dot.setAttribute('cx',x);dot.setAttribute('cy',y)}requestAnimationFrame(tick)};
+addEventListener('resize',draw);addEventListener('load',draw);document.fonts&&document.fonts.ready.then(draw);draw();once(C,()=>{C.classList.add('in');draw();if(!rmv)setTimeout(()=>{C.classList.add('go');t0=performance.now();requestAnimationFrame(tick)},2600)},.25)}
 const P=document.querySelector('[data-pipe]');once(P,()=>P.classList.add('in'),.4)})();</script>
 <script>/*GLV*/(()=>{const vs=document.querySelectorAll('.glv');if(!vs.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.closest('[inert]')){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.3});vs.forEach(v=>io.observe(v))})();</script>
 <script>
