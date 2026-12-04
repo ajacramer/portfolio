@@ -932,6 +932,16 @@ img[data-zoom]{cursor:zoom-in}
 .ln-we::after{content:"Me + Claude"!important;color:var(--teal-text)!important}
 .ai-st span{white-space:normal}
 .pipe2{grid-template-columns:1fr;row-gap:1.1rem}.pipe2 li{display:grid;grid-template-columns:4.2rem 1fr;align-items:center}.p-trk{grid-column:1/-1;margin-bottom:.6rem}.p-n{font-size:2.6rem}.pipe2 h4{margin:0}}
+.ln-path .ln-segs path{fill:none;stroke:var(--sun);stroke-width:2;stroke-dasharray:6 7;opacity:0;transition:opacity .6s ease 1.6s}
+.lanes.in .ln-path .ln-segs path{opacity:.9}
+.ln-path marker path.ln-ah{opacity:1;transition:none;fill:none;stroke:var(--sun);stroke-width:2;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round}
+.ln-path path.ln-run{fill:none;stroke:none}
+.ln-dot{fill:var(--teal-text);opacity:0;transition:opacity .4s;filter:drop-shadow(0 0 6px rgba(143,195,207,.9))}
+.lanes.go .ln-dot{opacity:1}
+.lanes{margin-bottom:5rem}
+.ln-n{text-transform:uppercase;font-size:.72rem!important;letter-spacing:.12em!important;line-height:1.3!important}
+.ai-st{margin-top:clamp(2rem,4vw,3rem)!important}
+@media (max-width:860px){.lanes{margin-bottom:0;padding-left:1.6rem}.ln-path{display:block!important}.ln-steps li::after{display:none}.ln-steps{row-gap:1.6rem!important}}
 @media (prefers-reduced-motion:reduce){.xs-p{transition:none}}
 @media (max-width:860px){.xs-steps{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:.4rem}.xs-step span{display:none}.xs-p>*{grid-column:1/-1}.xs-p{align-content:start;align-items:start}.xs-vis{order:-1;margin-bottom:1.2rem}.xs-panels{margin-top:1.2rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -1458,11 +1468,10 @@ main .browser{width:100%!important}
       <h3 class="subh ai-sub rise">How we work together</h3>
       <div class="lanes rise" data-lanes>
         <div class="ln-tags" aria-hidden="true"><span class="ln-tag ln-tag-me">Me</span><span class="ln-tag ln-tag-ai">Claude</span></div>
-        <svg class="ln-path" aria-hidden="true" preserveAspectRatio="none"><path/></svg>
-        <ol class="ln-steps"><li class="ln-me" style="--i:0"><span class="ln-n">01</span><h4>I establish the direction.</h4><p>The narrative, creative concept, visual references, and design standards.</p></li><li class="ln-we" style="--i:1"><span class="ln-n">02</span><h4>We explore the possibilities.</h4><p>Claude helps me investigate the data, develop alternatives, and build interactive prototypes.</p></li><li class="ln-me" style="--i:2"><span class="ln-n">03</span><h4>I evaluate and refine.</h4><p>I review the results, challenge decisions, test interactions, and decide what stays and what goes.</p></li><li class="ln-we" style="--i:3"><span class="ln-n">04</span><h4>We check against the standards.</h4><p>The design field guide helps maintain consistency as the project evolves.</p></li></ol>
+        <svg class="ln-path" aria-hidden="true" preserveAspectRatio="none"><defs><marker id="lnArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9" class="ln-ah"/></marker></defs><g class="ln-segs"></g><path class="ln-run" id="lnRun"/><circle class="ln-dot" r="5"/></svg>
+        <ol class="ln-steps"><li class="ln-me" style="--i:0"><span class="ln-n">01 · My direction</span><h4>I establish the direction.</h4><p>The narrative, creative concept, visual references, and design standards.</p></li><li class="ln-we" style="--i:1"><span class="ln-n">02 · AI-assisted build</span><h4>We explore the possibilities.</h4><p>Claude helps me investigate the data, develop alternatives, and build interactive prototypes.</p></li><li class="ln-me" style="--i:2"><span class="ln-n">03 · My review · Refinement</span><h4>I evaluate and refine.</h4><p>I review the results, challenge decisions, test interactions, and decide what stays and what goes.</p></li><li class="ln-we" style="--i:3"><span class="ln-n">04 · Standards check</span><h4>We check against the standards.</h4><p>The design field guide helps maintain consistency as the project evolves.</p></li></ol>
       </div>
       <p class="statement wide-st ai-st rise">AI helps me build the things I imagine. <span>It doesn’t decide what I should imagine.</span></p>
-      <ol class="pipe2" data-pipe aria-label="How a project moves"><li class="" style="--i:0"><i class="p-trk" aria-hidden="true"><i></i></i><span class="p-n">01</span><h4>My direction</h4></li><li class="p-ai" style="--i:1"><i class="p-trk" aria-hidden="true"><i></i></i><span class="p-n">02</span><h4>AI-assisted build</h4></li><li class="" style="--i:2"><i class="p-trk" aria-hidden="true"><i></i></i><span class="p-n">03</span><h4>My review</h4></li><li class="" style="--i:3"><i class="p-trk" aria-hidden="true"><i></i></i><span class="p-n">04</span><h4>Refinement</h4></li><li class="" style="--i:4"><i class="p-trk" aria-hidden="true"><i></i></i><span class="p-n">05</span><h4>Standards check</h4></li></ol>
     </div>
   </section>
 
@@ -1731,9 +1740,21 @@ st.forEach((b,i)=>{b.addEventListener('click',()=>go(i));b.addEventListener('key
 <script>/*AI*/(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const once=(el,fn,th=.3)=>{if(!el)return;if(rm){fn(true);return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn(false)}},{threshold:th});io.observe(el)};
 const R=document.querySelector('[data-rules]');if(R){const li=[...R.children];once(R,inst=>{li.forEach((l,i)=>{if(inst){l.classList.add('in','ok');return}setTimeout(()=>l.classList.add('in'),i*90);setTimeout(()=>{li.forEach(x=>x.classList.remove('scan'));l.classList.add('scan','ok')},700+i*520)});if(!inst)setTimeout(()=>li.forEach(x=>x.classList.remove('scan')),700+li.length*520)},.35)}
-const L=document.querySelector('[data-lanes]');if(L){const sv=L.querySelector('.ln-path'),pa=sv.querySelector('path'),st=[...L.querySelectorAll('.ln-steps li')];
-const draw=()=>{const r=L.getBoundingClientRect();if(getComputedStyle(sv).display==='none')return;const we=L.querySelector('.ln-we').getBoundingClientRect();L.style.setProperty('--split',(we.top-r.top+we.height/2)+'px');sv.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);const pts=st.map(e=>{const b=e.getBoundingClientRect();return [b.left-r.left,b.right-r.left,b.top-r.top+b.height/2]});let d='';pts.forEach((p,i)=>{if(i){const q=pts[i-1],x1=q[1],x2=p[0],mx=(x1+x2)/2;d+=`M${x1} ${q[2]} C ${mx} ${q[2]}, ${mx} ${p[2]}, ${x2} ${p[2]} `}});pa.setAttribute('d',d)};
-addEventListener('resize',draw);addEventListener('load',draw);document.fonts&&document.fonts.ready.then(draw);draw();once(L,()=>{L.classList.add('in');draw()},.25)}
+const L=document.querySelector('[data-lanes]');if(L){const sv=L.querySelector('.ln-path'),G=sv.querySelector('.ln-segs'),run=sv.querySelector('.ln-run'),dot=sv.querySelector('.ln-dot'),st=[...L.querySelectorAll('.ln-steps li')];let len=0,t0=0;
+const draw=()=>{const r=L.getBoundingClientRect();const we=L.querySelector('.ln-we').getBoundingClientRect();const vert=getComputedStyle(L.querySelector('.ln-steps')).gridTemplateColumns.split(' ').length<2;
+if(!vert)L.style.setProperty('--split',(we.top-r.top+we.height/2)+'px');sv.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
+const B=st.map(e=>{const b=e.getBoundingClientRect();return {l:b.left-r.left,r:b.right-r.left,t:b.top-r.top,b:b.bottom-r.top,y:b.top-r.top+b.height/2,x:b.left-r.left+b.width/2}});
+const segs=[];let full='';
+if(!vert){for(let i=1;i<B.length;i++){const q=B[i-1],p=B[i],mx=(q.r+p.l)/2;segs.push(`M${q.r} ${q.y} C ${mx} ${q.y}, ${mx} ${p.y}, ${p.l-2} ${p.y}`)}
+const f=B[0],z=B[B.length-1],by=r.height+34,ox=Math.min(26,(r.width-z.r)+20);
+segs.push(`M${z.r} ${z.y} C ${z.r+ox} ${z.y}, ${z.r+ox} ${by}, ${z.r-30} ${by} L ${f.l+30} ${by} C ${f.l-ox-10} ${by}, ${f.l-ox-10} ${f.y}, ${f.l-2} ${f.y}`);
+full=`M${f.x} ${f.y} `+B.slice(1).map(p=>`L${p.x} ${p.y}`).join(' ')+` L ${z.r+ox*.6} ${z.y} C ${z.r+ox} ${by}, ${z.r+ox} ${by}, ${z.r-30} ${by} L ${f.l+30} ${by} C ${f.l-ox-10} ${by}, ${f.l-ox-10} ${f.y}, ${f.x} ${f.y}`}
+else{for(let i=1;i<B.length;i++){const q=B[i-1],p=B[i];segs.push(`M${q.l+28} ${q.b} L ${p.l+28} ${p.t-2}`)}
+const f=B[0],z=B[B.length-1],lx=8;segs.push(`M${z.l} ${z.y} C ${lx} ${z.y}, ${lx} ${z.y}, ${lx} ${z.y-20} L ${lx} ${f.y+20} C ${lx} ${f.y}, ${lx} ${f.y}, ${f.l-2} ${f.y}`);
+full=`M${f.x} ${f.y} L ${z.x} ${z.y} L ${lx} ${z.y} L ${lx} ${f.y} Z`}
+G.innerHTML=segs.map(d=>`<path d="${d}" marker-end="url(#lnArr)"/>`).join('');run.setAttribute('d',full);len=run.getTotalLength()};
+const rmv=matchMedia('(prefers-reduced-motion: reduce)').matches;const tick=ts=>{if(len){const p=run.getPointAtLength(((ts-t0)/9000%1)*len);dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y)}requestAnimationFrame(tick)};
+addEventListener('resize',draw);addEventListener('load',draw);document.fonts&&document.fonts.ready.then(draw);draw();once(L,()=>{L.classList.add('in');draw();if(!rmv){setTimeout(()=>{L.classList.add('go');t0=performance.now();requestAnimationFrame(tick)},2400)}},.25)}
 const P=document.querySelector('[data-pipe]');once(P,()=>P.classList.add('in'),.4)})();</script>
 <script>/*GLV*/(()=>{const vs=document.querySelectorAll('.glv');if(!vs.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.closest('[inert]')){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.3});vs.forEach(v=>io.observe(v))})();</script>
 <script>
