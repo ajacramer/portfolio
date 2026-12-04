@@ -986,6 +986,8 @@ main{--g:1.5rem}
 .sec .wrap{--span8:calc((100% - 11*var(--g))/12*8 + 7*var(--g));--span7:calc((100% - 11*var(--g))/12*7 + 6*var(--g))}
 .sec .sec-head{display:block!important;width:var(--span8);max-width:none}
 .sec .sec-head h2{display:block}
+.sec .sec-head>.label{margin:0 0 1rem!important;line-height:1!important}
+@media (max-width:760px){.sec .sec-head>.label{margin-bottom:.75rem!important}}
 .sec-head+.copy,.xp>.copy,.sec .wrap>.copy{width:var(--span7);max-width:none}
 .cols{grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:var(--g)!important}
 .cols>:first-child{grid-column:1/8}.cols>:last-child{grid-column:8/13}
