@@ -973,6 +973,12 @@ img[data-zoom]{cursor:zoom-in}
 .cy-quote span{display:block;margin-top:.35em}
 .cycle .cy-core{left:0;top:auto;bottom:0;transform:none}
 @media (max-width:860px){.cycle{display:flex;flex-direction:column}.cy-steps{order:2}.cy-core{order:1}.cycle .cy-quote{order:3;position:static;transform:none;width:auto;text-align:left;margin:1.8rem 0 0 -1.6rem;font-size:1.5rem}}
+.mo-steps{grid-template-columns:repeat(12,minmax(0,1fr))}.mo-steps .xs-step{grid-column:span 6}
+.mo .ds-copy .mlist{margin:-.35rem 0 0;padding-left:1.1rem}.mo .ds-copy .mlist li{margin:.35rem 0;color:var(--muted)}
+.mo .ds-fig .bar span:empty{display:none}
+.ds .xs-steps.mo-steps{grid-template-columns:repeat(12,minmax(0,1fr))}
+@media (max-width:860px){.ds .xs-steps.mo-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mo .ds-vis{margin-bottom:1rem}}
+.mo-rm{margin:1.2rem 0 0;font-size:.9rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.xs-p{transition:none}}
 @media (max-width:860px){.xs-steps{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:.4rem}.xs-step span{display:none}.xs-p>*{grid-column:1/-1}.xs-p{align-content:start;align-items:start}.xs-vis{order:-1;margin-bottom:1.2rem}.xs-panels{margin-top:1.2rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -1507,19 +1513,19 @@ main .browser{width:100%!important}
   </section>
 
   <!-- 09 -->
-  <section class="sec" data-nav="Motion" aria-labelledby="s09">
+  <section class="sec ds-sec mo-sec" data-nav="Motion" aria-labelledby="s09">
     <div class="wrap">
-      <div class="cols head-row rise"><div class="sec-head"><p class="label" data-track="#s09">Bringing it to life</p><h2 data-fit="28,80" id="s09">Making the <span class="spot">numbers move</span></h2></div><div class="copy">
+      <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s09">Bringing it to life</p><h2 data-fit="28,80" id="s09">Making the <span class="spot">numbers move</span></h2></div><div class="copy">
         <p>I wanted the dashboard to feel like something you could explore, not just something you could read.</p>
         <p>Some of the motion serves a practical purpose, like watching membership change over time, seeing a chart build, or following progress toward a goal.</p>
         <p>Other details are there to give the dashboard a little more personality. Subtle stars, shifting light, and small moments of animation make the experience feel less static.</p>
         <p>The goal was to make it more engaging without letting the motion compete with the information.</p>
       </div></div>
-      <div class="motion2 rise">
-        <div><h3 class="subh">Motion that communicates</h3><ul class="mlist"><li>Animated goal progress</li><li>Month-by-month map playback</li><li>Chart transitions and reveals</li><li>Interactive data highlights</li><li>Count-up animations</li></ul><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Communicates</span></div><div class="shot"><video class="glv" muted loop playsinline preload="none" poster="images/dash/loop-communicates.webp" aria-label="The goal gauge filling, the map playing month by month and the waterfall changing years"><source src="images/dash/loop-communicates.mp4" type="video/mp4"></video></div></div></div>
-        <div class="notefig"><h3 class="subh">Motion that adds personality</h3><ul class="mlist"><li>Ambient stars</li><li>Shifting background light</li><li>Glint across the membership count</li><li>Small animated details</li></ul><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Personality</span></div><div class="shot"><video class="glv" muted loop playsinline preload="none" poster="images/dash/loop-ambient.webp" aria-label="The Overview hero with twinkling stars, shifting light and the glint across the count"><source src="images/dash/loop-ambient.mp4" type="video/mp4"></video></div></div><p class="hn hn-ul" aria-hidden="true"><svg viewBox="0 0 64 50"><path d="M58 44 C 34 42, 14 28, 10 6"/><path d="M4 14 L 10 6 L 17 13"/></svg><span>A little movement, not a light show.</span></p></div>
+      <div class="ds mo rise" data-ds>
+        <div class="xs-steps ds-steps mo-steps" role="tablist" aria-label="Kinds of motion"><button type="button" role="tab" class="xs-step" id="mot0" aria-controls="mop0" aria-selected="true"><i class="xs-trk" aria-hidden="true"><i></i></i><b>01</b><span>Motion that communicates</span></button><button type="button" role="tab" class="xs-step" id="mot1" aria-controls="mop1" aria-selected="false" tabindex="-1"><i class="xs-trk" aria-hidden="true"><i></i></i><b>02</b><span>Motion that adds personality</span></button></div>
+        <div class="ds-panels"><div class="ds-p on" role="tabpanel" id="mop0" aria-labelledby="mot0"><div class="ds-copy"><ul class="mlist"><li>Animated goal progress</li><li>Month-by-month map playback</li><li>Chart transitions and reveals</li><li>Interactive data highlights</li><li>Count-up animations</li></ul></div><div class="ds-vis"><figure class="ds-fig"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Communicates</span></div><div class="shot"><video class="glv" muted loop playsinline preload="none" poster="images/dash/loop-communicates.webp" aria-label="The goal gauge filling, the map playing month by month and the waterfall changing years"><source src="images/dash/loop-communicates.mp4" type="video/mp4"></video></div></div></figure></div></div><div class="ds-p" role="tabpanel" id="mop1" aria-labelledby="mot1" inert><div class="ds-copy"><ul class="mlist"><li>Ambient stars</li><li>Shifting background light</li><li>Glint across the membership count</li><li>Small animated details</li></ul></div><div class="ds-vis"><figure class="ds-fig"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Personality</span></div><div class="shot"><video class="glv" muted loop playsinline preload="none" poster="images/dash/loop-ambient.webp" aria-label="The Overview hero with twinkling stars, shifting light and the glint across the count"><source src="images/dash/loop-ambient.mp4" type="video/mp4"></video></div></div></figure></div></div></div>
       </div>
-      <p class="concept rise" style="margin-top:1.4rem">Reduced-motion preferences are respected throughout the dashboard.</p>
+      <p class="concept mo-rm rise">Reduced-motion preferences are respected throughout the dashboard.</p>
     </div>
   </section>
 
@@ -1767,15 +1773,15 @@ st.forEach((b,i)=>{b.addEventListener('click',()=>{setAuto(false);go(i)});b.addE
 pp.addEventListener('click',()=>setAuto(!auto));if(rm)pp.hidden=true;
 new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;const v=cur>=0&&vOf(cur);if(inView){t0=performance.now();if(v&&!rm){v.preload='auto';v.play().catch(()=>{})}tick()}else if(v)v.pause()}),{threshold:.35}).observe(x);
 go(0)})();</script>
-<script>/*DS*/(()=>{const x=document.querySelector('[data-ds]');if(!x)return;const st=[...x.querySelectorAll('.xs-step')],ps=[...x.querySelectorAll('.ds-p')];
+<script>/*DS*/document.querySelectorAll('[data-ds]').forEach(x=>{const st=[...x.querySelectorAll('.xs-step')],ps=[...x.querySelectorAll('.ds-p')];
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,auto=!rm,inView=false,t0=0,raf=0;const DEF=8,MAX=14;
 const vOf=i=>ps[i].querySelector('video');
-const tick=()=>{cancelAnimationFrame(raf);const v=vOf(cur);let p;if(v&&!v.paused&&v.duration){p=Math.min(1,v.currentTime/Math.min(v.duration,MAX))}else p=Math.min(1,(performance.now()-t0)/(DEF*1000));st[cur].style.setProperty('--prog',auto?p.toFixed(3):1);if(auto&&inView&&p>=1){go((cur+1)%st.length);return}if(auto&&inView)raf=requestAnimationFrame(tick)};
+const tick=()=>{cancelAnimationFrame(raf);const v=vOf(cur);const D=v&&v.duration?Math.min(Math.max(v.duration,DEF),MAX):DEF;const p=Math.min(1,(performance.now()-t0)/(D*1000));st[cur].style.setProperty('--prog',auto?p.toFixed(3):1);if(auto&&inView&&p>=1){go((cur+1)%st.length);return}if(auto&&inView)raf=requestAnimationFrame(tick)};
 const go=i=>{cur=i;st.forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1;b.classList.toggle('done',auto&&k<i);if(k!==i)b.style.setProperty('--prog',0)});ps.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i;const v=p.querySelector('video');if(v){if(k===i&&inView&&!rm){v.preload='auto';try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}else v.pause()}});t0=performance.now();tick()};
 const stop=()=>{auto=false;st.forEach(b=>b.classList.remove('done'))};
 st.forEach((b,i)=>{b.addEventListener('click',()=>{stop();go(i)});b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const j=(i+d+st.length)%st.length;stop();go(j);st[j].focus()})});
-new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;const v=vOf(cur);if(inView){t0=performance.now()-(parseFloat(st[cur].style.getPropertyValue('--prog'))||0)*DEF*1000;if(v&&!rm){v.preload='auto';v.play().catch(()=>{})}tick()}else{cancelAnimationFrame(raf);if(v)v.pause()}}),{threshold:.35}).observe(x);
-go(0)})();</script>
+new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;const v=vOf(cur);if(inView){t0=performance.now()-(parseFloat(st[cur].style.getPropertyValue('--prog'))||0)*(vOf(cur)&&vOf(cur).duration?Math.min(Math.max(vOf(cur).duration,DEF),MAX):DEF)*1000;if(v&&!rm){v.preload='auto';v.play().catch(()=>{})}tick()}else{cancelAnimationFrame(raf);if(v)v.pause()}}),{threshold:.35}).observe(x);
+go(0)});</script>
 <script>/*TIPAT*/(()=>{const fit=()=>document.querySelectorAll('.xs-notes-mid').forEach(n=>{const c=n.closest('.xs-vis').querySelector('.circle-v');if(!c)return;n.style.marginLeft='0px';const sv=n.querySelector('svg').getBoundingClientRect(),cr=c.getBoundingClientRect();n.style.marginLeft=(cr.left+cr.width/2-(sv.left+sv.width*10/64))+'px'});addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit()})();</script>
 <script>/*AI*/(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const once=(el,fn,th=.3)=>{if(!el)return;if(rm){fn(true);return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn(false)}},{threshold:th});io.observe(el)};
