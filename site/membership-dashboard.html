@@ -706,6 +706,7 @@ img[data-zoom]{cursor:zoom-in}
 .seven.seven-narrow{display:block}.seven-narrow .seven-tabs{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:.8rem}.seven-narrow .seven-tabs button{padding:.55rem .6rem;font-size:.9rem;text-align:center}
 .gallery.gallery-side{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}.gallery.gallery-side .g-big{grid-column:1/-1}
 @media (max-width:860px){.cols.alt.alt-r>*,.head-row>*{grid-column:1/-1!important;grid-row:auto!important}.head-row>.copy{margin-top:1.4rem}}
+.idea-vis{display:flex;flex-direction:column;gap:clamp(1.4rem,3vw,2rem)}.idea-vis figure{margin:0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .reelbtn{margin-left:auto;width:1.6rem;height:1.6rem;border-radius:50%;border:0;cursor:pointer;background:rgba(80,140,155,.25);color:var(--paper);display:grid;place-items:center;flex:none}
 .reelbtn:hover{color:var(--sun)}
@@ -1117,12 +1118,7 @@ main .browser{width:100%!important}
           <p>I wanted to see how far I could push the visual side of a reporting tool without making the information harder to understand.</p>
           <p>And with AI helping me build it, I could spend more time exploring those ideas instead of manually updating another PowerPoint presentation.</p>
         </div>
-        <p class="statement">More time designing. <span>Less time updating slides.</span></p>
-      </div>
-      <div class="pair rise">
-        <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Illustrative</span></div><div class="shot"><div class="kpi-safe" aria-hidden="true"><small>Current members</small><b>000</b><span>vs last year</span></div></div></div><figcaption><b>A conventional dashboard tile</b>Illustrative, not an earlier version.</figcaption></figure>
-        <span aria-hidden="true"></span>
-        <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Finished dashboard</span></div><div class="shot"><img src="images/dash/hero.webp" width="1920" height="1199" alt="The finished dashboard’s Overview: the oversized member count, its sideways label and icon, the segmented goal gauge and the stars behind them" loading="lazy" decoding="async"></div></div><figcaption><b>The finished dashboard</b>&nbsp;</figcaption></figure>
+        <div class="idea-vis"><figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Interactive graphics</span></div><div class="shot"><video class="glv" muted loop playsinline preload="none" poster="images/dash/reel-graphics.webp" aria-label="A run through the dashboard’s interactive graphics: the town circle lighting up as towns are hovered, the county map playing month by month, the streamgraph picking out business types, the waterfall switching years and the co-op revenue lines racing toward the goal"><source src="images/dash/reel-graphics.mp4" type="video/mp4"></video></div></div></figure><p class="statement">More time designing. <span>Less time updating slides.</span></p></div>
       </div>
     </div>
   </section>
