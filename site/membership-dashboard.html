@@ -749,10 +749,17 @@ img[data-zoom]{cursor:zoom-in}
 .pagelist li.on{background:rgba(182,156,255,.14)}.pagelist li.on b{color:var(--sun)}.pagelist li.on span{color:var(--paper)}
 .pages-fig{margin:0;align-self:center}
 .cols.alt.pages-row{margin-top:clamp(2.4rem,5vw,3.6rem)}
-.sec .wrap>.copy.copy-2col{width:auto;columns:2;column-gap:var(--g,1.5rem)}.copy-2col p{break-inside:avoid}
+.sec .wrap>.copy.copy-2col{width:auto;columns:2;column-gap:clamp(3rem,7vw,6.5rem)}.copy-2col p{break-inside:avoid}
 @media (max-width:860px){.sec .wrap>.copy.copy-2col{columns:1}}
 .pages-row .subh{margin-top:0}
 @media (max-width:860px){.pagelist li{grid-template-columns:1fr;gap:.1rem}}
+.copy p.hn.hn-side{display:flex;align-items:flex-end;gap:.5rem;max-width:none;margin:1.6rem 0 0;font:600 clamp(1.3rem,1.8vw,1.6rem)/1.1 var(--hand);color:var(--sun)}
+.hn-side>span{flex:none;max-width:13rem;transform:rotate(-3deg);transform-origin:left bottom}
+.hn-arrow{position:relative;display:block;flex:none;width:7rem;height:2.6rem;margin-bottom:.4rem}
+.hn-arrow svg{position:absolute;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.hn-arrow .ln{left:0;top:0;width:100%;height:100%}
+.hn-arrow .hd{right:-1px;top:calc(25% - 8px);width:12px;height:16px}
+@media (max-width:860px){.copy p.hn.hn-side{display:none}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .reelbtn{margin-left:auto;width:1.6rem;height:1.6rem;border-radius:50%;border:0;cursor:pointer;background:rgba(80,140,155,.25);color:var(--paper);display:grid;place-items:center;flex:none}
 .reelbtn:hover{color:var(--sun)}
@@ -1205,9 +1212,9 @@ main .browser{width:100%!important}
           <h3 class="subh" style="margin-top:0">A little more context, when you need it</h3>
           <p>Rather than filling each page with explanations, I added a dedicated information panel that provides context for the numbers on that particular page.</p>
           <p>It’s there when you need it and out of the way when you don’t.</p>
+          <p class="hn hn-side" aria-hidden="true"><span>the info changes to be relevant to each page</span><i class="hn-arrow" data-arrow-to="#ctx-fig"><svg class="ln" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M2 34 C 30 34, 42 10, 100 10" vector-effect="non-scaling-stroke"/></svg><svg class="hd" viewBox="0 0 12 16"><path d="M2 2 L11 8 L2 14"/></svg></i></p>
         </div>
-        <figure class="notefig">
-          <p class="hn hn-dl" aria-hidden="true"><span>Just the notes for this page.</span><svg viewBox="0 0 64 50"><path d="M58 6 C 34 6, 14 20, 10 44"/><path d="M4 36 L 10 44 L 17 37"/></svg></p>
+        <figure class="notefig" id="ctx-fig">
           <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Information panel</span></div><div class="shot"><video class="glv" muted loop playsinline preload="none" poster="images/dash/loop-notes.webp" aria-label="The information panel opening over the Retention page and closing again"><source src="images/dash/loop-notes.mp4" type="video/mp4"></video></div></div>
         </figure>
       </div>
@@ -1601,6 +1608,7 @@ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disco
 const set=k=>{if(k===cur)return;cur=k;li.forEach((x,i)=>x.classList.toggle('on',i===k))};set(0);
 v.addEventListener('timeupdate',()=>{const c=v.currentTime;let k=0;t.forEach((x,i)=>{if(c>=x-.15)k=i});set(k)});
 li.forEach((x,i)=>{x.style.cursor='pointer';x.addEventListener('click',()=>{v.currentTime=t[i]+.05;set(i);if(v.paused&&!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{})})})})})();</script>
+<script>/*ARROWTO*/(()=>{const fit=()=>document.querySelectorAll('[data-arrow-to]').forEach(a=>{const t=document.querySelector(a.dataset.arrowTo);if(!t)return;const r=a.getBoundingClientRect(),f=t.querySelector('.browser')||t;const w=f.getBoundingClientRect().left-r.left-10;a.style.width=Math.max(48,w)+'px'});addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit()})();</script>
 <script>/*GLV*/(()=>{const vs=document.querySelectorAll('.glv');if(!vs.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.closest('[inert]')){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.3});vs.forEach(v=>io.observe(v))})();</script>
 <script>
 //INK
