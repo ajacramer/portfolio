@@ -680,6 +680,24 @@ img[data-zoom]{cursor:zoom-in}
 .phones .dv-phone>video,.phones .dv-phone>img{display:block;width:100%;height:auto;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border-radius:16px;background:#1A1838}
 .shotlink{position:absolute;inset:0;display:block}.shotlink:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
 .glv,.reel{cursor:pointer}
+.tabset{margin-top:clamp(2rem,4vw,3rem)}
+.tabbar{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:clamp(1.4rem,3vw,2rem)}
+.tabbar button{all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:.5rem;padding:.7rem 1rem;border-radius:12px;font:600 1rem/1.2 var(--head);color:var(--muted);box-shadow:inset 0 0 0 1.5px rgba(80,140,155,.4);min-height:24px}
+.tabbar button b{font-size:.8rem;letter-spacing:.08em;color:var(--sun)}
+.tabbar button[aria-selected=true]{color:var(--ink);background:var(--sun);box-shadow:none}.tabbar button[aria-selected=true] b{color:var(--ink)}
+.tabbar button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.tabpanels{display:grid}.tabpanels>.tabp{grid-area:1/1;min-width:0}
+.tabpanels>.tabp[inert]{visibility:hidden}
+.tabset .xp{margin:0;padding:0;border:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g,1.5rem);align-content:start}
+.tabset .xp>.xn,.tabset .xp>h3{grid-column:1/6}
+.tabset .xp>.copy{grid-column:1/6;width:auto}
+.tabset .xp>figure{grid-column:6/13;grid-row:1/span 3;margin:0;align-self:start}
+.tabset .xp>figure.circlefig{justify-self:center}
+.tabset .cols{margin-top:0}
+.guide.guide-side{grid-template-columns:1fr!important;margin:0!important;align-self:start}
+.tabset .xp{grid-template-rows:auto auto 1fr}
+.tabset .roles.roles-col{display:grid;grid-template-columns:1fr;gap:.9rem;margin:0;align-self:center}.tabset .roles.roles-col li{display:grid;grid-template-columns:3rem auto;column-gap:1rem;align-items:center}.tabset .roles.roles-col li i{grid-row:1/3;width:3rem;height:3rem;margin:0}.tabset .roles.roles-col li b,.tabset .roles.roles-col li span{margin:0}
+@media (max-width:860px){.tabset .xp{grid-template-rows:none}.tabset .xp>*{grid-column:1/-1!important;grid-row:auto!important}.tabset .xp>figure{margin-top:1.4rem}.tabbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--pad,1.25rem));padding-inline:var(--pad,1.25rem)}.tabbar button{flex:none}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .reelbtn{margin-left:auto;width:1.6rem;height:1.6rem;border-radius:50%;border:0;cursor:pointer;background:rgba(80,140,155,.25);color:var(--paper);display:grid;place-items:center;flex:none}
 .reelbtn:hover{color:var(--sun)}
@@ -1129,11 +1147,6 @@ main .browser{width:100%!important}
         <p>The information was there, but finding what I wanted meant scrolling through everything else.</p>
         <p>I broke the dashboard into seven sections, each focused on a different aspect of membership. That gave the information room to breathe and made it easier to move between a quick overview and a deeper dive.</p>
       </div>
-      <div class="pair rise">
-        <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>First version</span></div><div class="shot"><div class="todo-shot" role="img" aria-label="Placeholder screenshot"><b>Screen to add</b>The single long page, rebuilt with sample data</div></div></div><figcaption><b>One long page</b>&nbsp;</figcaption></figure>
-        <span aria-hidden="true"></span>
-        <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Seven sections</span></div><div class="shot"><img src="images/dash/page-overview.webp" width="1920" height="1200" alt="The Overview page with the sidebar listing all seven pages" loading="lazy" decoding="async"></div></div><figcaption><b>Seven sections and a sidebar</b>&nbsp;</figcaption></figure>
-      </div>
       <h3 class="subh rise">Seven pages. Seven different questions.</h3>
       <div class="seven rise" data-seven>
         <div class="seven-tabs" role="tablist" aria-label="Dashboard pages">
@@ -1174,59 +1187,51 @@ main .browser{width:100%!important}
         <p>The challenge wasn’t just finding interesting charts. It was finding the right information to put in them.</p>
       </div>
 
-      <article class="xp rise">
+      <div class="tabset rise" data-tabset>
+        <div class="tabbar" role="tablist" aria-label="Experiments"><button type="button" role="tab" aria-selected="true"><b>01</b>The big number</button><button type="button" role="tab" aria-selected="false"><b>02</b>Map over time</button><button type="button" role="tab" aria-selected="false"><b>03</b>Town circle</button><button type="button" role="tab" aria-selected="false"><b>04</b>Streamgraph</button><button type="button" role="tab" aria-selected="false"><b>05</b>Waterfall</button><button type="button" role="tab" aria-selected="false"><b>06</b>Annotations</button></div>
+        <div class="tabpanels">
+      <article class="xp tabp">
         <p class="xn">Experiment 01</p><h3>Making one number impossible to miss</h3>
         <div class="copy"><p>The current membership count is one of the most important numbers on the dashboard. So why give it the same amount of space as everything else?</p><p>I treated it more like a typographic composition than a traditional KPI tile, making it as large as the layout would allow.</p><p>The segmented goal gauge sits alongside it, immediately answering the next question: how close are we to our goal?</p></div>
-        <div class="pair">
-          <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Conventional</span></div><div class="shot"><div class="kpi-safe" aria-hidden="true"><small>Current members</small><b>000</b><span>vs last year</span></div></div></div><figcaption><b>A traditional KPI tile</b>Illustrative.</figcaption></figure>
-          <p class="hand pairnote noarr" style="--rot:-4deg">Bigger. Bolder. Bigger again.</p>
-          <figure class="notefig"><p class="hn hn-dl hn-top" aria-hidden="true"><span>The label and icon are fitted to the height of the number.</span><svg viewBox="0 0 64 50"><path d="M58 6 C 34 6, 14 20, 10 44"/><path d="M4 36 L 10 44 L 17 37"/></svg></p><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Overview</span></div><div class="shot"><img src="images/dash/hero.webp" width="1920" height="1199" alt="The oversized member count with its sideways label and icon, beside the segmented goal gauge" loading="lazy" decoding="async"></div></div><figcaption><b>Oversized typography and a segmented gauge</b>&nbsp;</figcaption><p class="hn hn-ul" aria-hidden="true"><svg viewBox="0 0 64 50"><path d="M58 44 C 34 42, 14 28, 10 6"/><path d="M4 14 L 10 6 L 17 13"/></svg><span>The next thing you want to know? How close are we?</span></p></figure>
-        </div>
+        <figure class="notefig"><p class="hn hn-dl hn-top" aria-hidden="true"><span>The label and icon are fitted to the height of the number.</span><svg viewBox="0 0 64 50"><path d="M58 6 C 34 6, 14 20, 10 44"/><path d="M4 36 L 10 44 L 17 37"/></svg></p><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Overview</span></div><div class="shot"><img src="images/dash/hero.webp" width="1920" height="1199" alt="The oversized member count with its sideways label and icon, beside the segmented goal gauge" loading="lazy" decoding="async"></div></div><figcaption><b>Oversized typography and a segmented gauge</b>&nbsp;</figcaption><p class="hn hn-ul" aria-hidden="true"><svg viewBox="0 0 64 50"><path d="M58 44 C 34 42, 14 28, 10 6"/><path d="M4 14 L 10 6 L 17 13"/></svg><span>The next thing you want to know? How close are we?</span></p></figure>
       </article>
 
-      <article class="xp rise">
+      <article class="xp tabp">
         <p class="xn">Experiment 02</p><h3>Watching membership change over time</h3>
         <div class="copy"><p>A static map can tell me where members are located today. But I wanted to see how that distribution had changed over time.</p><p>I introduced a playable timeline that lets me select a date range and watch membership change month by month.</p><p>A corresponding visualization of monthly joins and cancellations makes it possible to connect those geographic changes with what’s happening in the membership numbers.</p></div>
         <figure class="wide notefig"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Map</span></div><div class="shot"><video class="glv" muted loop playsinline preload="none" poster="images/dash/rec-map.webp" aria-label="The county map: the date range set to 2025, Play stepping through each month, then a single month picked in the strip"><source src="images/dash/rec-map.mp4" type="video/mp4"></video></div></div><p class="hn hn-ul" aria-hidden="true"><svg viewBox="0 0 64 50"><path d="M58 44 C 34 42, 14 28, 10 6"/><path d="M4 14 L 10 6 L 17 13"/></svg><span>Pick a month and the map jumps there.</span></p></figure>
       </article>
 
-      <article class="xp rise">
+      <article class="xp tabp">
         <p class="xn">Experiment 03</p><h3>Every town gets a little piece</h3>
-        <div class="cols">
+        
           <div class="copy"><p>I came across a Voronoi treemap while exploring different approaches to data visualization and immediately started wondering what I could do with it.</p><p>Membership geography turned out to be a great fit.</p><p>Each cell represents a town, sized according to its share of the membership and grouped by its geographic region. The result provides a different perspective on the same information shown in the map.</p><p>I also wanted every town to have its own cell, rather than grouping smaller locations into an anonymous “other” category.</p></div>
           <figure class="circlefig notefig">
             <p class="hn hn-dr hn-top" aria-hidden="true"><span>Every town gets its own cell.</span><svg viewBox="0 0 64 50"><path d="M6 6 C 30 6, 50 20, 54 44"/><path d="M47 37 L 54 44 L 60 35"/></svg></p>
             <video class="glv circle-v" muted loop playsinline preload="none" poster="images/dash/rec-circle.webp" aria-label="The town circle: hovering the top towns lights each town’s cell, then a cell shows its tooltip"><source src="images/dash/rec-circle.mp4" type="video/mp4"></video>
             <p class="hn hn-ul" aria-hidden="true"><svg viewBox="0 0 64 50"><path d="M58 44 C 34 42, 14 28, 10 6"/><path d="M4 14 L 10 6 L 17 13"/></svg><span>The size of the cell tells you its share.</span></p>
           </figure>
-        </div>
       </article>
 
-      <article class="xp rise">
+      <article class="xp tabp">
         <p class="xn">Experiment 04</p><h3>When my first idea wasn’t the best idea</h3>
         <div class="copy"><p>I originally wanted to use a radar chart to explore the different types of businesses that make up the membership.</p><p>I liked the visual, but after experimenting with a streamgraph, I realized it communicated the changing composition of membership over time more clearly.</p><p>The radar chart was interesting. The streamgraph was more useful.</p><p>So the radar chart went.</p></div>
-        <div class="pair">
-          <figure class="notefig"><p class="hn hn-dr hn-top" aria-hidden="true"><span>I really liked this one, too.</span><svg viewBox="0 0 64 50"><path d="M6 6 C 30 6, 50 20, 54 44"/><path d="M47 37 L 54 44 L 60 35"/></svg></p><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Radar chart</span></div><div class="shot"><div class="todo-shot" role="img" aria-label="Placeholder"><b>To rebuild</b>The radar chart, redrawn with the same fictional data</div></div></div><figcaption><b>The radar chart</b>Interesting.</figcaption></figure>
-          <span aria-hidden="true"></span>
-          <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Streamgraph</span></div><div class="shot"><img src="images/dash/cu-stream.webp" width="1920" height="1200" alt="The streamgraph with Services selected" loading="lazy" decoding="async"></div></div><figcaption><b>The streamgraph</b>More useful.</figcaption></figure>
-        </div>
+        <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Streamgraph</span></div><div class="shot"><img src="images/dash/cu-stream.webp" width="1920" height="1200" alt="The streamgraph with Services selected" loading="lazy" decoding="async"></div></div><figcaption><b>The streamgraph</b>More useful.</figcaption></figure>
       </article>
 
-      <article class="xp rise">
+      <article class="xp tabp">
         <p class="xn">Experiment 05</p><h3>Showing how we got here</h3>
         <div class="copy"><p>A total tells you where you ended up. It doesn’t necessarily tell you how you got there.</p><p>I used a waterfall chart that shows how new members and cancellations contribute to the changing membership total throughout the year.</p><p>Rather than looking at individual months in isolation, I can follow the progression from the beginning of the year to the current total.</p></div>
         <figure class="wide"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Growth</span></div><div class="shot"><video class="glv" muted loop playsinline preload="none" poster="images/dash/rec-flow.webp" aria-label="The Growth waterfall rebuilding for 2024, 2025 and 2026, with the one-line equation above it"><source src="images/dash/rec-flow.mp4" type="video/mp4"></video></div></div></figure>
       </article>
 
-      <article class="xp rise">
+      <article class="xp tabp">
         <p class="xn">Experiment 06</p><h3>Letting the data tell its own story</h3>
         <div class="copy"><p>The historical membership chart originally had a separate section explaining the major events and changes that had occurred over the years.</p><p>By adding annotations directly to the chart, I could connect those events to the moments they affected the numbers.</p><p>Eventually, I realized the separate explanation wasn’t necessary anymore.</p><p>The chart was already telling the story.</p></div>
-        <div class="pair">
-          <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Before</span></div><div class="shot"><div class="todo-shot" role="img" aria-label="Placeholder"><b>To rebuild</b>Plain history chart with the separate explanation, sample data</div></div></div><figcaption><b>A chart and a paragraph</b>&nbsp;</figcaption></figure>
-          <p class="hand pairnote noarr" style="--rot:-3deg">The data does that already.</p>
-          <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>After</span></div><div class="shot"><img src="images/dash/longview.webp" width="1920" height="1200" alt="The long view of members since 2015, annotated with the 2020 peak, the pandemic, the January 2022 renewal date and the 2022 low" loading="lazy" decoding="async"></div></div><figcaption><b>The annotated chart</b>&nbsp;</figcaption></figure>
-        </div>
+        <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>History</span></div><div class="shot"><img src="images/dash/longview.webp" width="1920" height="1200" alt="The long view of members since 2015, annotated with the 2020 peak, the pandemic, the January 2022 renewal date and the 2022 low" loading="lazy" decoding="async"></div></div><figcaption><b>The annotated chart</b>&nbsp;</figcaption></figure>
       </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1239,25 +1244,19 @@ main .browser{width:100%!important}
         <p>The dashboard needed to feel like one cohesive experience, even with seven pages, different types of data, and a wide variety of visualizations.</p>
         <p>I established a consistent approach to typography, color, spacing, and layout so I could explore different ideas without losing that consistency.</p>
       </div>
-      <h3 class="subh rise">Color with a purpose</h3>
-      <div class="copy rise">
+      <div class="tabset rise" data-tabset>
+        <div class="tabbar" role="tablist" aria-label="Design system"><button type="button" role="tab" aria-selected="true">Color</button><button type="button" role="tab" aria-selected="false">Typography</button><button type="button" role="tab" aria-selected="false">Grid</button></div>
+        <div class="tabpanels"><div class="tabp"><div class="cols"><div class="copy"><h3 class="subh" style="margin-top:0">Color with a purpose</h3>
         <p>I worked with the existing membership brand colors, using a dark background to complement the blues and teals.</p>
         <p>Pink, the organization’s primary brand color, became a contrasting accent that could draw attention to important information.</p>
         <p>I experimented with additional colors early on, but eventually removed yellow and refined the palette to give the remaining colors clearer roles.</p>
-      </div>
-      <ul class="roles rise" aria-label="Color roles">
+      </div><ul class="roles roles-col" aria-label="Color roles">
         <li style="--c:#35C2EA"><i></i><b>Cyan</b><span>Key figures and primary information.</span></li>
         <li style="--c:#FF6FA9"><i></i><b>Pink</b><span>Emphasis and selected information.</span></li>
         <li style="--c:#19D3C2"><i></i><b>Teal</b><span>Supporting data and positive changes.</span></li>
         <li style="--c:#0A9EDC"><i></i><b>Blues</b><span>Comparisons, context, and historical information.</span></li>
         <li style="--c:#B8BED6"><i></i><b>Grey</b><span>Supporting text.</span></li>
-      </ul>
-      <div class="pair rise">
-        <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Earlier palette</span></div><div class="shot"><div class="todo-shot" role="img" aria-label="Placeholder"><b>To rebuild</b>A view with yellow still in the palette, sample data</div></div></div><figcaption><b>With yellow</b>&nbsp;</figcaption></figure>
-        <span aria-hidden="true"></span>
-        <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Final palette</span></div><div class="shot"><img src="images/dash/page-overview.webp" width="1920" height="1200" alt="The Overview page in the final palette" loading="lazy" decoding="async"></div></div><figcaption><b>Clearer roles</b>&nbsp;</figcaption></figure>
-      </div>
-      <div class="cols rise" style="margin-top:clamp(2.5rem,5vw,3.5rem)">
+      </ul></div></div><div class="tabp"><div class="cols">
         <div class="copy">
           <h3 class="subh" style="margin-top:0">Typography as information hierarchy</h3>
           <p>I used Barlow and Barlow Condensed throughout the dashboard, experimenting with scale and weight to help establish what should be read first.</p>
@@ -1271,8 +1270,7 @@ main .browser{width:100%!important}
           <div class="sp-b">Supporting text that explains the numbers.</div>
           <p class="sp-cap">Barlow Condensed 900 · Barlow 700 · Barlow Condensed 700 · Barlow 400</p>
         </div>
-      </div>
-      <div class="cols rise" style="margin-top:clamp(2.5rem,5vw,3.5rem)">
+      </div></div><div class="tabp"><div class="cols">
         <div class="copy">
           <h3 class="subh" style="margin-top:0">Everything lands somewhere</h3>
           <p>I’m a big believer in designing with a grid.</p>
@@ -1285,6 +1283,7 @@ main .browser{width:100%!important}
           <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Press G</span></div><div class="shot"><video class="glv" muted loop playsinline preload="none" poster="images/dash/loop-grid.webp" aria-label="The grid overlay switching on and off behind a fitted heading and the chart edges"><source src="images/dash/loop-grid.mp4" type="video/mp4"></video></div></div>
           <p class="hn hn-ul" aria-hidden="true"><svg viewBox="0 0 64 50"><path d="M58 44 C 34 42, 14 28, 10 6"/><path d="M4 14 L 10 6 L 17 13"/></svg><span>Press G to see the grid.</span></p>
         </figure>
+      </div></div></div>
       </div>
     </div>
   </section>
@@ -1293,23 +1292,22 @@ main .browser{width:100%!important}
   <section class="sec decisions" data-nav="Designing with AI" aria-labelledby="s08">
     <div class="wrap">
       <div class="sec-head"><p class="label" data-track="#s08">My process</p><h2 data-fit="28,80" id="s08">My developer buddy <span class="spot">has rules</span></h2></div>
-      <div class="copy rise">
+      <div class="cols rise"><div class="copy">
         <p>I use AI as a development partner, but I’m still making the design decisions.</p>
         <p>After working on several projects this way, I realized I was repeatedly explaining the same standards: how I approach typography, how I use grids, how I want layouts to behave on mobile, and what I consider good visual hierarchy.</p>
         <p>So I started putting those standards together into my own design field guide.</p>
         <p>Rather than waiting until something was built and then asking for a long list of fixes, I could give Claude a consistent reference to work from throughout the project.</p>
         <p>I could also ask it to review the dashboard against those standards as we went.</p>
         <p>It didn’t eliminate the need for feedback or experimentation, but it gave us a much better starting point.</p>
-      </div>
-      <!-- Field guide excerpts: quoted from Aja's saved Design Field Guide. Aja to confirm which to show. -->
-      <ul class="guide rise" aria-label="From my design field guide">
+      </div><!-- Field guide excerpts: quoted from Aja's saved Design Field Guide. Aja to confirm which to show. -->
+      <ul class="guide guide-side" aria-label="From my design field guide">
         <li><span>Grid</span>Lock everything to the grid, every time.</li>
         <li><span>Hierarchy</span>Settle the order of importance first.</li>
         <li><span>Data visualization</span>Title each chart with its takeaway, not its topic.</li>
         <li><span>Mobile</span>Design the phone version on purpose, not as a squeezed desktop.</li>
         <li><span>Motion</span>Motion explains change and respects reduced-motion.</li>
         <li><span>Color</span>Never pure white or pure black.</li>
-      </ul>
+      </ul></div>
       <h3 class="subh rise">How we work together</h3>
       <ul class="why4">
         <li class="rise"><span class="ic" aria-hidden="true">1</span><div><h3>I establish the direction.</h3><p>The narrative, creative concept, visual references, and design standards.</p></div></li>
@@ -1349,7 +1347,9 @@ main .browser{width:100%!important}
         <p>Some visualizations needed different layouts. Labels needed to move. Navigation needed to change. And information that made sense on a desktop wasn’t always necessary on a smaller screen.</p>
         <p>I regularly tested the dashboard on my own phone, reviewing everything from the overall layout to the placement of individual chart labels.</p>
       </div>
-      <div class="cols rise" style="margin-top:clamp(2.5rem,5vw,3.5rem)">
+      <div class="tabset rise" data-tabset>
+        <div class="tabbar" role="tablist" aria-label="Designing for smaller screens"><button type="button" role="tab" aria-selected="true">Navigation</button><button type="button" role="tab" aria-selected="false">Charts</button></div>
+        <div class="tabpanels"><div class="tabp"><div class="cols">
         <div class="copy">
           <h3 class="subh" style="margin-top:0">Rethinking the navigation</h3>
           <p>The desktop sidebar becomes a bottom navigation bar on mobile, with additional sections accessible through a More menu.</p>
@@ -1361,8 +1361,7 @@ main .browser{width:100%!important}
           <div class="dv-phone"><video class="glv" muted loop playsinline preload="none" poster="images/dash/loop-m-scroll.webp" aria-label="Scrolling the Overview on a phone while the nav stays pinned at the bottom"><source src="images/dash/loop-m-scroll.mp4" type="video/mp4"></video></div>
           <div class="dv-phone"><img src="images/dash/m-more.webp" width="780" height="1688" alt="The More menu open on a phone" loading="lazy" decoding="async"></div>
         </div>
-      </div>
-      <div class="cols rise" style="margin-top:clamp(2.5rem,5vw,3.5rem)">
+      </div></div><div class="tabp"><div class="cols">
         <div class="copy">
           <h3 class="subh" style="margin-top:0">Rethinking the charts</h3>
           <p>Rather than shrinking desktop charts until everything technically fit, I reconsidered how their information could be presented.</p>
@@ -1373,8 +1372,9 @@ main .browser{width:100%!important}
           <div class="dv-phone"><img src="images/dash/m-stream.webp" width="780" height="1688" alt="The streamgraph on a phone with labels inside the bands" loading="lazy" decoding="async"></div>
           <div class="dv-phone"><img src="images/dash/m-retention.webp" width="780" height="1688" alt="Retention cards on a phone with rings beside their numbers" loading="lazy" decoding="async"></div>
           <p class="hn hn-ul" aria-hidden="true"><svg viewBox="0 0 64 50"><path d="M58 44 C 34 42, 14 28, 10 6"/><path d="M4 14 L 10 6 L 17 13"/></svg><span>Much better use of this space.</span></p>
-        </div>
+        </div></div></div>
       </div>
+</div>
     </div>
   </section>
 
@@ -1392,11 +1392,11 @@ main .browser{width:100%!important}
       </div>
       <h3 class="subh rise">A few things that didn’t make the cut</h3>
       <ul class="cuts">
-        <li class="rise"><div class="cut-ph todo-mini">Thumbnail to rebuild</div><h4>The radar chart</h4><p>Replaced by a streamgraph that better communicates changes over time.</p></li>
-        <li class="rise"><div class="cut-ph todo-mini">Thumbnail to rebuild</div><h4>The concentric dues rings</h4><p>Replaced by a simpler bar visualization and ranked list.</p></li>
-        <li class="rise"><div class="cut-ph todo-mini">Thumbnail to rebuild</div><h4>The historical explanation</h4><p>Removed once the annotated chart could communicate the same story.</p></li>
-        <li class="rise"><div class="cut-ph todo-mini">Thumbnail to rebuild</div><h4>The separate top-towns visualization</h4><p>Incorporated into the circular town visualization rather than repeating the same information.</p></li>
-        <li class="rise"><div class="cut-ph todo-mini">Thumbnail to rebuild</div><h4>The mobile month-by-month table</h4><p>Removed because the interactive waterfall chart already provides the information.</p></li>
+        <li class="rise"><h4>The radar chart</h4><p>Replaced by a streamgraph that better communicates changes over time.</p></li>
+        <li class="rise"><h4>The concentric dues rings</h4><p>Replaced by a simpler bar visualization and ranked list.</p></li>
+        <li class="rise"><h4>The historical explanation</h4><p>Removed once the annotated chart could communicate the same story.</p></li>
+        <li class="rise"><h4>The separate top-towns visualization</h4><p>Incorporated into the circular town visualization rather than repeating the same information.</p></li>
+        <li class="rise"><h4>The mobile month-by-month table</h4><p>Removed because the interactive waterfall chart already provides the information.</p></li>
       </ul>
       <p class="copy rise" style="margin-top:1.6rem">I enjoyed experimenting with all of these ideas. Knowing which ones to let go of was just as important as coming up with them in the first place.</p>
     </div>
@@ -1551,7 +1551,11 @@ run();mq.addEventListener('change',run);})();
 const P='<rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/>',Y='<path d="M4 2.5v11l9.5-5.5z"/>';
 document.querySelectorAll('.reelbtn').forEach(b=>{const v=b.parentElement.querySelector('video');if(!v)return;const sync=()=>{b.querySelector('svg').innerHTML=v.paused?Y:P;b.setAttribute('aria-label',(v.paused?'Play':'Pause')+' the highlight reel')};v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();b.addEventListener('click',()=>{v.dataset.user=1;v.paused?v.play():v.pause()})});
 document.querySelectorAll('video.glv,video.reel').forEach(v=>v.addEventListener('click',()=>{v.dataset.user=1;v.paused?v.play():v.pause()}));})();</script>
-<script>/*GLV*/(()=>{const vs=document.querySelectorAll('.glv');if(!vs.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.3});vs.forEach(v=>io.observe(v))})();</script>
+<script>/*TABSET*/(()=>{document.querySelectorAll('[data-tabset]').forEach((t,n)=>{const bs=[...t.querySelectorAll('.tabbar [role=tab]')],ps=[...t.querySelectorAll('.tabpanels>.tabp')];
+ps.forEach((p,i)=>{p.id=p.id||('tp'+n+'-'+i);p.setAttribute('role','tabpanel');bs[i].id='tb'+n+'-'+i;bs[i].setAttribute('aria-controls',p.id);p.setAttribute('aria-labelledby',bs[i].id)});
+const show=i=>{bs.forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1});ps.forEach((p,k)=>{const on=k===i;p.inert=!on;p.setAttribute('aria-hidden',String(!on));p.querySelectorAll('video').forEach(v=>{if(!on)v.pause();else if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!v.dataset.user){const r=v.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){v.preload='auto';v.play().catch(()=>{})}}})})};
+bs.forEach((b,i)=>{b.addEventListener('click',()=>show(i));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const j=(i+d+bs.length)%bs.length;show(j);bs[j].focus()})});show(0)})})();</script>
+<script>/*GLV*/(()=>{const vs=document.querySelectorAll('.glv');if(!vs.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.closest('[inert]')){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.3});vs.forEach(v=>io.observe(v))})();</script>
 <script>
 //INK
 window.realDash = window.realDash || (p => { let L = 0; try { L = Math.ceil(p.getTotalLength()) + 2; } catch(e) {} if(!L) return; p.removeAttribute("pathLength"); p.style.strokeDasharray = L + " " + L; if(!p.style.strokeDashoffset) p.style.strokeDashoffset = L; });
