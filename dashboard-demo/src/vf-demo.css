@@ -1,0 +1,5 @@
+/* Hosted sample only: the real Barlow Condensed Black is heavier than what the artifact showed,
+   so big figures get positive tracking and the hero count gets room for its italic overhang. */
+.vf-hero .vf-bignum{letter-spacing:.02em!important;padding-right:.12em!important;margin-right:-.06em}
+.vf-mini-num,.vf-bank-num,.vf-dl-big,.vf-cb-big,.vf-tv-num,.vf-stat-num,.vf-eq-num,.vf-map-stats b,.vf-hero .vf-ins-n,
+#retention-stats .vf-stat:first-child .vf-kpi-sub>b:first-child{letter-spacing:.015em!important}

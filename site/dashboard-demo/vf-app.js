@@ -176,7 +176,8 @@
     if (!fontReady(num, '0123456789') || !fontReady(lbl, lbl.textContent)) return;
     const p = num.parentElement, pcs = getComputedStyle(p);
     const gap = parseFloat(pcs.columnGap) || 0;
-    const avail = p.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight) - gap;
+    const nps = getComputedStyle(num);
+    const avail = p.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight) - gap - (parseFloat(nps.paddingLeft) || 0) - (parseFloat(nps.paddingRight) || 0);
     const text = (num.dataset.final || num.textContent || '').trim();
     if (!text || text === '—' || !(avail > 0)) return;
     const key = text + '|' + Math.round(avail) + '|' + getComputedStyle(num).fontFamily + (document.fonts ? document.fonts.status : '');

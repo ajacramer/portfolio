@@ -15,8 +15,8 @@ head = '''<!DOCTYPE html>
 <meta name="description" content="A clickable sample of the membership dashboard Aja Cramer designed. Every number is invented.">
 <meta name="theme-color" content="#171B37">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="preload" href="fonts/BarlowCondensed-ExtraBoldItalic.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="fonts/Barlow-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/BarlowCondensed-Black-v2.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/Barlow-Regular-v2.woff" as="font" type="font/woff" crossorigin>
 <style>
 __FACES__
 html,body{margin:0;background:#171B37;color:#F4F9FC;font-family:Barlow,system-ui,sans-serif;font-size:17px}
@@ -28,6 +28,7 @@ html,body{margin:0;background:#171B37;color:#F4F9FC;font-family:Barlow,system-ui
 <link rel="stylesheet" href="vf-a.css">
 <link rel="stylesheet" href="vf-b.css">
 <link rel="stylesheet" href="vf-c.css">
+<link rel="stylesheet" href="vf-demo.css">
 <script src="d3.min.js"></script>
 <script src="dash-shim.js"></script>
 </head>
@@ -38,11 +39,11 @@ tail = '</div>\n' + ''.join(f'<script src="{s}.js"></script>\n' for s in scripts
 W={'Regular':400,'Medium':500,'SemiBold':600,'Bold':700,'ExtraBold':800,'Black':900}
 faces=[]
 for f in sorted((out/'fonts').glob('*.woff')):
-    fam,st=f.stem.split('-'); it=st.endswith('Italic'); w=W[st.replace('Italic','') or 'Regular']
+    fam,st=f.stem.replace('-v2','').split('-'); it=st.endswith('Italic'); w=W[st.replace('Italic','') or 'Regular']
     faces.append("@font-face{font-family:'%s';src:url(fonts/%s) format('woff');font-weight:%d;font-style:%s;font-display:swap}" % ('Barlow Condensed' if fam=='BarlowCondensed' else 'Barlow', f.name, w, 'italic' if it else 'normal'))
 head=head.replace('__FACES__','\n'.join(faces))
 (out/'index.html').write_text(head + body + tail)
-for f in ['vf-a.css','vf-b.css','vf-c.css','dash-shim.js'] + [s+'.js' for s in scripts]: shutil.copy(src/f, out/f)
+for f in ['vf-a.css','vf-b.css','vf-c.css','vf-demo.css','dash-shim.js'] + [s+'.js' for s in scripts]: shutil.copy(src/f, out/f)
 d3 = pathlib.Path('/opt/npm-tools/node_modules/d3/dist/d3.min.js')
 if d3.exists(): shutil.copy(d3, out/'d3.min.js')  # otherwise keep the copy already in the site folder
 for f in (data.glob('*.json') if data.exists() else []):
