@@ -698,6 +698,14 @@ img[data-zoom]{cursor:zoom-in}
 .tabset .xp{grid-template-rows:auto auto 1fr}
 .tabset .roles.roles-col{display:grid;grid-template-columns:1fr;gap:.9rem;margin:0;align-self:center}.tabset .roles.roles-col li{display:grid;grid-template-columns:3rem auto;column-gap:1rem;align-items:center}.tabset .roles.roles-col li i{grid-row:1/3;width:3rem;height:3rem;margin:0}.tabset .roles.roles-col li b,.tabset .roles.roles-col li span{margin:0}
 @media (max-width:860px){.tabset .xp{grid-template-rows:none}.tabset .xp>*{grid-column:1/-1!important;grid-row:auto!important}.tabset .xp>figure{margin-top:1.4rem}.tabbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--pad,1.25rem));padding-inline:var(--pad,1.25rem)}.tabbar button{flex:none}}
+.cols.alt{margin-top:0;align-items:center}
+.cols.alt .copy>.sec-head,.head-row>.sec-head{margin-bottom:clamp(1.2rem,2.4vw,1.8rem)}
+.cols.alt .copy>.sec-head h2,.head-row>.sec-head h2{white-space:normal}
+.cols.alt.alt-r>:first-child{grid-column:8/13;grid-row:1}.cols.alt.alt-r>:last-child{grid-column:1/7;grid-row:1}
+.head-row{margin-top:0;align-items:end}.head-row>.sec-head{grid-column:1/7;margin-bottom:0}.head-row>.copy{grid-column:8/13}
+.seven.seven-narrow{display:block}.seven-narrow .seven-tabs{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:.8rem}.seven-narrow .seven-tabs button{padding:.55rem .6rem;font-size:.9rem;text-align:center}
+.gallery.gallery-side{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}.gallery.gallery-side .g-big{grid-column:1/-1}
+@media (max-width:860px){.cols.alt.alt-r>*,.head-row>*{grid-column:1/-1!important;grid-row:auto!important}.head-row>.copy{margin-top:1.4rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .reelbtn{margin-left:auto;width:1.6rem;height:1.6rem;border-radius:50%;border:0;cursor:pointer;background:rgba(80,140,155,.25);color:var(--paper);display:grid;place-items:center;flex:none}
 .reelbtn:hover{color:var(--sun)}
@@ -1084,9 +1092,8 @@ main .browser{width:100%!important}
   <!-- 02 -->
   <section class="sec" id="story" data-nav="The starting point" aria-labelledby="s02">
     <div class="wrap">
-      <div class="sec-head"><p class="label" data-track="#s02">The starting point</p><h2 data-fit="28,80" id="s02">There has to be <span class="spot">a better way to do this</span></h2></div>
-      <div class="cols rise">
-        <div class="copy">
+      <div class="cols alt rise">
+        <div class="copy"><div class="sec-head"><p class="label" data-track="#s02">The starting point</p><h2 data-fit="28,80" id="s02">There has to be <span class="spot">a better way to do this</span></h2></div>
           <p>Spreadsheets, CRM reports, Flourish visualizations, PowerPoint presentations. That’s what reporting on membership looked like for me.</p>
           <p>Every time I needed to share an update with my supervisors or present at a team meeting, I was manually pulling information together, updating numbers, and creating new slides.</p>
           <p>It worked, but it took time. And I wanted to do more than report on the numbers. I wanted to explore them.</p>
@@ -1103,9 +1110,8 @@ main .browser{width:100%!important}
   <!-- 03 -->
   <section class="sec" data-nav="The idea" aria-labelledby="s03">
     <div class="wrap">
-      <div class="sec-head"><p class="label" data-track="#s03">The idea</p><h2 data-fit="28,80" id="s03">Who says a dashboard <span class="spot">has to be boring?</span></h2></div>
-      <div class="cols rise">
-        <div class="copy">
+      <div class="cols alt alt-r rise">
+        <div class="copy"><div class="sec-head"><p class="label" data-track="#s03">The idea</p><h2 data-fit="28,80" id="s03">Who says a dashboard <span class="spot">has to be boring?</span></h2></div>
           <p>My day job isn’t a design job, but that doesn’t mean I can’t find opportunities to be creative within it.</p>
           <p>I’ve always been interested in data visualization, and this felt like the perfect opportunity to experiment with it while building something I could actually use.</p>
           <p>I wanted to see how far I could push the visual side of a reporting tool without making the information harder to understand.</p>
@@ -1124,9 +1130,8 @@ main .browser{width:100%!important}
   <!-- 04 -->
   <section class="sec" data-nav="Finding the story" aria-labelledby="s04">
     <div class="wrap">
-      <div class="sec-head"><p class="label" data-track="#s04">My approach</p><h2 data-fit="28,80" id="s04">Start with the story, <span class="spot">not the charts</span></h2></div>
-      <div class="cols rise">
-        <div class="copy">
+      <div class="cols alt rise">
+        <div class="copy"><div class="sec-head"><p class="label" data-track="#s04">My approach</p><h2 data-fit="28,80" id="s04">Start with the story, <span class="spot">not the charts</span></h2></div>
           <p>Before deciding what the dashboard should look like, I thought about what I actually wanted it to tell me.</p>
           <p>Where are we now? How did we get here? What’s changing? And what should I be paying attention to?</p>
           <p>I already understood the context behind the numbers. I worked with them every day. I used Claude to help explore my existing data sources and identify ways the information could support the narrative I wanted to tell.</p>
@@ -1141,14 +1146,12 @@ main .browser{width:100%!important}
   <!-- 05 -->
   <section class="sec" data-nav="Organizing" aria-labelledby="s05">
     <div class="wrap">
-      <div class="sec-head"><p class="label" data-track="#s05">Information architecture</p><h2 data-fit="28,80" id="s05">It was getting <span class="spot">a little crowded</span></h2></div>
-      <div class="copy rise">
+      <div class="cols alt alt-r rise"><div class="copy"><div class="sec-head"><p class="label" data-track="#s05">Information architecture</p><h2 data-fit="28,80" id="s05">It was getting <span class="spot">a little crowded</span></h2></div>
         <p>My first version put everything on one long page. There were charts, numbers, boxes, and then some more boxes.</p>
         <p>The information was there, but finding what I wanted meant scrolling through everything else.</p>
         <p>I broke the dashboard into seven sections, each focused on a different aspect of membership. That gave the information room to breathe and made it easier to move between a quick overview and a deeper dive.</p>
-      </div>
-      <h3 class="subh rise">Seven pages. Seven different questions.</h3>
-      <div class="seven rise" data-seven>
+<h3 class="subh">Seven pages. Seven different questions.</h3></div>
+<div class="seven seven-narrow" data-seven>
         <div class="seven-tabs" role="tablist" aria-label="Dashboard pages">
           <button role="tab" aria-selected="true" data-q="Where are we right now?">Overview</button>
           <button role="tab" aria-selected="false" data-q="How is membership changing?">Growth</button>
@@ -1162,7 +1165,7 @@ main .browser{width:100%!important}
           <p class="seven-q" aria-live="polite">Where are we right now?</p>
           <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="seven-name">Overview</span></div><div class="shot"><img class="seven-img" src="images/dash/page-overview.webp" width="1920" height="1200" alt="The Overview page of the sample dashboard" loading="lazy" decoding="async"></div></div>
         </div>
-      </div>
+      </div></div>
       <div class="cols rise" style="margin-top:clamp(2.5rem,5vw,3.5rem)">
         <div class="copy">
           <h3 class="subh" style="margin-top:0">A little more context, when you need it</h3>
@@ -1180,12 +1183,11 @@ main .browser{width:100%!important}
   <!-- 06 -->
   <section class="sec decisions" data-nav="Experiments" aria-labelledby="s06">
     <div class="wrap">
-      <div class="sec-head"><p class="label" data-track="#s06">Creative exploration</p><h2 data-fit="28,80" id="s06">What else could <span class="spot">this data look like?</span></h2></div>
-      <div class="copy rise">
+      <div class="cols head-row rise"><div class="sec-head"><p class="label" data-track="#s06">Creative exploration</p><h2 data-fit="28,80" id="s06">What else could <span class="spot">this data look like?</span></h2></div><div class="copy">
         <p>This was one of my favorite parts of the project.</p>
         <p>Rather than defaulting to the most familiar chart for every piece of information, I kept exploring alternatives. Sometimes that meant finding a more interesting way to communicate something. Sometimes it meant realizing that a simpler visualization actually worked better.</p>
         <p>The challenge wasn’t just finding interesting charts. It was finding the right information to put in them.</p>
-      </div>
+      </div></div>
 
       <div class="tabset rise" data-tabset>
         <div class="tabbar" role="tablist" aria-label="Experiments"><button type="button" role="tab" aria-selected="true"><b>01</b>The big number</button><button type="button" role="tab" aria-selected="false"><b>02</b>Map over time</button><button type="button" role="tab" aria-selected="false"><b>03</b>Town circle</button><button type="button" role="tab" aria-selected="false"><b>04</b>Streamgraph</button><button type="button" role="tab" aria-selected="false"><b>05</b>Waterfall</button><button type="button" role="tab" aria-selected="false"><b>06</b>Annotations</button></div>
@@ -1238,12 +1240,11 @@ main .browser{width:100%!important}
   <!-- 07 -->
   <section class="sec" data-nav="Design system" aria-labelledby="s07">
     <div class="wrap">
-      <div class="sec-head"><p class="label" data-track="#s07">Visual design</p><h2 data-fit="28,80" id="s07">A little method <span class="spot">to the madness</span></h2></div>
-      <div class="copy rise">
+      <div class="cols head-row rise"><div class="sec-head"><p class="label" data-track="#s07">Visual design</p><h2 data-fit="28,80" id="s07">A little method <span class="spot">to the madness</span></h2></div><div class="copy">
         <p>As much as I enjoy experimenting, I also really like structure.</p>
         <p>The dashboard needed to feel like one cohesive experience, even with seven pages, different types of data, and a wide variety of visualizations.</p>
         <p>I established a consistent approach to typography, color, spacing, and layout so I could explore different ideas without losing that consistency.</p>
-      </div>
+      </div></div>
       <div class="tabset rise" data-tabset>
         <div class="tabbar" role="tablist" aria-label="Design system"><button type="button" role="tab" aria-selected="true">Color</button><button type="button" role="tab" aria-selected="false">Typography</button><button type="button" role="tab" aria-selected="false">Grid</button></div>
         <div class="tabpanels"><div class="tabp"><div class="cols"><div class="copy"><h3 class="subh" style="margin-top:0">Color with a purpose</h3>
@@ -1291,8 +1292,8 @@ main .browser{width:100%!important}
   <!-- 08 -->
   <section class="sec decisions" data-nav="Designing with AI" aria-labelledby="s08">
     <div class="wrap">
-      <div class="sec-head"><p class="label" data-track="#s08">My process</p><h2 data-fit="28,80" id="s08">My developer buddy <span class="spot">has rules</span></h2></div>
-      <div class="cols rise"><div class="copy">
+      <div class="cols alt rise">
+        <div class="copy"><div class="sec-head"><p class="label" data-track="#s08">My process</p><h2 data-fit="28,80" id="s08">My developer buddy <span class="spot">has rules</span></h2></div>
         <p>I use AI as a development partner, but I’m still making the design decisions.</p>
         <p>After working on several projects this way, I realized I was repeatedly explaining the same standards: how I approach typography, how I use grids, how I want layouts to behave on mobile, and what I consider good visual hierarchy.</p>
         <p>So I started putting those standards together into my own design field guide.</p>
@@ -1323,13 +1324,12 @@ main .browser{width:100%!important}
   <!-- 09 -->
   <section class="sec" data-nav="Motion" aria-labelledby="s09">
     <div class="wrap">
-      <div class="sec-head"><p class="label" data-track="#s09">Bringing it to life</p><h2 data-fit="28,80" id="s09">Making the <span class="spot">numbers move</span></h2></div>
-      <div class="copy rise">
+      <div class="cols head-row rise"><div class="sec-head"><p class="label" data-track="#s09">Bringing it to life</p><h2 data-fit="28,80" id="s09">Making the <span class="spot">numbers move</span></h2></div><div class="copy">
         <p>I wanted the dashboard to feel like something you could explore, not just something you could read.</p>
         <p>Some of the motion serves a practical purpose, like watching membership change over time, seeing a chart build, or following progress toward a goal.</p>
         <p>Other details are there to give the dashboard a little more personality. Subtle stars, shifting light, and small moments of animation make the experience feel less static.</p>
         <p>The goal was to make it more engaging without letting the motion compete with the information.</p>
-      </div>
+      </div></div>
       <div class="motion2 rise">
         <div><h3 class="subh">Motion that communicates</h3><ul class="mlist"><li>Animated goal progress</li><li>Month-by-month map playback</li><li>Chart transitions and reveals</li><li>Interactive data highlights</li><li>Count-up animations</li></ul><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Communicates</span></div><div class="shot"><video class="glv" muted loop playsinline preload="none" poster="images/dash/loop-communicates.webp" aria-label="The goal gauge filling, the map playing month by month and the waterfall changing years"><source src="images/dash/loop-communicates.mp4" type="video/mp4"></video></div></div></div>
         <div class="notefig"><h3 class="subh">Motion that adds personality</h3><ul class="mlist"><li>Ambient stars</li><li>Shifting background light</li><li>Glint across the membership count</li><li>Small animated details</li></ul><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Personality</span></div><div class="shot"><video class="glv" muted loop playsinline preload="none" poster="images/dash/loop-ambient.webp" aria-label="The Overview hero with twinkling stars, shifting light and the glint across the count"><source src="images/dash/loop-ambient.mp4" type="video/mp4"></video></div></div><p class="hn hn-ul" aria-hidden="true"><svg viewBox="0 0 64 50"><path d="M58 44 C 34 42, 14 28, 10 6"/><path d="M4 14 L 10 6 L 17 13"/></svg><span>A little movement, not a light show.</span></p></div>
@@ -1341,12 +1341,11 @@ main .browser{width:100%!important}
   <!-- 10 -->
   <section class="sec" data-nav="Responsive" aria-labelledby="s10">
     <div class="wrap">
-      <div class="sec-head"><p class="label" data-track="#s10">Designing for smaller screens</p><h2 data-fit="28,80" id="s10">Same information. <span class="spot">Much smaller screen.</span></h2></div>
-      <div class="copy rise">
+      <div class="cols head-row rise"><div class="sec-head"><p class="label" data-track="#s10">Designing for smaller screens</p><h2 data-fit="28,80" id="s10">Same information. <span class="spot">Much smaller screen.</span></h2></div><div class="copy">
         <p>Making the dashboard work on a phone meant more than stacking a few boxes.</p>
         <p>Some visualizations needed different layouts. Labels needed to move. Navigation needed to change. And information that made sense on a desktop wasn’t always necessary on a smaller screen.</p>
         <p>I regularly tested the dashboard on my own phone, reviewing everything from the overall layout to the placement of individual chart labels.</p>
-      </div>
+      </div></div>
       <div class="tabset rise" data-tabset>
         <div class="tabbar" role="tablist" aria-label="Designing for smaller screens"><button type="button" role="tab" aria-selected="true">Navigation</button><button type="button" role="tab" aria-selected="false">Charts</button></div>
         <div class="tabpanels"><div class="tabp"><div class="cols">
@@ -1381,9 +1380,8 @@ main .browser{width:100%!important}
   <!-- 11 -->
   <section class="sec" data-nav="Refinement" aria-labelledby="s11">
     <div class="wrap">
-      <div class="sec-head"><p class="label" data-track="#s11">Editing the design</p><h2 data-fit="28,80" id="s11">Sometimes the best addition <span class="spot">is a subtraction</span></h2></div>
-      <div class="cols rise">
-        <div class="copy">
+      <div class="cols alt alt-r rise">
+        <div class="copy"><div class="sec-head"><p class="label" data-track="#s11">Editing the design</p><h2 data-fit="28,80" id="s11">Sometimes the best addition <span class="spot">is a subtraction</span></h2></div>
           <p>Not every idea made it into the finished dashboard.</p>
           <p>Some visualizations were interesting on their own but didn’t work particularly well alongside everything else. Other elements were simply repeating information that was already being communicated more effectively somewhere else.</p>
           <p>As the dashboard evolved, I found myself asking a different question.</p>
@@ -1405,22 +1403,21 @@ main .browser{width:100%!important}
   <!-- 12 -->
   <section class="sec decisions" data-nav="The result" aria-labelledby="s12">
     <div class="wrap">
-      <div class="sec-head"><p class="label" data-track="#s12">Putting it all together</p><h2 data-fit="28,80" id="s12">A better way to work <span class="spot">with the numbers</span></h2></div>
-      <div class="cols rise">
-        <div class="copy">
+      <div class="cols alt rise">
+        <div class="copy"><div class="sec-head"><p class="label" data-track="#s12">Putting it all together</p><h2 data-fit="28,80" id="s12">A better way to work <span class="spot">with the numbers</span></h2></div>
           <p>What started as a way to improve my membership reporting became an opportunity to explore data visualization, experiment with new ideas, and bring more of my design background into my everyday work.</p>
           <p>I now have a tool that brings the information together in one place, with the ability to move between a quick overview and a much deeper look at the data.</p>
           <p>It’s designed to support my ongoing reporting while giving me more room to explore the stories behind the numbers.</p>
           <p>And instead of starting another presentation from scratch, I have something I can continue to build on.</p>
+          <div><h3 class="subh">What I created</h3><ul class="mlist"><li>Seven connected dashboard sections</li><li>Interactive data visualizations</li><li>Responsive desktop and mobile experience</li><li>Consistent visual design system</li><li>A tool designed to evolve alongside my reporting needs</li></ul></div>
         </div>
-        <div><h3 class="subh" style="margin-top:0">What I created</h3><ul class="mlist"><li>Seven connected dashboard sections</li><li>Interactive data visualizations</li><li>Responsive desktop and mobile experience</li><li>Consistent visual design system</li><li>A tool designed to evolve alongside my reporting needs</li></ul></div>
-      </div>
-      <div class="gallery rise">
+        <div class="gallery gallery-side">
         <div class="g-big browser"><div class="bar"><i></i><i></i><i></i><span>Overview</span></div><div class="shot"><img src="images/dash/page-overview.webp" width="1920" height="1200" alt="The full Overview page" loading="lazy" decoding="async"></div></div>
         <div class="browser"><div class="shot"><img src="images/dash/cu-gauge.webp" width="1200" height="750" alt="Close-up of the goal gauge" loading="lazy" decoding="async"></div></div>
         <div class="browser"><div class="shot"><img src="images/dash/cu-circle.webp" width="1200" height="750" alt="Close-up of the town circle" loading="lazy" decoding="async"></div></div>
         <div class="browser"><div class="shot"><img src="images/dash/cu-stream.webp" width="1920" height="1200" alt="Close-up of the streamgraph" loading="lazy" decoding="async"></div></div>
         <div class="browser"><div class="shot"><img src="images/dash/cu-coop.webp" width="1920" height="1199" alt="Close-up of the co-op revenue band" loading="lazy" decoding="async"></div></div>
+      </div>
       </div>
     </div>
   </section>
@@ -1428,9 +1425,8 @@ main .browser{width:100%!important}
   <!-- 13 -->
   <section class="sec" data-nav="Try it yourself" aria-labelledby="s13">
     <div class="wrap">
-      <div class="sec-head"><p class="label" data-track="#s13">Try it yourself</p><h2 data-fit="28,80" id="s13">Go ahead. <span class="spot">Play with the numbers.</span></h2></div>
-      <div class="cols rise">
-        <div class="copy">
+      <div class="cols alt alt-r rise">
+        <div class="copy"><div class="sec-head"><p class="label" data-track="#s13">Try it yourself</p><h2 data-fit="28,80" id="s13">Go ahead. <span class="spot">Play with the numbers.</span></h2></div>
           <p>The best way to experience this project is to explore it yourself.</p>
           <p>I’ve created a separate version of the dashboard using fictional sample data, so you can click around, experiment with the visualizations, and see how everything works together.</p>
           <h3 class="subh">A few things to try</h3>
