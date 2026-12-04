@@ -1025,6 +1025,37 @@ img[data-zoom]{cursor:zoom-in}
 @media (max-width:860px){.res-copy1>p{grid-column:1/-1}}
 section[aria-label="Next project"]{padding-top:clamp(3.5rem,7vw,5.5rem)}
 /* field-guide pass */
+.cy-mini{display:none}
+@media (max-width:860px){
+ .cycle{padding-left:0!important}
+ .cycle .cy-quote{margin-left:0!important;margin-top:1.6rem!important}
+ .cycle .cy-core{margin-left:0!important}
+ .cycle .cy-svg{display:none!important}
+ .cy-mini{display:block;order:1;width:150px;height:150px;margin:.4rem auto 1rem}
+ .cy-mini .mn-arcs path{fill:none;stroke:var(--sun);stroke-width:1.6;stroke-dasharray:4 4;opacity:.8}
+ .cy-mini marker path{fill:none;stroke:var(--sun);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ .cy-mini .mn circle{fill:#1B2A52;stroke:rgba(205,188,255,.7);stroke-width:1.5;transition:fill .35s,stroke .35s}
+ .cy-mini .mn-we circle{stroke:rgba(143,195,207,.8)}
+ .cy-mini .mn text{font:800 11px var(--head);fill:var(--paper)}
+ .cy-mini .mn.on circle{fill:var(--sun);stroke:var(--sun)}
+ .cy-mini .mn-we.on circle{fill:var(--teal-text);stroke:var(--teal-text)}
+ .cy-mini .mn.on text{fill:var(--ink)}
+ .cy-core{order:0!important}
+ .cycle .cy-steps{order:2!important;position:relative;display:flex!important;flex-direction:row!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem!important;margin:0 -20px;padding:0 20px .4rem!important;scrollbar-width:none;max-width:100vw;align-items:stretch}
+ .cycle .cy-steps::-webkit-scrollbar{display:none}
+ .cycle .cy-steps li{flex:0 0 84%;scroll-snap-align:center;margin:0!important;opacity:.45;transform:none!important;transition:opacity .35s!important}
+ .cycle.in .cy-steps li{opacity:.45}
+ .cycle .cy-steps li.cy-on{opacity:1}
+}
+
+@media (max-width:860px){
+ .xs .xs-panels{position:relative;display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:.9rem;margin:1.2rem -20px 0!important;padding:0 20px .4rem;scrollbar-width:none;align-items:flex-start;max-width:100vw}
+ .xs .xs-panels::-webkit-scrollbar{display:none}
+ .xs .xs-p{flex:0 0 86%;grid-area:auto;opacity:1!important;visibility:visible!important;scroll-snap-align:center;transition:opacity .35s!important}
+ .xs .xs-p:not(.on){opacity:.4!important}
+ .xs .xs-vis>figure{min-height:0!important}
+}
+
 @media (max-width:860px){
  .cols.alt.pages-row{display:flex!important;flex-direction:column}
  .pages-row>.copy{display:contents}
@@ -1592,6 +1623,7 @@ main .browser{width:100%!important}
       <h3 class="subh ai-sub rise">How we work together</h3>
       <div class="cycle rise" data-cycle>
         <svg class="cy-svg" aria-hidden="true"><defs><marker id="cyArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9" class="cy-ah"/></marker></defs><circle class="cy-ring"/><g class="cy-segs"></g><circle class="cy-dot" r="6"/></svg>
+        <svg class="cy-mini" viewBox="0 0 160 160" aria-hidden="true"><defs><marker id="mnArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9"/></marker></defs><g class="mn-arcs"><path d="M98.9 25.2 A 58 58 0 0 1 134.8 61.1" marker-end="url(#mnArr)"/><path d="M134.8 98.9 A 58 58 0 0 1 98.9 134.8" marker-end="url(#mnArr)"/><path d="M61.1 134.8 A 58 58 0 0 1 25.2 98.9" marker-end="url(#mnArr)"/><path d="M25.2 61.1 A 58 58 0 0 1 61.1 25.2" marker-end="url(#mnArr)"/></g><g class="mn mn0"><circle cx="80" cy="22" r="15"/><text x="80" y="22" dy=".35em" text-anchor="middle">01</text></g><g class="mn mn1 mn-we"><circle cx="138" cy="80" r="15"/><text x="138" y="80" dy=".35em" text-anchor="middle">02</text></g><g class="mn mn2"><circle cx="80" cy="138" r="15"/><text x="80" y="138" dy=".35em" text-anchor="middle">03</text></g><g class="mn mn3 mn-we"><circle cx="22" cy="80" r="15"/><text x="22" y="80" dy=".35em" text-anchor="middle">04</text></g></svg>
         <p class="statement cy-quote">AI helps me build the things I imagine. <span>It doesn’t decide what I should imagine.</span></p>
         <div class="cy-core" aria-hidden="true"><span class="cy-k cy-k-me">I lead</span><span class="cy-k cy-k-we">Me + Claude</span></div>
         <ol class="cy-steps"><li class="cy-me cy-p0" style="--i:0"><span class="cy-n">01 · My direction</span><h4>I establish the direction.</h4><p>The narrative, creative concept, visual references, and design standards.</p></li><li class="cy-we cy-p1" style="--i:1"><span class="cy-n">02 · AI-assisted build</span><h4>We explore the possibilities.</h4><p>Claude helps me investigate the data, develop alternatives, and build interactive prototypes.</p></li><li class="cy-me cy-p2" style="--i:2"><span class="cy-n">03 · My review · Refinement</span><h4>I evaluate and refine.</h4><p>I review the results, challenge decisions, test interactions, and decide what stays and what goes.</p></li><li class="cy-we cy-p3" style="--i:3"><span class="cy-n">04 · Standards check</span><h4>We check against the standards.</h4><p>The design field guide helps maintain consistency as the project evolves.</p></li></ol>
@@ -1768,18 +1800,22 @@ const jump=i=>{v.currentTime=t[i]+.05;set(i);if(v.paused&&!matchMedia('(prefers-
 li.forEach((x,i)=>{x.style.cursor='pointer';x.addEventListener('click',()=>{userT=0;jump(i);userT=performance.now()})});
 /* phones: the list is a swipeable strip under the reel; swiping to a card jumps the reel there */
 let st=0;l.addEventListener('scroll',()=>{if(!mob())return;clearTimeout(st);st=setTimeout(()=>{if(performance.now()-prog<900)return;const mid=l.scrollLeft+l.clientWidth/2;let k=0,d=1e9;li.forEach((x,i)=>{const c=x.offsetLeft+x.offsetWidth/2;if(Math.abs(c-mid)<d){d=Math.abs(c-mid);k=i}});userT=performance.now();if(k!==cur)jump(k)},140)},{passive:true});
-addEventListener('resize',()=>{cur=-1;const c=v.currentTime;let k=0;t.forEach((x,i)=>{if(c>=x-.15)k=i});set(k)})})})();</script>
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;cur=-1;const c=v.currentTime;let k=0;t.forEach((x,i)=>{if(c>=x-.15)k=i});set(k)})})})();</script>
 <script>/*ARROWTO*/(()=>{const fit=()=>document.querySelectorAll('[data-arrow-to]').forEach(a=>{const t=document.querySelector(a.dataset.arrowTo);if(!t)return;const f=t.querySelector('.browser')||t,col=a.closest('.copy')||a.parentElement;const gap=f.getBoundingClientRect().left-col.getBoundingClientRect().right-18;a.style.marginRight=(-Math.max(0,gap))+'px'});addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit()})();</script>
 <script>/*XS*/(()=>{const x=document.querySelector('[data-xs]');if(!x)return;const st=[...x.querySelectorAll('.xs-step')],ps=[...x.querySelectorAll('.xs-p')],pp=x.querySelector('.xps-pp');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=-1,auto=!rm,inView=false,t0=0,raf=0;const MAX=12,DEF=6;
-const vOf=i=>ps[i].querySelector('video');
+const vOf=i=>ps[i].querySelector('video');const strip=x.querySelector('.xs-panels');const mob=()=>getComputedStyle(strip).overflowX==='auto';let prog=0;
+const center=i=>{if(!mob())return;const q=ps[i];prog=performance.now();strip.scrollTo({left:q.offsetLeft-(strip.clientWidth-q.offsetWidth)/2,behavior:rm?'auto':'smooth'})};
 const tick=()=>{cancelAnimationFrame(raf);if(cur<0)return;const v=vOf(cur);let p;if(v&&!v.paused&&v.duration){p=Math.min(1,v.currentTime/Math.min(v.duration,MAX))}else p=Math.min(1,(performance.now()-t0)/(DEF*1000));st[cur].style.setProperty('--prog',auto?p.toFixed(3):1);if(auto&&inView&&p>=1){go((cur+1)%st.length);return}raf=requestAnimationFrame(tick)};
-const go=i=>{if(cur>=0){const pv=vOf(cur);if(pv)pv.pause()}cur=i;st.forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1;b.classList.toggle('done',k<i);if(k!==i)b.style.setProperty('--prog',0)});ps.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i});
+const go=(i,fromSwipe)=>{if(cur>=0){const pv=vOf(cur);if(pv)pv.pause()}cur=i;st.forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1;b.classList.toggle('done',k<i);if(k!==i)b.style.setProperty('--prog',0)});ps.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=!mob()&&k!==i});if(!fromSwipe)center(i);
 t0=performance.now();const v=vOf(i);if(v&&!rm&&inView){v.preload='auto';try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}tick()};
 const setAuto=a=>{auto=a&&!rm;pp.setAttribute('aria-pressed',String(!auto));if(auto){t0=performance.now();const v=vOf(cur);if(v){try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}}tick()};
 st.forEach((b,i)=>{b.addEventListener('click',()=>{setAuto(false);go(i)});b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const j=(i+d+st.length)%st.length;setAuto(false);go(j);st[j].focus()})});
 pp.addEventListener('click',()=>setAuto(!auto));if(rm)pp.hidden=true;
 new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;const v=cur>=0&&vOf(cur);if(inView){t0=performance.now();if(v&&!rm){v.preload='auto';v.play().catch(()=>{})}tick()}else if(v)v.pause()}),{threshold:.35}).observe(x);
+let sw=0;strip.addEventListener('scroll',()=>{if(!mob())return;clearTimeout(sw);sw=setTimeout(()=>{if(performance.now()-prog<900)return;const mid=strip.scrollLeft+strip.clientWidth/2;let k=0,d=1e9;ps.forEach((q,i)=>{const c=q.offsetLeft+q.offsetWidth/2;if(Math.abs(c-mid)<d){d=Math.abs(c-mid);k=i}});if(k!==cur){setAuto(false);go(k,true)}},140)},{passive:true});
+ps.forEach((q,i)=>q.addEventListener('click',()=>{if(mob()&&i!==cur){setAuto(false);go(i)}}));
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;ps.forEach((q,k)=>q.inert=!mob()&&k!==cur);center(cur)});
 go(0)})();</script>
 <script>/*DS*/document.querySelectorAll('[data-ds]').forEach(x=>{const st=[...x.querySelectorAll('.xs-step')],ps=[...x.querySelectorAll('.ds-p')];
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,auto=!rm,inView=false,t0=0,raf=0;const DEF=8,MAX=14;
@@ -1795,7 +1831,7 @@ go(0)});</script>
 const once=(el,fn,th=.3)=>{if(!el)return;if(rm){fn(true);return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn(false)}},{threshold:th});io.observe(el)};
 const R=document.querySelector('[data-rules]');if(R){const li=[...R.children];once(R,inst=>{li.forEach((l,i)=>{if(inst){l.classList.add('in','ok');return}setTimeout(()=>l.classList.add('in'),i*90);setTimeout(()=>{li.forEach(x=>x.classList.remove('scan'));l.classList.add('scan','ok')},700+i*520)});if(!inst)setTimeout(()=>li.forEach(x=>x.classList.remove('scan')),700+li.length*520)},.35)}
 const C=document.querySelector('[data-cycle]');if(C){const sv=C.querySelector('.cy-svg'),ring=sv.querySelector('.cy-ring'),G=sv.querySelector('.cy-segs'),dot=sv.querySelector('.cy-dot'),st=[...C.querySelectorAll('.cy-steps li')];let geo=null,t0=0;
-const draw=()=>{const r=C.getBoundingClientRect();sv.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);const ol=C.querySelector('.cy-steps');
+const draw=()=>{if(getComputedStyle(sv).display==='none'){geo=null;return}const r=C.getBoundingClientRect();sv.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);const ol=C.querySelector('.cy-steps');
 if(getComputedStyle(ol).display!=='grid'||getComputedStyle(C).getPropertyValue('--cy-mode').trim()==='list'){
  const B=st.map(e=>{const b=e.getBoundingClientRect();return {l:b.left-r.left,t:b.top-r.top,b:b.bottom-r.top,y:b.top-r.top+b.height/2}});const lx=8,f=B[0],z=B[B.length-1];
  ring.setAttribute('r',0);G.innerHTML=B.slice(1).map((p,i)=>`<path d="M${B[i].l+28} ${B[i].b} L ${p.l+28} ${p.t-2}" marker-end="url(#cyArr)"/>`).join('')+`<path d="M${z.l} ${z.y} L ${lx+10} ${z.y} Q ${lx} ${z.y} ${lx} ${z.y-10} L ${lx} ${f.y+10} Q ${lx} ${f.y} ${lx+10} ${f.y} L ${f.l-2} ${f.y}" marker-end="url(#cyArr)"/>`;geo={list:true,B,lx};return}
@@ -1808,7 +1844,14 @@ if(getComputedStyle(ol).display!=='grid'||getComputedStyle(C).getPropertyValue('
  G.innerHTML=ang.map((a,k)=>{const n=(k+1)%4,s0=a+half[k],e0=(k===3?270:ang[n])-half[n];const p0=P(s0),p1=P(e0);return `<path d="M${p0[0]} ${p0[1]} A ${R} ${R} 0 0 1 ${p1[0]} ${p1[1]}" marker-end="url(#cyArr)"/>`}).join('');geo={cx,cy,R}};
 const rmv=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tick=ts=>{if(geo){const u=((ts-t0)/10000)%1;let x,y;if(geo.list){const B=geo.B,f=B[0],z=B[B.length-1],tot=(z.y-f.y)*2,d=u*tot;if(d<z.y-f.y){x=B[0].l+28;y=f.y+d}else{x=geo.lx;y=z.y-(d-(z.y-f.y))}}else{const a=(-90+u*360)*Math.PI/180;x=geo.cx+geo.R*Math.cos(a);y=geo.cy+geo.R*Math.sin(a)}dot.setAttribute('cx',x);dot.setAttribute('cy',y)}requestAnimationFrame(tick)};
-addEventListener('resize',draw);addEventListener('load',draw);document.fonts&&document.fonts.ready.then(draw);draw();once(C,()=>{C.classList.add('in');draw();if(!rmv)setTimeout(()=>{C.classList.add('go');t0=performance.now();requestAnimationFrame(tick)},2600)},.25)}
+addEventListener('resize',draw);addEventListener('load',draw);document.fonts&&document.fonts.ready.then(draw);draw();once(C,()=>{C.classList.add('in');draw();if(!rmv)setTimeout(()=>{C.classList.add('go');t0=performance.now();requestAnimationFrame(tick)},2600)},.25);{const ol=C.querySelector('.cy-steps'),mini=C.querySelector('.cy-mini');const mobc=()=>getComputedStyle(ol).overflowX==='auto';let ci=0,pg=0,hold=0,tm=0,inV=false;
+const mark=i=>{ci=i;st.forEach((e,k)=>e.classList.toggle('cy-on',k===i));mini&&mini.querySelectorAll('.mn').forEach((g,k)=>g.classList.toggle('on',k===i))};
+const to=i=>{mark(i);if(!mobc())return;const q=st[i];pg=performance.now();ol.scrollTo({left:q.offsetLeft-(ol.clientWidth-q.offsetWidth)/2,behavior:rmv?'auto':'smooth'})};
+let sw=0;ol.addEventListener('scroll',()=>{if(!mobc())return;clearTimeout(sw);sw=setTimeout(()=>{if(performance.now()-pg<900)return;const mid=ol.scrollLeft+ol.clientWidth/2;let k=0,d=1e9;st.forEach((q,i)=>{const c=q.offsetLeft+q.offsetWidth/2;if(Math.abs(c-mid)<d){d=Math.abs(c-mid);k=i}});hold=performance.now();mark(k)},140)},{passive:true});
+st.forEach((q,i)=>q.addEventListener('click',()=>{if(mobc()){hold=performance.now();to(i)}}));
+mark(0);if(!rmv){setInterval(()=>{if(!mobc()||!inV||performance.now()-hold<9000)return;to((ci+1)%st.length)},4500)}
+new IntersectionObserver(es=>es.forEach(e=>inV=e.isIntersecting),{threshold:.3}).observe(ol)}}
+
 const P=document.querySelector('[data-pipe]');once(P,()=>P.classList.add('in'),.4)})();</script>
 <script>/*GLV*/(()=>{const vs=document.querySelectorAll('.glv');if(!vs.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!v.closest('[inert]')){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.3});vs.forEach(v=>io.observe(v))})();</script>
 <script>
