@@ -991,6 +991,27 @@ img[data-zoom]{cursor:zoom-in}
 .mob .mob-phones .dv-phone:nth-child(1){grid-column:1/4}.mob .mob-phones .dv-phone:nth-child(2){grid-column:4/7}
 @media (max-width:860px){.mob .ds-vis .mob-phones{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem}.mob .mob-phones .dv-phone:nth-child(1){grid-column:1}.mob .mob-phones .dv-phone:nth-child(2){grid-column:2}.mob .ds-vis{margin-bottom:1.4rem!important}}
 @media (min-width:861px){.mob .ds-copy{grid-column:2/6}.mob .ds-vis{grid-column:6/12}.mob .ds-vis .mob-phones{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.xs-cut{margin-top:clamp(3rem,6vw,4.5rem)}
+.xs-cut .xs-st{margin:0 0 clamp(1.8rem,3.5vw,2.6rem);max-width:none}
+.xs-cut .subh{margin:0 0 1rem}
+.cuts.cuts4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--g);row-gap:1rem}
+.cuts4 li{display:block!important;margin:0!important}.cuts.cuts4{gap:.8rem var(--g)!important}
+.cuts4 h4{margin:0 0 .4rem;font:700 1.05rem/1.2 var(--head);color:var(--paper)}
+.cuts4 p{margin:0;font-size:.95rem;line-height:1.5;color:var(--muted)}
+.xs-close{margin:1.6rem 0 0;max-width:62ch;color:var(--muted)}
+.res-sec .head-row.head-stack{row-gap:0}.res-sec .head-row.head-stack>.sec-head{margin-bottom:0}
+.res-grid{margin-top:1.4rem;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:start}
+.res-copy{grid-column:1/6;width:auto}
+.res-try{grid-column:7/13}
+.res-try .browser{width:100%}
+.res-tryh{margin:clamp(1.4rem,3vw,2rem) 0 .8rem;font:800 clamp(1.5rem,2.4vw,2.1rem)/1.1 var(--head);color:var(--paper)}
+.res-tryh .spot{color:var(--sun)}
+.res-try .copy{width:auto}
+.res-sub{margin:1.2rem 0 .5rem;font:700 1.05rem/1.2 var(--head);color:var(--paper)}
+.res-try .gcta{margin-top:1.4rem}
+.res-sec .credits{margin-top:clamp(2.6rem,5vw,3.6rem)}
+@media (max-width:860px){.cuts.cuts4{grid-template-columns:1fr 1fr}.res-copy,.res-try{grid-column:1/-1}.res-try{margin-top:2rem}}
+@media (max-width:520px){.cuts.cuts4{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.xs-p{transition:none}}
 @media (max-width:860px){.xs-steps{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:.4rem}.xs-step span{display:none}.xs-p>*{grid-column:1/-1}.xs-p{align-content:start;align-items:start}.xs-vis{order:-1;margin-bottom:1.2rem}.xs-panels{margin-top:1.2rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -1470,6 +1491,13 @@ main .browser{width:100%!important}
           <div class="xs-notes xs-notes-mid"><p class="hn hn-ul" aria-hidden="true"><svg viewBox="0 0 64 50"><path d="M58 44 C 34 42, 14 28, 10 6"/><path d="M4 14 L 10 6 L 17 13"/></svg><span>The size of the cell tells you its share.</span></p></div></figure></div></div><div class="xs-p" role="tabpanel" id="xsp3" aria-labelledby="xst3"><div class="xs-copy"><p class="xs-n">Experiment 04</p><h3>When my first idea wasn’t the best idea</h3><div class="copy"><p>I originally wanted to use a radar chart to explore the different types of businesses that make up the membership.</p><p>I liked the visual, but after experimenting with a streamgraph, I realized it communicated the changing composition of membership over time more clearly.</p><p>The radar chart was interesting. The streamgraph was more useful.</p><p>So the radar chart went.</p></div></div><div class="xs-vis"><figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Business types</span></div><div class="shot"><video class="xps-v" muted playsinline preload="none" poster="images/dash/xp-radar.webp" aria-label="The first idea, a radar chart with one shape per year, gives way to the streamgraph, which picks out one business type after another"><source src="images/dash/xp-radar.mp4" type="video/mp4"></video></div></div></figure></div></div><div class="xs-p" role="tabpanel" id="xsp4" aria-labelledby="xst4"><div class="xs-copy"><p class="xs-n">Experiment 05</p><h3>Showing how we got here</h3><div class="copy"><p>A total tells you where you ended up. It doesn’t necessarily tell you how you got there.</p><p>I used a waterfall chart that shows how new members and cancellations contribute to the changing membership total throughout the year.</p><p>Rather than looking at individual months in isolation, I can follow the progression from the beginning of the year to the current total.</p></div></div><div class="xs-vis"><figure class="wide"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>Growth</span></div><div class="shot"><video class="xps-v" muted playsinline preload="none" poster="images/dash/rec-flow.webp" aria-label="The Growth waterfall rebuilding for 2024, 2025 and 2026, with the one-line equation above it"><source src="images/dash/rec-flow.mp4" type="video/mp4"></video></div></div></figure></div></div><div class="xs-p" role="tabpanel" id="xsp5" aria-labelledby="xst5"><div class="xs-copy"><p class="xs-n">Experiment 06</p><h3>Letting the data tell its own story</h3><div class="copy"><p>The historical membership chart originally had a separate section explaining the major events and changes that had occurred over the years.</p><p>By adding annotations directly to the chart, I could connect those events to the moments they affected the numbers.</p><p>Eventually, I realized the separate explanation wasn’t necessary anymore.</p><p>The chart was already telling the story.</p></div></div><div class="xs-vis"><figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>History</span></div><div class="shot"><video class="xps-v" muted playsinline preload="none" poster="images/dash/xp-long.webp" aria-label="Moving along the annotated long view, with each month’s numbers in a tooltip"><source src="images/dash/xp-long.mp4" type="video/mp4"></video></div></div></figure></div></div></div>
         
       </div>
+    
+      <div class="xs-cut rise">
+        <p class="statement xs-st">Not “what else can I add?” <span>But “does this actually need to be here?”</span></p>
+        <h3 class="subh">A few things that didn’t make the cut</h3>
+        <ul class="cuts cuts4"><li><h4>The concentric dues rings</h4><p>Replaced by a simpler bar visualization and ranked list.</p></li><li><h4>The historical explanation</h4><p>Removed once the annotated chart could communicate the same story.</p></li><li><h4>The separate top-towns visualization</h4><p>Incorporated into the circular town visualization rather than repeating the same information.</p></li><li><h4>The mobile month-by-month table</h4><p>Removed because the interactive waterfall chart already provides the information.</p></li></ul>
+        <p class="xs-close">I enjoyed experimenting with all of these ideas. Knowing which ones to let go of was just as important as coming up with them in the first place.</p>
+      </div>
     </div>
   </section>
 
@@ -1543,64 +1571,22 @@ main .browser{width:100%!important}
     </div>
   </section>
 
-  <!-- 11 -->
-  <section class="sec" data-nav="Editing" aria-labelledby="s11">
+    <section class="sec decisions res-sec" data-nav="Result" aria-labelledby="s12">
     <div class="wrap">
-      <div class="cols alt alt-r rise">
-        <div class="copy"><div class="sec-head"><p class="label" data-track="#s11">Editing the design</p><h2 data-fit="28,80" id="s11">Sometimes the best addition <span class="spot">is a subtraction</span></h2></div>
-          <p>Not every idea made it into the finished dashboard.</p>
-          <p>Some visualizations were interesting on their own but didn’t work particularly well alongside everything else. Other elements were simply repeating information that was already being communicated more effectively somewhere else.</p>
-          <p>As the dashboard evolved, I found myself asking a different question.</p>
+      <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s12">Putting it all together</p><h2 data-fit="28,80" id="s12">A better way to work <span class="spot">with the numbers</span></h2></div></div>
+      <div class="res-grid rise">
+        <div class="copy res-copy">
+        <p>What started as a way to improve my membership reporting became an opportunity to explore data visualization, experiment with new ideas, and bring more of my design background into my everyday work.</p><p>I now have a tool that brings the information together in one place, with the ability to move between a quick overview and a much deeper look at the data.</p><p>It’s designed to support my ongoing reporting while giving me more room to explore the stories behind the numbers.</p><p>And instead of starting another presentation from scratch, I have something I can continue to build on.</p>
+        <h3 class="subh">What I created</h3><ul class="mlist"><li>Seven connected dashboard sections</li><li>Interactive data visualizations</li><li>Responsive desktop and mobile experience</li><li>Consistent visual design system</li><li>A tool designed to evolve alongside my reporting needs</li></ul>
         </div>
-        <p class="statement">Not “what else can I add?” <span>But “does this actually need to be here?”</span></p>
-      </div>
-      <h3 class="subh rise">A few things that didn’t make the cut</h3>
-      <ul class="cuts">
-        <li class="rise"><h4>The radar chart</h4><p>Replaced by a streamgraph that better communicates changes over time.</p></li>
-        <li class="rise"><h4>The concentric dues rings</h4><p>Replaced by a simpler bar visualization and ranked list.</p></li>
-        <li class="rise"><h4>The historical explanation</h4><p>Removed once the annotated chart could communicate the same story.</p></li>
-        <li class="rise"><h4>The separate top-towns visualization</h4><p>Incorporated into the circular town visualization rather than repeating the same information.</p></li>
-        <li class="rise"><h4>The mobile month-by-month table</h4><p>Removed because the interactive waterfall chart already provides the information.</p></li>
-      </ul>
-      <p class="copy rise" style="margin-top:1.6rem">I enjoyed experimenting with all of these ideas. Knowing which ones to let go of was just as important as coming up with them in the first place.</p>
-    </div>
-  </section>
-
-  <!-- 12 -->
-  <section class="sec decisions" data-nav="Result" aria-labelledby="s12">
-    <div class="wrap">
-      <div class="cols alt rise">
-        <div class="copy"><div class="sec-head"><p class="label" data-track="#s12">Putting it all together</p><h2 data-fit="28,80" id="s12">A better way to work <span class="spot">with the numbers</span></h2></div>
-          <p>What started as a way to improve my membership reporting became an opportunity to explore data visualization, experiment with new ideas, and bring more of my design background into my everyday work.</p>
-          <p>I now have a tool that brings the information together in one place, with the ability to move between a quick overview and a much deeper look at the data.</p>
-          <p>It’s designed to support my ongoing reporting while giving me more room to explore the stories behind the numbers.</p>
-          <p>And instead of starting another presentation from scratch, I have something I can continue to build on.</p>
-          <div><h3 class="subh">What I created</h3><ul class="mlist"><li>Seven connected dashboard sections</li><li>Interactive data visualizations</li><li>Responsive desktop and mobile experience</li><li>Consistent visual design system</li><li>A tool designed to evolve alongside my reporting needs</li></ul></div>
-        </div>
-        <div class="gallery gallery-side">
-        <div class="g-big browser"><div class="bar"><i></i><i></i><i></i><span>Overview</span></div><div class="shot"><img src="images/dash/page-overview.webp" width="1920" height="1200" alt="The full Overview page" loading="lazy" decoding="async"></div></div>
-        <div class="browser"><div class="shot"><img src="images/dash/cu-gauge.webp" width="1200" height="750" alt="Close-up of the goal gauge" loading="lazy" decoding="async"></div></div>
-        <div class="browser"><div class="shot"><img src="images/dash/cu-circle.webp" width="1200" height="750" alt="Close-up of the town circle" loading="lazy" decoding="async"></div></div>
-        <div class="browser"><div class="shot"><img src="images/dash/cu-stream.webp" width="1920" height="1200" alt="Close-up of the streamgraph" loading="lazy" decoding="async"></div></div>
-        <div class="browser"><div class="shot"><img src="images/dash/cu-coop.webp" width="1920" height="1199" alt="Close-up of the co-op revenue band" loading="lazy" decoding="async"></div></div>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 13 -->
-  <section class="sec" data-nav="Try it" aria-labelledby="s13">
-    <div class="wrap">
-      <div class="cols alt alt-r rise">
-        <div class="copy"><div class="sec-head"><p class="label" data-track="#s13">Try it yourself</p><h2 data-fit="28,80" id="s13">Go ahead. <span class="spot">Play with the numbers.</span></h2></div>
-          <p>The best way to experience this project is to explore it yourself.</p>
-          <p>I’ve created a separate version of the dashboard using fictional sample data, so you can click around, experiment with the visualizations, and see how everything works together.</p>
-          <h3 class="subh">A few things to try</h3>
-          <ul class="mlist"><li>Press Play on the Map page.</li><li>Explore individual towns in the circular visualization.</li><li>Select a business type in the streamgraph.</li><li>Switch between years on the Growth page.</li><li>Press G on desktop to reveal the underlying grid.</li><li>Open the information panel on any page.</li></ul>
+        <div class="res-try">
+          <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Sample dashboard</span></div><div class="shot"><a href="dashboard-demo/" target="_blank" rel="noopener" class="shotlink"><img src="images/dash/page-overview.webp" width="1920" height="1200" alt="Open the sample dashboard (opens in a new tab)" loading="lazy" decoding="async"></a></div></div>
+          <h3 class="res-tryh">Go ahead. <span class="spot">Play with the numbers.</span></h3>
+          <div class="copy"><p>The best way to experience this project is to explore it yourself.</p><p>I’ve created a separate version of the dashboard using fictional sample data, so you can click around, experiment with the visualizations, and see how everything works together.</p></div>
+          <h4 class="res-sub">A few things to try</h4><ul class="mlist"><li>Press Play on the Map page.</li><li>Explore individual towns in the circular visualization.</li><li>Select a business type in the streamgraph.</li><li>Switch between years on the Growth page.</li><li>Press G on desktop to reveal the underlying grid.</li><li>Open the information panel on any page.</li></ul>
           <div class="gcta"><a class="btn" href="dashboard-demo/" target="_blank" rel="noopener">Explore the Interactive Dashboard<span class="sr-only"> (opens in a new tab)</span></a></div>
           <p class="concept">This demonstration uses entirely fictional sample figures. It does not contain the organization’s actual membership or financial data.</p>
         </div>
-        <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Sample dashboard</span></div><div class="shot"><a href="dashboard-demo/" target="_blank" rel="noopener" class="shotlink"><img src="images/dash/page-overview.webp" width="1920" height="1200" alt="Open the sample dashboard (opens in a new tab)" loading="lazy" decoding="async"></a></div></div>
       </div>
       <dl class="credits rise">
         <div><dt>Design &amp; creative direction</dt><dd>Aja Cramer</dd></div>
@@ -1611,7 +1597,7 @@ main .browser{width:100%!important}
     </div>
   </section>
 
-  <section class="wrap" aria-label="Next project">
+    <section class="wrap" aria-label="Next project">
     <a class="next rise" href="freedom-from-hunger.html">
       <div><small>Next project</small><h2>Freedom From Hunger Microsite</h2><p>A responsive microsite that makes it easier for neighbors and local businesses to help fight hunger.</p></div>
       <div class="cover"><img loading="lazy" decoding="async" width="1600" height="1000" class="layer" src="images/cover-ffh-0.webp" alt=""><img loading="lazy" decoding="async" width="1600" height="1000" class="layer" src="images/cover-ffh-1.webp" alt=""></div>
