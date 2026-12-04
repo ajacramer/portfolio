@@ -984,13 +984,14 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 /* ---- field-guide pass (Dec 4): one 12-column grid, 24px gutters, for every block on this page ---- */
 main{--g:1.5rem}
 .sec .wrap{--span8:calc((100% - 11*var(--g))/12*8 + 7*var(--g));--span7:calc((100% - 11*var(--g))/12*7 + 6*var(--g))}
+.sec .wrap{--span6:calc((100% - 11*var(--g))/12*6 + 5*var(--g))}
 .sec .sec-head{display:block!important;width:var(--span8);max-width:none}
 .sec .sec-head h2{display:block}
 .sec .sec-head>.label{margin:0 0 1rem!important;line-height:1!important}
 @media (max-width:760px){.sec .sec-head>.label{margin-bottom:.75rem!important}}
-.sec-head+.copy,.xp>.copy,.sec .wrap>.copy{width:var(--span7);max-width:none}
+.sec-head+.copy,.xp>.copy,.sec .wrap>.copy{width:var(--span6);max-width:none}
 .cols{grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:var(--g)!important}
-.cols>:first-child{grid-column:1/8}.cols>:last-child{grid-column:8/13}
+.cols>:first-child{grid-column:1/7}.cols>:last-child{grid-column:8/13}
 .cols .copy{width:auto}
 .pair{grid-template-columns:repeat(12,minmax(0,1fr))!important;column-gap:var(--g)!important}
 .pair>:nth-child(1){grid-column:1/6}.pair>:nth-child(2){grid-column:6/8}.pair>:nth-child(3){grid-column:8/13}
