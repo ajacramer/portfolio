@@ -881,7 +881,7 @@ img[data-zoom]{cursor:zoom-in}
 .dt-b{font:400 1.05rem/1.5 'DS B400',var(--body);color:#B8BED6}
 .dt-m{font:500 .85rem/1.4 var(--body);color:var(--muted)}
 @media (max-width:860px){.ds-steps .xs-step span{display:inline}.ds-steps .xs-step{font-size:1rem}.ds-p>*{grid-column:1/-1}.ds-vis{order:-1;margin-bottom:1.4rem}.ds .xs-steps.ds-steps{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:.8rem}.ds .ds-steps .xs-step{grid-column:auto}.ds-swatches{grid-template-columns:1fr;row-gap:.8rem}.ds-swatches li{display:grid;grid-template-columns:3rem 1fr;column-gap:1rem;align-items:center}.ds-swatches i{grid-row:1/3;aspect-ratio:1;margin:0}.dt-row{grid-template-columns:1fr}.dt-m{margin-top:.3rem}}
-.xs-vis .circlefig .xs-notes{justify-self:stretch;width:100%}
+.xs-vis .circlefig .xs-notes{justify-self:stretch;width:auto}
 .ds-fig .ds-top{max-width:none;justify-content:flex-end;padding-right:calc(28.4% - 8px);margin:0 0 .3rem;transform:rotate(-2deg)}
 .ai-sec .head-row.head-stack{row-gap:0}.ai-sec .head-row.head-stack>.sec-head{margin-bottom:0}
 .ai-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);margin-top:1.1rem;align-items:start}
@@ -1024,6 +1024,17 @@ img[data-zoom]{cursor:zoom-in}
 .res-copy1>p{grid-column:1/9}
 @media (max-width:860px){.res-copy1>p{grid-column:1/-1}}
 section[aria-label="Next project"]{padding-top:clamp(3.5rem,7vw,5.5rem)}
+/* field-guide pass */
+section.sec p.label{font-family:var(--head)!important;font-weight:700!important}
+@media (max-width:860px){section.sec p.label{white-space:normal!important}}
+@media (max-width:860px){p.label[data-track]{letter-spacing:.14em!important;word-spacing:0!important}p.label[data-track] *{letter-spacing:inherit!important}}
+main h3,main h4,.cuts4 h4,.path h3{text-wrap:balance}
+.back{padding:.8rem 0;margin-top:-.8rem;margin-bottom:calc(clamp(1.5rem,4vh,2.5rem) - .8rem)!important}
+.chips li{font-size:.875rem}
+.decisions{--teal-text:#8FC3CF;--sun-text:#CDBCFF}
+.decisions .xs-n,.decisions .xs-step b,.decisions .rules .rl,.decisions .cy-n{color:var(--sun-text)}
+.decisions .xs-step:not([aria-selected=true]) b{color:var(--teal-text)}
+.decisions .rules .rl{font-size:.78rem}
 @media (prefers-reduced-motion:reduce){.xs-p{transition:none}}
 @media (max-width:860px){.xs-steps{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:.4rem}.xs-step span{display:none}.xs-p>*{grid-column:1/-1}.xs-p{align-content:start;align-items:start}.xs-vis{order:-1;margin-bottom:1.2rem}.xs-panels{margin-top:1.2rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
