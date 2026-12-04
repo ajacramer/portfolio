@@ -858,7 +858,7 @@ img[data-zoom]{cursor:zoom-in}
 .ds-sec .head-row.head-stack{row-gap:0}.ds-sec .head-row.head-stack>.sec-head{margin-bottom:0}.ds-sec .head-row.head-stack>.copy{margin-top:.35rem}
 .ds{margin-top:clamp(2rem,4vw,3rem)}
 .ds-steps{grid-template-columns:repeat(12,minmax(0,1fr))}.ds-steps .xs-step{grid-column:span 4;font-size:1.15rem}
-.ds-steps .xs-step[aria-selected=true] .xs-trk i{transform:none}
+
 .ds-panels{display:grid;margin-top:1.4rem}
 .ds-p{grid-area:1/1;min-width:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:start;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
 .ds-p.on{opacity:1;visibility:visible;transition:opacity .4s ease .05s,visibility 0s}
@@ -969,6 +969,10 @@ img[data-zoom]{cursor:zoom-in}
 .cy-k::before{content:"";width:.9rem;height:.9rem;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--sun)}
 .cy-k-we::before{box-shadow:inset 0 0 0 1.5px var(--teal-text)}
 @media (max-width:860px){.cycle{--cy-mode:list;padding-left:1.6rem}.cy-steps{display:flex;flex-direction:column;gap:1.6rem}.cy-core{position:static;transform:none;grid-auto-flow:column;justify-content:start;gap:1.2rem;margin:0 0 1.4rem -1.6rem}.cy-ring{display:none}}
+.cy-quote{position:absolute;z-index:2;left:50%;top:var(--cy-cy,50%);transform:translate(-50%,-50%);width:min(30rem,calc(var(--cy-r,300px)*1.45));margin:0;text-align:center;font:700 clamp(1.3rem,2.1vw,1.85rem)/1.12 var(--head);color:var(--paper);text-wrap:balance}
+.cy-quote span{display:block;margin-top:.35em}
+.cycle .cy-core{left:0;top:auto;bottom:0;transform:none}
+@media (max-width:860px){.cycle{display:flex;flex-direction:column}.cy-steps{order:2}.cy-core{order:1}.cycle .cy-quote{order:3;position:static;transform:none;width:auto;text-align:left;margin:1.8rem 0 0 -1.6rem;font-size:1.5rem}}
 @media (prefers-reduced-motion:reduce){.xs-p{transition:none}}
 @media (max-width:860px){.xs-steps{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:.4rem}.xs-step span{display:none}.xs-p>*{grid-column:1/-1}.xs-p{align-content:start;align-items:start}.xs-vis{order:-1;margin-bottom:1.2rem}.xs-panels{margin-top:1.2rem}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -1480,7 +1484,7 @@ main .browser{width:100%!important}
   <!-- 08 -->
   <section class="sec decisions ai-sec" data-nav="AI" aria-labelledby="s08">
     <div class="wrap">
-      <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s08">My process</p><h2 data-fit="28,80" id="s08">My developer AI <span class="spot">has rules</span></h2></div></div>
+      <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s08">My process</p><h2 data-fit="28,80,2" id="s08"><span class="fw">My developer AI</span> <span class="spot">has rules</span></h2></div></div>
       <div class="ai-row">
         <div class="copy ai-copy rise">
         <p>I use AI as a development partner, but I’m still making the design decisions.</p>
@@ -1495,10 +1499,10 @@ main .browser{width:100%!important}
       <h3 class="subh ai-sub rise">How we work together</h3>
       <div class="cycle rise" data-cycle>
         <svg class="cy-svg" aria-hidden="true"><defs><marker id="cyArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9" class="cy-ah"/></marker></defs><circle class="cy-ring"/><g class="cy-segs"></g><circle class="cy-dot" r="6"/></svg>
+        <p class="statement cy-quote">AI helps me build the things I imagine. <span>It doesn’t decide what I should imagine.</span></p>
         <div class="cy-core" aria-hidden="true"><span class="cy-k cy-k-me">I lead</span><span class="cy-k cy-k-we">Me + Claude</span></div>
         <ol class="cy-steps"><li class="cy-me cy-p0" style="--i:0"><span class="cy-n">01 · My direction</span><h4>I establish the direction.</h4><p>The narrative, creative concept, visual references, and design standards.</p></li><li class="cy-we cy-p1" style="--i:1"><span class="cy-n">02 · AI-assisted build</span><h4>We explore the possibilities.</h4><p>Claude helps me investigate the data, develop alternatives, and build interactive prototypes.</p></li><li class="cy-me cy-p2" style="--i:2"><span class="cy-n">03 · My review · Refinement</span><h4>I evaluate and refine.</h4><p>I review the results, challenge decisions, test interactions, and decide what stays and what goes.</p></li><li class="cy-we cy-p3" style="--i:3"><span class="cy-n">04 · Standards check</span><h4>We check against the standards.</h4><p>The design field guide helps maintain consistency as the project evolves.</p></li></ol>
       </div>
-      <p class="statement wide-st ai-st rise">AI helps me build the things I imagine. <span>It doesn’t decide what I should imagine.</span></p>
     </div>
   </section>
 
@@ -1764,8 +1768,14 @@ pp.addEventListener('click',()=>setAuto(!auto));if(rm)pp.hidden=true;
 new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;const v=cur>=0&&vOf(cur);if(inView){t0=performance.now();if(v&&!rm){v.preload='auto';v.play().catch(()=>{})}tick()}else if(v)v.pause()}),{threshold:.35}).observe(x);
 go(0)})();</script>
 <script>/*DS*/(()=>{const x=document.querySelector('[data-ds]');if(!x)return;const st=[...x.querySelectorAll('.xs-step')],ps=[...x.querySelectorAll('.ds-p')];
-const go=i=>{st.forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1});ps.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i;const v=p.querySelector('video');if(v){if(k===i){v.preload='auto';v.play().catch(()=>{})}else v.pause()}})};
-st.forEach((b,i)=>{b.addEventListener('click',()=>go(i));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const j=(i+d+st.length)%st.length;go(j);st[j].focus()})})})();</script>
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,auto=!rm,inView=false,t0=0,raf=0;const DEF=8,MAX=14;
+const vOf=i=>ps[i].querySelector('video');
+const tick=()=>{cancelAnimationFrame(raf);const v=vOf(cur);let p;if(v&&!v.paused&&v.duration){p=Math.min(1,v.currentTime/Math.min(v.duration,MAX))}else p=Math.min(1,(performance.now()-t0)/(DEF*1000));st[cur].style.setProperty('--prog',auto?p.toFixed(3):1);if(auto&&inView&&p>=1){go((cur+1)%st.length);return}if(auto&&inView)raf=requestAnimationFrame(tick)};
+const go=i=>{cur=i;st.forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1;b.classList.toggle('done',auto&&k<i);if(k!==i)b.style.setProperty('--prog',0)});ps.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i;const v=p.querySelector('video');if(v){if(k===i&&inView&&!rm){v.preload='auto';try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}else v.pause()}});t0=performance.now();tick()};
+const stop=()=>{auto=false;st.forEach(b=>b.classList.remove('done'))};
+st.forEach((b,i)=>{b.addEventListener('click',()=>{stop();go(i)});b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const j=(i+d+st.length)%st.length;stop();go(j);st[j].focus()})});
+new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;const v=vOf(cur);if(inView){t0=performance.now()-(parseFloat(st[cur].style.getPropertyValue('--prog'))||0)*DEF*1000;if(v&&!rm){v.preload='auto';v.play().catch(()=>{})}tick()}else{cancelAnimationFrame(raf);if(v)v.pause()}}),{threshold:.35}).observe(x);
+go(0)})();</script>
 <script>/*TIPAT*/(()=>{const fit=()=>document.querySelectorAll('.xs-notes-mid').forEach(n=>{const c=n.closest('.xs-vis').querySelector('.circle-v');if(!c)return;n.style.marginLeft='0px';const sv=n.querySelector('svg').getBoundingClientRect(),cr=c.getBoundingClientRect();n.style.marginLeft=(cr.left+cr.width/2-(sv.left+sv.width*10/64))+'px'});addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit()})();</script>
 <script>/*AI*/(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const once=(el,fn,th=.3)=>{if(!el)return;if(rm){fn(true);return}const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn(false)}},{threshold:th});io.observe(el)};
@@ -1776,7 +1786,7 @@ if(getComputedStyle(ol).display!=='grid'||getComputedStyle(C).getPropertyValue('
  const B=st.map(e=>{const b=e.getBoundingClientRect();return {l:b.left-r.left,t:b.top-r.top,b:b.bottom-r.top,y:b.top-r.top+b.height/2}});const lx=8,f=B[0],z=B[B.length-1];
  ring.setAttribute('r',0);G.innerHTML=B.slice(1).map((p,i)=>`<path d="M${B[i].l+28} ${B[i].b} L ${p.l+28} ${p.t-2}" marker-end="url(#cyArr)"/>`).join('')+`<path d="M${z.l} ${z.y} L ${lx+10} ${z.y} Q ${lx} ${z.y} ${lx} ${z.y-10} L ${lx} ${f.y+10} Q ${lx} ${f.y} ${lx+10} ${f.y} L ${f.l-2} ${f.y}" marker-end="url(#cyArr)"/>`;geo={list:true,B,lx};return}
  const bx=e=>e.getBoundingClientRect();let R=bx(st[1]).left-r.left+56-r.width/2;const gap=Math.max(40,2*R-bx(st[0]).height/2-bx(st[2]).height/2);if(Math.abs(gap-(+C.dataset.gap||0))>1){C.dataset.gap=gap;C.style.setProperty('--cy-gap',gap+'px');return draw()}
- const r2=C.getBoundingClientRect(),cx=r2.width/2,cy=(bx(st[0]).top+bx(st[0]).height/2+bx(st[2]).top+bx(st[2]).height/2)/2-r2.top;sv.setAttribute('viewBox',`0 0 ${r2.width} ${r2.height}`);ring.setAttribute('cx',cx);ring.setAttribute('cy',cy);ring.setAttribute('r',R);
+ const r2=C.getBoundingClientRect(),cx=r2.width/2,cy=(bx(st[0]).top+bx(st[0]).height/2+bx(st[2]).top+bx(st[2]).height/2)/2-r2.top;sv.setAttribute('viewBox',`0 0 ${r2.width} ${r2.height}`);ring.setAttribute('cx',cx);ring.setAttribute('cy',cy);ring.setAttribute('r',R);C.style.setProperty('--cy-cy',cy+'px');C.style.setProperty('--cy-r',R+'px');
  const ang=[-90,0,90,180];const rect=st.map(e=>{const b=e.getBoundingClientRect();return [b.left-r.left-12,b.top-r.top-12,b.right-r.left+12,b.bottom-r.top+12]});
  const inR=(k,d)=>{const x=cx+R*Math.cos(d*Math.PI/180),y=cy+R*Math.sin(d*Math.PI/180),q=rect[k];return x>q[0]&&x<q[2]&&y>q[1]&&y<q[3]};
  const half=ang.map((a,k)=>{let h=0;while(h<80&&inR(k,a+h))h++;return h});
