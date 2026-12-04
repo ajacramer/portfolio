@@ -734,6 +734,9 @@ img[data-zoom]{cursor:zoom-in}
 .desk-steps li+li::before{content:"\2192";margin-right:.5rem;color:var(--sun)}
 @media (prefers-reduced-motion:reduce){.tool,.desk-dash{transition:none}}
 @media (max-width:860px){.tool .tl{font-size:.62rem}.tool{padding:.5rem}}
+.secnav .t{flex:none}
+.secnav a{padding:.5rem .7rem .45rem}
+@media (max-width:1100px){.secnav .wrap{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.5rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.5rem),transparent)}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .reelbtn{margin-left:auto;width:1.6rem;height:1.6rem;border-radius:50%;border:0;cursor:pointer;background:rgba(80,140,155,.25);color:var(--paper);display:grid;place-items:center;flex:none}
 .reelbtn:hover{color:var(--sun)}
@@ -1118,7 +1121,7 @@ main .browser{width:100%!important}
   </section>
 
   <!-- 02 -->
-  <section class="sec" id="story" data-nav="The starting point" aria-labelledby="s02">
+  <section class="sec" id="story" data-nav="Starting point" aria-labelledby="s02">
     <div class="wrap">
       <div class="cols alt rise">
         <div class="copy"><div class="sec-head"><p class="label" data-track="#s02">The starting point</p><h2 data-fit="28,80" id="s02">There has to be <span class="spot">a better way to do this</span></h2></div>
@@ -1146,7 +1149,7 @@ main .browser{width:100%!important}
   </section>
 
   <!-- 03 -->
-  <section class="sec" data-nav="The idea" aria-labelledby="s03">
+  <section class="sec" data-nav="Idea" aria-labelledby="s03">
     <div class="wrap">
       <div class="cols alt alt-r rise">
         <div class="copy"><div class="sec-head"><p class="label" data-track="#s03">The idea</p><h2 data-fit="28,80" id="s03">Who says a dashboard <span class="spot">has to be boring?</span></h2></div>
@@ -1161,7 +1164,7 @@ main .browser{width:100%!important}
   </section>
 
   <!-- 04 -->
-  <section class="sec" data-nav="Finding the story" aria-labelledby="s04">
+  <section class="sec" data-nav="Story" aria-labelledby="s04">
     <div class="wrap">
       <div class="cols alt rise">
         <div class="copy"><div class="sec-head"><p class="label" data-track="#s04">My approach</p><h2 data-fit="28,80" id="s04">Start with the story, <span class="spot">not the charts</span></h2></div>
@@ -1177,7 +1180,7 @@ main .browser{width:100%!important}
   </section>
 
   <!-- 05 -->
-  <section class="sec" data-nav="Organizing" aria-labelledby="s05">
+  <section class="sec" data-nav="Structure" aria-labelledby="s05">
     <div class="wrap">
       <div class="cols alt alt-r rise"><div class="copy"><div class="sec-head"><p class="label" data-track="#s05">Information architecture</p><h2 data-fit="28,80" id="s05">It was getting <span class="spot">a little crowded</span></h2></div>
         <p>My first version put everything on one long page. There were charts, numbers, boxes, and then some more boxes.</p>
@@ -1323,7 +1326,7 @@ main .browser{width:100%!important}
   </section>
 
   <!-- 08 -->
-  <section class="sec decisions" data-nav="Designing with AI" aria-labelledby="s08">
+  <section class="sec decisions" data-nav="AI" aria-labelledby="s08">
     <div class="wrap">
       <div class="cols alt rise">
         <div class="copy"><div class="sec-head"><p class="label" data-track="#s08">My process</p><h2 data-fit="28,80" id="s08">My developer buddy <span class="spot">has rules</span></h2></div>
@@ -1372,7 +1375,7 @@ main .browser{width:100%!important}
   </section>
 
   <!-- 10 -->
-  <section class="sec" data-nav="Responsive" aria-labelledby="s10">
+  <section class="sec" data-nav="Mobile" aria-labelledby="s10">
     <div class="wrap">
       <div class="cols head-row rise"><div class="sec-head"><p class="label" data-track="#s10">Designing for smaller screens</p><h2 data-fit="28,80" id="s10">Same information. <span class="spot">Much smaller screen.</span></h2></div><div class="copy">
         <p>Making the dashboard work on a phone meant more than stacking a few boxes.</p>
@@ -1411,7 +1414,7 @@ main .browser{width:100%!important}
   </section>
 
   <!-- 11 -->
-  <section class="sec" data-nav="Refinement" aria-labelledby="s11">
+  <section class="sec" data-nav="Editing" aria-labelledby="s11">
     <div class="wrap">
       <div class="cols alt alt-r rise">
         <div class="copy"><div class="sec-head"><p class="label" data-track="#s11">Editing the design</p><h2 data-fit="28,80" id="s11">Sometimes the best addition <span class="spot">is a subtraction</span></h2></div>
@@ -1434,7 +1437,7 @@ main .browser{width:100%!important}
   </section>
 
   <!-- 12 -->
-  <section class="sec decisions" data-nav="The result" aria-labelledby="s12">
+  <section class="sec decisions" data-nav="Result" aria-labelledby="s12">
     <div class="wrap">
       <div class="cols alt rise">
         <div class="copy"><div class="sec-head"><p class="label" data-track="#s12">Putting it all together</p><h2 data-fit="28,80" id="s12">A better way to work <span class="spot">with the numbers</span></h2></div>
@@ -1456,7 +1459,7 @@ main .browser{width:100%!important}
   </section>
 
   <!-- 13 -->
-  <section class="sec" data-nav="Try it yourself" aria-labelledby="s13">
+  <section class="sec" data-nav="Try it" aria-labelledby="s13">
     <div class="wrap">
       <div class="cols alt alt-r rise">
         <div class="copy"><div class="sec-head"><p class="label" data-track="#s13">Try it yourself</p><h2 data-fit="28,80" id="s13">Go ahead. <span class="spot">Play with the numbers.</span></h2></div>
