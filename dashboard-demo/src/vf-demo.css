@@ -5,3 +5,9 @@
 #retention-stats .vf-stat:first-child .vf-kpi-sub>b:first-child{letter-spacing:.015em!important}
 /* Phones: the count, its label and the sentence under it sit centered */
 @media (max-width:760px){.vf-hero .vf-big{justify-content:center!important}.vf-hero .vf-lede{text-align:center!important;margin-inline:auto!important}}
+/* Light text on a dark page: macOS thickens text by default, which makes the small condensed
+   capitals look soft. Plain grayscale smoothing keeps their edges clean. */
+#dash-root,#dash-root *{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* The sideways "Current members" label: where the browser can set text sideways itself,
+   skip the 180-degree turn so the letters are drawn upright rather than rotated */
+@supports (writing-mode:sideways-lr){.vf-hero .vf-biglbl{writing-mode:sideways-lr!important;transform:none!important}}
