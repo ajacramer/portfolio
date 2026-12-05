@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gridpass
 
 CASE_STUDIES = ["vftcb-membership", "vftcb-presentation", "vftcb-signup", "vftcb-coop", "vftcb-renewal",
-                "freedom-from-hunger", "beyond-barriers", "last-chance-getaways"]
+                "freedom-from-hunger", "beyond-barriers", "last-chance-getaways", "membership-dashboard"]
 
 # shared by home and the case studies
 CSS_ALL = """
