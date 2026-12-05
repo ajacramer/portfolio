@@ -15,17 +15,17 @@ Read this before changing anything on the site. It records how the site is built
 | `index.html` | Home page: hero, work cards, About, After hours, contact form, footer |
 | `vftcb-membership.html` | VFTCB hub page linking the 4 mini projects |
 | `vftcb-presentation.html`, `vftcb-signup.html`, `vftcb-coop.html`, `vftcb-renewal.html` | VFTCB mini projects |
-| `freedom-from-hunger.html`, `beyond-barriers.html`, `last-chance-getaways.html`, `membership-dashboard.html` | Case studies |
+| `freedom-from-hunger.html`, `beyond-barriers.html`, `last-chance-getaways.html`, `membership-dashboard.html`, `endless-horizon.html` | Case studies |
 | `membership-dashboard.html` | Also the reference page for new case studies (see `case-study-kit/`) |
 | `dashboard-demo/` | Clickable sample of the membership dashboard (noindex, not in the sitemap). Built from `dashboard-demo/` in the repo root, see its README |
-| `images/` | All images and videos, one folder per project (`vftcb/`, `ffh/`, `bb/`, `lcg/`, `deck/`, `landing/`, `dash/`) |
+| `images/` | All images and videos, one folder per project (`vftcb/`, `ffh/`, `bb/`, `lcg/`, `deck/`, `landing/`, `dash/`, `eh/`) |
 | `services/` | Services overview page, linked in the main nav (generated, see below) |
 | `web-design/` | SEO landing pages (see below) |
 | `sitemap.xml`, `robots.txt` | For search engines |
 | `images/share-card.jpg` | Link preview image (1200×630) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Site icon: an "A" plus a lilac dot on navy |
 
-"View the next project" order: VFTCB hub → Membership Progress Dashboard → Freedom From Hunger → Last Chance Getaways → Beyond Barriers → VFTCB hub. The VFTCB minis go Presentation → Sign-up → Co-op → Renewal.
+"View the next project" order: VFTCB hub → Membership Progress Dashboard → Endless Horizon Event Site → Freedom From Hunger → Last Chance Getaways → Beyond Barriers → VFTCB hub. The VFTCB minis go Presentation → Sign-up → Co-op → Renewal.
 
 ## Rules Aja has set (always follow)
 **Name**
