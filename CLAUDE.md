@@ -16,6 +16,7 @@ Read this before changing anything on the site. It records how the site is built
 | `vftcb-membership.html` | VFTCB hub page linking the 4 mini projects |
 | `vftcb-presentation.html`, `vftcb-signup.html`, `vftcb-coop.html`, `vftcb-renewal.html` | VFTCB mini projects |
 | `freedom-from-hunger.html`, `beyond-barriers.html`, `last-chance-getaways.html`, `membership-dashboard.html` | Case studies |
+| `membership-dashboard.html` | Also the reference page for new case studies (see `case-study-kit/`) |
 | `dashboard-demo/` | Clickable sample of the membership dashboard (noindex, not in the sitemap). Built from `dashboard-demo/` in the repo root, see its README |
 | `images/` | All images and videos, one folder per project (`vftcb/`, `ffh/`, `bb/`, `lcg/`, `deck/`, `landing/`, `dash/`) |
 | `services/` | Services overview page, linked in the main nav (generated, see below) |
@@ -83,7 +84,7 @@ Aja provides:
 3. A cover image for the home page card.
 
 Claude then:
-1. Copies the closest existing case study page and keeps its structure and components.
+1. Follows `case-study-kit/` in the repo root (not public): `README.md` is the step-by-step process and Aja's layout, motion, note and phone rules from the dashboard page; `components.md` documents every building block on `membership-dashboard.html`, the reference page to copy; `capture/` holds the scripts that record reels and stills. Copies the reference page (or the closest existing case study) and keeps its structure and components.
 2. Puts the images in `images/<short-name>/`.
 3. Adds a work card to the home page.
 4. Updates the "next project" links so the order stays a loop.
