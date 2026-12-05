@@ -25,7 +25,7 @@ Read this before changing anything on the site. It records how the site is built
 | `images/share-card.jpg` | Link preview image (1200×630) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Site icon: an "A" plus a lilac dot on navy |
 
-"View the next project" order: VFTCB hub → Membership Progress Dashboard → Endless Horizon Event Site → Freedom From Hunger → Last Chance Getaways → Beyond Barriers → VFTCB hub. The VFTCB minis go Presentation → Sign-up → Co-op → Renewal.
+"View the next project" order: VFTCB hub → Membership Progress Dashboard → Endless Horizon → Freedom From Hunger → Last Chance Getaways → Beyond Barriers → VFTCB hub. The VFTCB minis go Presentation → Sign-up → Co-op → Renewal.
 
 ## Rules Aja has set (always follow)
 **Name**
@@ -42,6 +42,7 @@ Read this before changing anything on the site. It records how the site is built
 - Never invent numbers or stats.
 - Headers must not sound AI-written.
 - Credit the colleague as "a colleague at VFTCB". Never name her.
+- Exception: on the Endless Horizon page, Aja asked to credit the original event brand by name to Joel Hoffman, Creative Manager, VFTCB.
 
 **Handwritten notes**
 - Only add notes where she asks for them.
