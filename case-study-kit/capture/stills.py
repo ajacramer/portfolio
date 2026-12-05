@@ -1,0 +1,20 @@
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib import Cap
+c = Cap(reduced=True); c.load()
+sizes = {}
+for v in ['overview', 'growth', 'retention', 'history', 'map', 'members', 'revenue']:
+    c.go(v); c.pg.evaluate("window.scrollTo(0,0)"); c.wait(400)
+    sizes['page-' + v] = c.still('page-' + v)
+# close-ups (16:10)
+c.go('overview'); sizes['cu-gauge'] = c.still('cu-gauge', c.clip_around('#goal-ring', pad=40), width=1200)
+sizes['hero'] = c.still('hero', c.clip_around('#hero', pad=0))
+c.go('map'); c.pg.locator('#town-voronoi').scroll_into_view_if_needed(); c.wait(500)
+sizes['cu-circle'] = c.still('cu-circle', c.clip_around('#town-voronoi .vf-tv-stage svg', pad=30), width=1200)
+c.go('members'); c.pg.evaluate("document.querySelector('#mix-stream button').click()"); c.wait(800)
+c.pg.locator('#mix-stream').scroll_into_view_if_needed(); c.wait(300)
+sizes['cu-stream'] = c.still('cu-stream', c.clip_around('.vf-mem-stream', pad=10))
+c.pg.evaluate("document.querySelector('#mix-stream button[aria-pressed=true]').click()"); c.wait(300)
+c.go('revenue'); sizes['cu-coop'] = c.still('cu-coop', c.clip_around('#coop-band', pad=30))
+c.go('history'); c.pg.locator('#long-chart').scroll_into_view_if_needed(); c.wait(400)
+sizes['longview'] = c.still('longview', c.clip_around('#long-chart', pad=40))
+print(sizes, c.errs); c.close()
