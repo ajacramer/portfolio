@@ -117,3 +117,11 @@ html:has(.et)::before{content:'';position:fixed;inset:0 0 auto;height:4px;z-inde
 
 /* benefit lines and tickets inside a sponsorship bar ride with their bar: the bar's rise uncovers them, so they finish together */
 .et-stairs .et-ben li,.et-stairs .et-tk{animation:none}
+
+/* ambient loops moved here from the Custom CSS (round 23): the seconds dot pulses, the experiences aura icon and the badge ring turn */
+@media (prefers-reduced-motion:no-preference){
+.ef-square-container>[class]:nth-child(4) .ef-square-smalltext::after{animation:et-pulse 1s ease-in-out infinite}
+.et-tiles li:nth-child(3) .et-ic{animation:et-spin 24s linear infinite}
+}
+@keyframes et-pulse{50%{opacity:.15}}
+@keyframes et-spin{to{transform:rotate(360deg)}}
