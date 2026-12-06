@@ -114,3 +114,6 @@ html:has(.et)::before{content:'';position:fixed;inset:0 0 auto;height:4px;z-inde
 .et-stem li{animation-range:entry 10% entry 100%}
 .et-stem li::before{animation-range:entry 0% entry 70%}
 }
+
+/* benefit lines and tickets inside a sponsorship bar ride with their bar: the bar's rise uncovers them, so they finish together */
+.et-stairs .et-ben li,.et-stairs .et-tk{animation:none}
