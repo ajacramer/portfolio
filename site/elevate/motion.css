@@ -55,8 +55,8 @@
 
 /* what each one does */
 .et-arc{animation-name:et-wipe;animation-timing-function:linear}
-/* sponsorship bars grow up in a waterfall: a bar starts once its base is 5% up the screen and is full at 32%; the next starts 40px of scroll after the one before (--t is 2, 4, 6, 8) */
-.et-step,.et-stairs:not(.et-stairs-full) li{animation-name:et-rise;animation-timing-function:cubic-bezier(.3,.5,.2,1);animation-range:contain calc(5vh + (var(--t) - 2)*40px) contain calc(32vh + (var(--t) - 2)*40px)}
+/* sponsorship bars grow up in a waterfall: a bar starts once its base is 3% up the screen and is full at 20%; the next starts 30px of scroll after the one before, so the last bar is full before its text reaches mid-screen (--t is 2, 4, 6, 8) */
+.et-step,.et-stairs:not(.et-stairs-full) li{animation-name:et-rise;animation-timing-function:cubic-bezier(.3,.5,.2,1);animation-range:contain calc(3vh + (var(--t) - 2)*30px) contain calc(20vh + (var(--t) - 2)*30px)}
 .et-hon p,.et-ag>li>.et-b,.et-quote,.et-spons-side>*{animation-name:et-slide}
 .et-stats li,.et-lede,.et-exp-lede,.et-intro,.et-key-role,.et-key-body>p,.et-more,.et-mod,.et-ben li,.et-tiles li>:not(.et-ic),.et-cta-line,.et-ag>li>div,.et-stem-foot,.et-stem li{animation-name:et-fade}
 .et-sec .et-fit>span,.et-name{animation-name:et-line}
