@@ -1,5 +1,11 @@
-/* Elevate Together scroll reveals, imported by the EventsForce custom CSS (event 9). Scroll-driven, no scripts; off for reduced motion. */
-@keyframes et-in{from{opacity:0;translate:0 40px}}
+/* Elevate Together scroll reveals, imported by the EventsForce custom CSS (event 9). Scroll-driven, no scripts; off for reduced motion.
+   Each item plays from just inside the bottom of the screen until it is about 420px up, so the motion happens where people are looking. */
+@keyframes et-in{from{opacity:0;translate:0 90px;scale:.94}}
 @keyframes et-wipe{from{clip-path:inset(0 100% 0 0)}}
 @keyframes et-rise{from{clip-path:inset(100% 0 0)}}
-@media (prefers-reduced-motion:no-preference){.et-arc,.et-step,.et-hon>li,.et-panel,.et-ic{animation:et-in linear both;animation-timeline:view();animation-range:cover 0% cover 220px}.et-arc{animation-name:et-wipe}.et-hon>li{animation-range:entry 0% entry 100%}.et-step{animation-name:et-rise;animation-range:entry calc(var(--t)*4%) cover calc(20% + var(--t)*4%)}}
+@media (prefers-reduced-motion:no-preference){
+.et-arc,.et-step,.et-hon>li,.et-panel,.et-ic{animation:et-in cubic-bezier(.2,.7,.3,1) both;animation-timeline:view();animation-range:cover 40px cover 420px}
+.et-arc{animation-name:et-wipe;animation-timing-function:linear}
+.et-step{animation-name:et-rise;animation-range:cover calc(40px + var(--t)*90px) cover calc(420px + var(--t)*90px)}
+.et-hon>li:nth-child(2n){animation-range:cover 80px cover 460px}
+}
