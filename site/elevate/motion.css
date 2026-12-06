@@ -1,43 +1,87 @@
 /* Elevate Together motion, imported by the EventsForce custom CSS (event 9).
    Extras only: the site looks finished without this file. No scripts. Everything sits inside prefers-reduced-motion:no-preference.
-   Load: the hero plays in once. Scroll: items play from just inside the bottom of the screen to about 420px up. */
+   Idea: each page builds as you scroll. Frames and outlines arrive first, then the content fills them, in reading order.
+   Load: the hero plays in once. Scroll: an item plays from just inside the bottom of the screen to about 420px up;
+   items side by side are staggered left to right with --i (60px of scroll apart). */
+
+/* keyframes */
 @keyframes et-in{from{opacity:0;translate:0 90px;scale:.94}}
-@keyframes et-fade{from{opacity:0;translate:0 24px}}
+@keyframes et-fade{from{opacity:0;translate:0 28px}}
 @keyframes et-wipe{from{clip-path:inset(0 100% 0 0)}}
 @keyframes et-rise{from{clip-path:inset(100% 0 0)}}
 @keyframes et-line{from{clip-path:inset(0 0 100%);translate:0 .35em}}
 @keyframes et-slide{from{opacity:0;translate:-48px 0}}
 @keyframes et-track{from{opacity:0;letter-spacing:.42em}}
 @keyframes et-grow{from{scale:0}}
-@keyframes et-sprout{from{scale:.2;opacity:0}}
+@keyframes et-pop{from{opacity:0;scale:.2}}
+@keyframes et-draw{from{scale:1 0}}
 @keyframes et-pan{from{object-position:50% 10%}to{object-position:50% 70%}}
 @keyframes et-turn{from{rotate:-140deg}to{rotate:100deg}}
+@keyframes et-shift{from{opacity:0;translate:var(--sx,-24px) -24px}}
+@keyframes et-open{from{clip-path:inset(0 7% round 48px)}}
 @keyframes et-bar{from{scale:0 1}}
 
 @media (prefers-reduced-motion:no-preference){
-/* hero, on page load */
+
+/* stagger index for items side by side */
+:is(.et-stem,.et-tiles,.et-people,.et-stats,.et-cards,.et-stairs,.et-spons-side,.et-hon div,.et-panels,.et-key-body)>:nth-child(2){--i:1}
+:is(.et-stem,.et-tiles,.et-people,.et-stats,.et-cards,.et-stairs,.et-spons-side,.et-hon div,.et-panels,.et-key-body)>:nth-child(3){--i:2}
+:is(.et-stem,.et-tiles,.et-people,.et-stats,.et-cards,.et-stairs,.et-spons-side,.et-hon div,.et-panels,.et-key-body)>:nth-child(4){--i:3}
+:is(.et-stem,.et-tiles,.et-stats,.et-key-body)>:nth-child(5){--i:4}
+:is(.et-stem,.et-tiles,.et-key-body)>:nth-child(6){--i:5}
+.et-stem>:nth-child(7){--i:6}.et-stem>:nth-child(8){--i:7}
+.et-flip{--sx:24px}
+
+/* ---------- hero, on page load ---------- */
 .et-hero2 .et-mark{animation:et-wipe .9s cubic-bezier(.3,.6,.2,1) both}
 .et-hero2 .et-fit>span{animation:et-line .8s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(.35s + var(--n,0)*.1s)}
 .et-hero2 .et-fit>span:nth-child(2){--n:1}.et-hero2 .et-fit>span:nth-child(3){--n:2}.et-hero2 .et-fit>span:nth-child(4){--n:3}
 .et-hero2 .et-hero-text>:not(.et-mark,.et-fit,.et-sr){animation:et-fade .8s cubic-bezier(.2,.7,.3,1) .55s both}
-.et-hero2 .et-hero-text>.et-label{animation-delay:.1s}
+.et-hero2 .et-hero-text>.et-label{animation:et-track .9s cubic-bezier(.2,.7,.3,1) .05s both}
+.et-hero2 .et-hero-text>.et-facts,.et-hero2 .et-hero-text>.et-intro{animation-delay:.7s}
+.et-hero2 .et-hero-text>.et-reg{animation:et-pop .7s cubic-bezier(.3,1.4,.5,1) 1s both}
 .et-hero2 .et-arch{animation:et-rise 1.2s cubic-bezier(.5,0,.2,1) .1s both}
+.et-hero2 .et-cap{animation:et-fade .7s cubic-bezier(.2,.7,.3,1) 1.1s both}
 
-/* scroll reveals */
-.et-arc,.et-step,.et-hon>li,.et-panel,.et-ic,.et-stats li,.et-hon p,.et-sec .et-fit>span,.et-sec .et-head .et-label,.et-sprig,.et-vine{animation:et-in cubic-bezier(.2,.7,.3,1) both;animation-timeline:view();animation-range:cover 40px cover 420px}
+/* ---------- scroll reveals: one shared timing ---------- */
+.et-arc,.et-step,.et-hon>li,.et-hon p,.et-panel,.et-ic,.et-stats li,.et-sec .et-fit>span,.et-sec .et-head .et-label,.et-sprig,.et-vine,
+.et-lede,.et-exp-lede,.et-intro,.et-sec .et-arch img,.et-name,.et-key-role,.et-key-body>p,.et-quote,.et-more,.et-badge,
+.et-chip,.et-mod,.et-people li,.et-stem li,.et-stairs:not(.et-stairs-full) li,.et-tk,.et-ben li,.et-spons-side>*,.et-price,.et-spons-intro .et-label,
+.et-cards>*,.et-tiles li>:not(.et-ic),.et-cta-line,.et-cta .et-btn,.et-ag>li>.et-b,.et-ag>li>div,.et-stem-foot,.et-arc-label{
+  animation:et-in cubic-bezier(.2,.7,.3,1) both;animation-timeline:view();
+  animation-range:cover calc(40px + var(--i,0)*60px) cover calc(420px + var(--i,0)*60px)}
+
+/* what each one does */
 .et-arc{animation-name:et-wipe;animation-timing-function:linear}
 .et-step{animation-name:et-rise;animation-range:cover calc(40px + var(--t)*90px) cover calc(420px + var(--t)*90px)}
-.et-hon>li:nth-child(2n){animation-range:cover 80px cover 460px}
-.et-hon p{animation-name:et-slide}
-.et-hon p:nth-child(2){animation-range:cover 70px cover 450px}.et-hon p:nth-child(3){animation-range:cover 100px cover 480px}
-.et-stats li{animation-name:et-fade}
-.et-stats li:nth-child(2){animation-range:cover 70px cover 450px}.et-stats li:nth-child(3){animation-range:cover 100px cover 480px}.et-stats li:nth-child(4){animation-range:cover 130px cover 510px}
-.et-sec .et-fit>span{animation-name:et-line;animation-range:cover 20px cover 320px}
-.et-sec .et-head .et-label{animation-name:et-track;animation-range:cover 0px cover 300px}
-.et-sprig{animation-name:et-sprout;transform-origin:50% 100%;animation-range:cover 0px cover 260px}
-.et-vine{animation-name:et-grow;transform-origin:50% 100%;animation-range:entry 0% entry 100%}
-.et-sec .et-arch img{animation:et-pan linear both;animation-timeline:view()}
+.et-stairs:not(.et-stairs-full) li{animation-name:et-rise}
+.et-hon p,.et-ag>li>.et-b,.et-quote,.et-spons-side>*{animation-name:et-slide}
+.et-stats li,.et-lede,.et-exp-lede,.et-intro,.et-key-role,.et-key-body>p,.et-more,.et-mod,.et-ben li,.et-tiles li>:not(.et-ic),.et-cta-line,.et-ag>li>div,.et-stem-foot,.et-stem li{animation-name:et-fade}
+.et-sec .et-fit>span,.et-name{animation-name:et-line}
+.et-sec .et-fit>span{animation-range:cover 20px cover 320px}
+.et-sec .et-head .et-label,.et-arc-label,.et-spons-intro .et-label{animation-name:et-track}
+.et-sprig{transform-origin:50% 100%;animation-name:et-pop}
+.et-vine{transform-origin:50% 100%;animation-name:et-grow;animation-range:entry 0% entry 100%}
+.et-chip,.et-tk,.et-price,.et-cta .et-btn{animation-name:et-pop;animation-timing-function:cubic-bezier(.3,1.4,.5,1)}
+.et-cta .et-btn{animation-range:cover 120px cover 400px}
+.et-badge{animation-name:et-pop;animation-timing-function:cubic-bezier(.3,1.3,.5,1);animation-range:cover 160px cover 460px}
 .et-badge-ring{animation:et-spin 28s linear infinite,et-turn linear both;animation-timeline:auto,view()}
+
+/* photos: the arch outline is there first, then the photo rises into it and pans slowly; the sage block slides out behind */
+.et-sec .et-arch img{animation:et-rise cubic-bezier(.5,0,.2,1) both,et-pan linear both;animation-timeline:view(),view();animation-range:cover 40px cover 460px,normal}
+.et-key-photo{view-timeline:--ph}
+.et-key-photo::after{animation:et-shift cubic-bezier(.2,.7,.3,1) both;animation-timeline:--ph;animation-range:cover 200px cover 520px}
+.et-people img{animation:et-pop cubic-bezier(.3,1.4,.5,1) both;animation-timeline:view();animation-range:cover calc(80px + var(--i,0)*60px) cover calc(380px + var(--i,0)*60px)}
+
+/* timelines: home schedule dots pop in order along the arc; agenda line draws down each stop, then its dot pops */
+.et-stem li{view-timeline:--st}
+.et-stem li::before{animation:et-pop cubic-bezier(.3,1.5,.5,1) both;animation-timeline:--st;animation-range:cover calc(60px + var(--i,0)*60px) cover calc(300px + var(--i,0)*60px)}
+.et-ag>li{view-timeline:--ag}
+.et-ag>li::before{transform-origin:50% 0;animation:et-draw linear both;animation-timeline:--ag;animation-range:cover 0px cover 380px}
+.et-ag>li::after{animation:et-pop cubic-bezier(.3,1.5,.5,1) both;animation-timeline:--ag;animation-range:cover 100px cover 320px}
+
+/* colored sections open out from a rounded card to full width */
+.et-sec:is(.et-dark,.et-exp,.et-cta){animation:et-open cubic-bezier(.2,.7,.3,1) both;animation-timeline:view();animation-range:cover 0px cover 380px}
 
 /* reading progress: a berry line across the top of content pages */
 html:has(.et)::before{content:'';position:fixed;inset:0 0 auto;height:4px;z-index:2147483647;background:#D61969;transform-origin:0 50%;pointer-events:none;animation:et-bar linear both;animation-timeline:scroll(root)}
