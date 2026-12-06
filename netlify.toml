@@ -30,3 +30,11 @@
   for = "/dashboard-demo/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Line art for the Elevate Together event site (EventsForce), used there as CSS masks, which need CORS
+[[headers]]
+  for = "/elevate/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=86400"
+    X-Robots-Tag = "noindex, nofollow"
