@@ -518,6 +518,8 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
 .ev-mood .m6 .hand.ev-n{align-self:flex-end;margin:3.4rem 1.5rem 0 0;padding:0;text-align:center;max-width:none}
 .ev-mood .m6 .hand.ev-n::before{left:50%;right:auto;top:-2.9rem;width:1.5rem;height:2.6rem;transform:translateX(-50%);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 48'%3E%3Cpath d='M14 45c-1.5-12-1-26 .5-39M5 15l9.5-10 8.5 10.5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 48'%3E%3Cpath d='M14 45c-1.5-12-1-26 .5-39M5 15l9.5-10 8.5 10.5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 @media (min-width:1101px){.ev-gal[data-dp=p] .ev-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4rem 24px}}
+/* register sliders: the middle 10 columns, so the tabs, caption and slider fit one laptop screen (Aja, Dec 7) */
+@media (min-width:900px){.ev-panel>.ev-pbar,.ev-panel>.ev-rw[data-v=d],.ev-panel[data-dp=d]>.ev-rcap{width:min(calc((100% - 11*24px)/12*10 + 9*24px),calc((100svh - 18.5rem)*1.6));margin-inline:auto}}
 
 </style>
 </head>
