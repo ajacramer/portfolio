@@ -143,9 +143,9 @@ document.querySelectorAll(".bt-vf > .bt-pp").forEach(b => {
 /* VIII. the gallery: one Desktop/Phone switch; a tile opens the full page in a viewer, with Play the scroll where a recording exists */
 (() => {
   const G = document.querySelector("[data-gal]"), D = document.querySelector(".eh-dlg"); if(!G || !D) return;
-  /* [slug, name, tile heights at 1440, at 390, has a scroll recording] (the FAQ has none: its moving frames show colleagues' emails) */
-  const PG = [["home", "Home", [1500, 1258], [1500, 1500, 1172], 1], ["keynote", "About the Keynote", [1500, 167], [1500, 1494], 1], ["band", "Meet the Band", [1500, 828], [1500, 1500, 534], 1],
-    ["sponsorship", "Sponsorship", [1500, 1112], [1500, 1500, 1500, 1500, 395], 1], ["faq", "FAQ", [1500, 1495], [1500, 1500, 1500, 1500, 835], 0]];
+  /* [slug, name, tile heights at 1440, at 390, has a scroll recording] (the FAQ recording has colleagues' emails blurred in the page) */
+  const PG = [["home", "Home", [1500, 1259], [1500, 1500, 1174], 1], ["keynote", "About the Keynote", [1500, 168], [1500, 1495], 1], ["band", "Meet the Band", [1500, 829], [1500, 1500, 535], 1],
+    ["sponsorship", "Sponsorship", [1500, 1113], [1500, 1500, 1500, 1500, 397], 1], ["faq", "FAQ", [1500, 1496], [1500, 1500, 1500, 1500, 837], 1]];
   const tiles = [...G.querySelectorAll(".eh-tile")], body = D.querySelector(".eh-dlgb"), ttl = D.querySelector("#eh-dlgt"), cnt = D.querySelector(".eh-dlgn"), play = D.querySelector("[data-dplay]");
   let k = 0, from = null;
   const ph = () => G.dataset.dp === "p";

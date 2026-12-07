@@ -342,7 +342,8 @@ figcaption{margin-top:.8rem;display:flex;flex-wrap:wrap;align-items:baseline;gap
 .eh-tiles li{grid-column:span 2}
 .eh-tiles li:nth-child(4){grid-column:2/4}
 .eh-tile{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--mid);color:var(--wl);cursor:zoom-in;text-align:left;box-shadow:0 0 0 1px rgba(13,27,61,.4),0 30px 50px -30px rgba(13,27,61,.8);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
-.eh-tile img{display:block;width:100%}
+.eh-tile img,.eh-tile video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.eh-gal[data-dp=p] .eh-tile video{aspect-ratio:600/1298}
 .eh-tile span{display:block;padding:.8rem 1rem .9rem;font:400 1.6rem/1 var(--lg);text-transform:uppercase;letter-spacing:.01em}
 .eh-tile:hover{transform:translateY(-4px);box-shadow:0 0 0 2px var(--mid),0 30px 50px -30px rgba(13,27,61,.8)}
 .eh-tile:hover span{color:var(--gold)}
@@ -813,14 +814,14 @@ html.dlg-open{overflow:hidden}
         <div class="eh-gal eh-dpw" data-dp="d" data-gal>
           <div class="eh-galbar">
             <div class="eh-dp" role="group" aria-label="Show the gallery on"><button type="button" aria-pressed="true" data-to="d">Desktop</button><button type="button" aria-pressed="false" data-to="p">Phone</button></div>
-            <span class="eh-lb">Redesign, test copy / select a page to see all of it</span><!-- Claude draft -->
+            <span class="eh-lb">Redesign, test copy / each page scrolls through; select one to see all of it</span><!-- Claude draft -->
           </div>
           <ul class="eh-tiles">
-            <li><button class="eh-tile" type="button" aria-label="Open the Home page, full length"><img data-v="d" src="images/eh/x-g-home-1440-first.webp" width="1200" height="750" loading="lazy" decoding="async" alt=""><img data-v="p" src="images/eh/x-g-home-390-first.webp" width="600" height="1298" loading="lazy" decoding="async" alt=""><span>Home</span></button></li>
-            <li><button class="eh-tile" type="button" aria-label="Open the About the Keynote page, full length"><img data-v="d" src="images/eh/x-g-keynote-1440-first.webp" width="1200" height="750" loading="lazy" decoding="async" alt=""><img data-v="p" src="images/eh/x-g-keynote-390-first.webp" width="600" height="1298" loading="lazy" decoding="async" alt=""><span>About the Keynote</span></button></li>
-            <li><button class="eh-tile" type="button" aria-label="Open the Meet the Band page, full length"><img data-v="d" src="images/eh/x-g-band-1440-first.webp" width="1200" height="750" loading="lazy" decoding="async" alt=""><img data-v="p" src="images/eh/x-g-band-390-first.webp" width="600" height="1298" loading="lazy" decoding="async" alt=""><span>Meet the Band</span></button></li>
-            <li><button class="eh-tile" type="button" aria-label="Open the Sponsorship page, full length"><img data-v="d" src="images/eh/x-g-sponsorship-1440-first.webp" width="1200" height="750" loading="lazy" decoding="async" alt=""><img data-v="p" src="images/eh/x-g-sponsorship-390-first.webp" width="600" height="1298" loading="lazy" decoding="async" alt=""><span>Sponsorship</span></button></li>
-            <li><button class="eh-tile" type="button" aria-label="Open the FAQ page, full length"><img data-v="d" src="images/eh/x-g-faq-1440-first.webp" width="1200" height="750" loading="lazy" decoding="async" alt=""><img data-v="p" src="images/eh/x-g-faq-390-first.webp" width="600" height="1298" loading="lazy" decoding="async" alt=""><span>FAQ</span></button></li>
+            <li><button class="eh-tile" type="button" aria-label="Open the Home page, full length"><video class="reel" data-v="d" muted loop playsinline preload="none" poster="images/eh/x-g-home-1440-first.webp" width="1280" height="800" aria-hidden="true"><source src="images/eh/x-scroll-home-1440.mp4" type="video/mp4"></video><video class="reel" data-v="p" muted loop playsinline preload="none" poster="images/eh/x-g-home-390-first.webp" width="780" height="1688" aria-hidden="true"><source src="images/eh/x-scroll-home-390.mp4" type="video/mp4"></video><span>Home</span></button></li>
+            <li><button class="eh-tile" type="button" aria-label="Open the About the Keynote page, full length"><video class="reel" data-v="d" muted loop playsinline preload="none" poster="images/eh/x-g-keynote-1440-first.webp" width="1280" height="800" aria-hidden="true"><source src="images/eh/x-scroll-keynote-1440.mp4" type="video/mp4"></video><video class="reel" data-v="p" muted loop playsinline preload="none" poster="images/eh/x-g-keynote-390-first.webp" width="780" height="1688" aria-hidden="true"><source src="images/eh/x-scroll-keynote-390.mp4" type="video/mp4"></video><span>About the Keynote</span></button></li>
+            <li><button class="eh-tile" type="button" aria-label="Open the Meet the Band page, full length"><video class="reel" data-v="d" muted loop playsinline preload="none" poster="images/eh/x-g-band-1440-first.webp" width="1280" height="800" aria-hidden="true"><source src="images/eh/x-scroll-band-1440.mp4" type="video/mp4"></video><video class="reel" data-v="p" muted loop playsinline preload="none" poster="images/eh/x-g-band-390-first.webp" width="780" height="1688" aria-hidden="true"><source src="images/eh/x-scroll-band-390.mp4" type="video/mp4"></video><span>Meet the Band</span></button></li>
+            <li><button class="eh-tile" type="button" aria-label="Open the Sponsorship page, full length"><video class="reel" data-v="d" muted loop playsinline preload="none" poster="images/eh/x-g-sponsorship-1440-first.webp" width="1280" height="800" aria-hidden="true"><source src="images/eh/x-scroll-sponsorship-1440.mp4" type="video/mp4"></video><video class="reel" data-v="p" muted loop playsinline preload="none" poster="images/eh/x-g-sponsorship-390-first.webp" width="780" height="1688" aria-hidden="true"><source src="images/eh/x-scroll-sponsorship-390.mp4" type="video/mp4"></video><span>Sponsorship</span></button></li>
+            <li><button class="eh-tile" type="button" aria-label="Open the FAQ page, full length"><video class="reel" data-v="d" muted loop playsinline preload="none" poster="images/eh/x-g-faq-1440-first.webp" width="1280" height="800" aria-hidden="true"><source src="images/eh/x-scroll-faq-1440.mp4" type="video/mp4"></video><video class="reel" data-v="p" muted loop playsinline preload="none" poster="images/eh/x-g-faq-390-first.webp" width="780" height="1688" aria-hidden="true"><source src="images/eh/x-scroll-faq-390.mp4" type="video/mp4"></video><span>FAQ</span></button></li>
           </ul>
           <div class="eh-arrs"><button class="eh-arr" type="button" data-dir="-1" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="eh-arr" type="button" data-dir="1" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
         </div>
@@ -1056,9 +1057,9 @@ document.querySelectorAll(".bt-vf > .bt-pp").forEach(b => {
 /* VIII. the gallery: one Desktop/Phone switch; a tile opens the full page in a viewer, with Play the scroll where a recording exists */
 (() => {
   const G = document.querySelector("[data-gal]"), D = document.querySelector(".eh-dlg"); if(!G || !D) return;
-  /* [slug, name, tile heights at 1440, at 390, has a scroll recording] (the FAQ has none: its moving frames show colleagues' emails) */
-  const PG = [["home", "Home", [1500, 1258], [1500, 1500, 1172], 1], ["keynote", "About the Keynote", [1500, 167], [1500, 1494], 1], ["band", "Meet the Band", [1500, 828], [1500, 1500, 534], 1],
-    ["sponsorship", "Sponsorship", [1500, 1112], [1500, 1500, 1500, 1500, 395], 1], ["faq", "FAQ", [1500, 1495], [1500, 1500, 1500, 1500, 835], 0]];
+  /* [slug, name, tile heights at 1440, at 390, has a scroll recording] (the FAQ recording has colleagues' emails blurred in the page) */
+  const PG = [["home", "Home", [1500, 1259], [1500, 1500, 1174], 1], ["keynote", "About the Keynote", [1500, 168], [1500, 1495], 1], ["band", "Meet the Band", [1500, 829], [1500, 1500, 535], 1],
+    ["sponsorship", "Sponsorship", [1500, 1113], [1500, 1500, 1500, 1500, 397], 1], ["faq", "FAQ", [1500, 1496], [1500, 1500, 1500, 1500, 837], 1]];
   const tiles = [...G.querySelectorAll(".eh-tile")], body = D.querySelector(".eh-dlgb"), ttl = D.querySelector("#eh-dlgt"), cnt = D.querySelector(".eh-dlgn"), play = D.querySelector("[data-dplay]");
   let k = 0, from = null;
   const ph = () => G.dataset.dp === "p";
