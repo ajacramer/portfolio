@@ -8,42 +8,19 @@ const PLAY = '<path d="M4 2.5v11l9.5-5.5z"/>', PAUSE = '<rect x="3" y="2" width=
 const pill = (b, kind, label) => { b.querySelector("svg").innerHTML = kind === "pause" ? PAUSE : kind === "replay" ? REPLAY : PLAY; b.querySelector("span").textContent = label; };
 const seen = (el, fn, th = .4) => { if(!el) return; const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); fn(); } }, {threshold: th}); io.observe(el); };
 
-/* I. the entrance animation: plays once on load, holds its last frame; Pause while playing, Replay after */
+/* I. the entrance animation: plays on load, then replays after a 3 s pause while on screen (Aja, Dec 7); Pause stops it */
 (() => {
   const v = document.querySelector(".ev-ovid video"), b = document.querySelector("[data-ov]"); if(!v) return;
   const m = phone.matches; if(m) v.poster = v.dataset.mp;
   if(rm) return; /* reduced motion: the last frame, as a still */
   v.src = m ? v.dataset.m : v.dataset.d; v.preload = "auto";
-  const sync = () => v.ended ? pill(b, "replay", "Replay") : v.paused ? pill(b, "play", "Play") : pill(b, "pause", "Pause");
-  ["play", "pause", "ended"].forEach(e => v.addEventListener(e, sync));
-  b.addEventListener("click", () => { if(v.ended){ v.currentTime = 0; v.play().catch(() => {}); } else v.paused ? v.play().catch(() => {}) : v.pause(); });
-  v.play().catch(sync); sync();
-})();
-
-/* the copper vine: grows down the left margin as the page scrolls (replaces the reading bar on this page) */
-(() => {
-  const box = document.createElement("div"); box.className = "ev-vineb"; box.setAttribute("aria-hidden", "true");
-  box.innerHTML = '<svg><path class="st"/><g></g></svg>'; document.body.appendChild(box);
-  const st = box.querySelector(".st"), g = box.querySelector("g");
-  let L = 1, leaves = [], H = 0;
-  const build = () => {
-    const w = box.clientWidth, h = box.clientHeight; if(!h) return; H = h;
-    const cx = w * .55, amp = w * .22, wl = 220, pts = [];
-    for(let y = 0; y <= h; y += 8) pts.push([cx + Math.sin(y / wl * Math.PI * 2) * amp, y]);
-    st.setAttribute("d", "M" + pts.map(p => p[0].toFixed(1) + " " + p[1]).join(" L"));
-    L = st.getTotalLength(); st.style.strokeDasharray = L; st.style.strokeDashoffset = L;
-    g.innerHTML = ""; leaves = [];
-    if(!rm){ const s = w / 34; for(let y = 60, k = 0; y < h - 20; y += 92, k++){
-      const x = cx + Math.sin(y / wl * Math.PI * 2) * amp, side = k % 2 ? 1 : -1;
-      const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("class", "lf");
-      p.setAttribute("d", `M${x} ${y} q ${side * 7 * s} ${-9 * s} ${side * 15 * s} ${-6 * s} q ${-side * 5 * s} ${8 * s} ${-side * 15 * s} ${6 * s}z`);
-      p.style.transformOrigin = `${x}px ${y}px`; g.appendChild(p); leaves.push([y / h, p]); } }
-    upd();
-  };
-  const upd = () => { const max = document.documentElement.scrollHeight - innerHeight, f = max > 0 ? Math.min(1, scrollY / max) : 0;
-    st.style.strokeDashoffset = L * (1 - f); leaves.forEach(([at, p]) => p.classList.toggle("on", at <= f)); };
-  addEventListener("scroll", upd, {passive: true}); addEventListener("resize", () => { if(box.clientHeight !== H) build(); });
-  build();
+  let held = false, vis = true, tm = 0;
+  const sync = () => held ? pill(b, "play", "Play") : pill(b, "pause", "Pause");
+  const again = () => { clearTimeout(tm); tm = setTimeout(() => { if(!held && vis){ v.currentTime = 0; v.play().catch(() => {}); } }, 3000); };
+  v.addEventListener("ended", again);
+  b.addEventListener("click", () => { held = !held; clearTimeout(tm); if(held) v.pause(); else { if(v.ended) v.currentTime = 0; v.play().catch(() => {}); } sync(); });
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if(vis && !held && (v.ended || v.paused)) again(); }, {threshold: .3}).observe(v);
+  v.play().catch(() => {}); sync();
 })();
 
 /* Desktop / Phone toggles (phones default to Phone; a step can lead with Phone everywhere) */
@@ -90,16 +67,23 @@ document.querySelectorAll(".ev-sw, .ev-gal").forEach(f => {
     let l = STEPS[0][1]; STEPS.forEach(([t0, x]) => { if(t >= t0) l = x; }); if(lab.textContent !== l) lab.textContent = l; };
   let t = 0, last = 0, on = false, raf = 0;
   const sync = () => pill(bp, on ? "pause" : "play", on ? "Pause" : "Play");
-  const loop = now => { if(!on) return; t = Math.min(END, t + (now - last) / 1000); last = now; draw(t); if(t >= END){ on = false; sync(); return; } raf = requestAnimationFrame(loop); };
+  let rt = 0, vis = false;
+  const loop = now => { if(!on) return; t = Math.min(END, t + (now - last) / 1000); last = now; draw(t); if(t >= END){ rt = setTimeout(() => { if(on && vis){ t = 0; draw(0); last = performance.now(); raf = requestAnimationFrame(loop); } }, 3000); return; } raf = requestAnimationFrame(loop); }; /* loops with a 3 s hold on the hero (Aja, Dec 7) */
   const play = () => { if(t >= END) t = 0; on = true; last = performance.now(); sync(); raf = requestAnimationFrame(loop); };
-  const pause = () => { on = false; cancelAnimationFrame(raf); sync(); };
+  const pause = () => { on = false; clearTimeout(rt); cancelAnimationFrame(raf); sync(); };
   bp.addEventListener("click", () => on ? pause() : play());
   br.addEventListener("click", () => { pause(); t = 0; draw(0); play(); });
-  new IntersectionObserver(es => { if(!es[0].isIntersecting && on) pause(); }, {threshold: 0}).observe(S);
+  let held = false; bp.addEventListener("click", () => { held = !on; });
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if(!vis && on) pause(); else if(vis && !on && !held && t > 0){ t = 0; draw(0); play(); } }, {threshold: 0}).observe(S);
   draw(0); sync(); seen(S, play, .4);
 })();
 
-/* III. one copper arch outline traced over the four frames as the row enters */
+/* III. the estate's own arches traced over the photo */
+(() => { const A = document.querySelector("[data-asrc]"); if(!A) return; const P = A.querySelector("path"); /* the INK script has set its real dash length */
+  if(rm){ P.style.strokeDashoffset = 0; return; }
+  seen(A, () => { P.style.transition = "stroke-dashoffset 2.6s cubic-bezier(.45,0,.2,1) .3s"; requestAnimationFrame(() => P.style.strokeDashoffset = 0); }, .5); })();
+
+/* III. one arch outline traced over the four frames as the row enters */
 (() => {
   const A = document.querySelector("[data-arch]"); if(!A) return;
   const svg = A.querySelector(".ev-archl"), path = svg.querySelector("path"), imgs = [...A.querySelectorAll("li img")];
