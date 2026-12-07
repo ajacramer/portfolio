@@ -28,6 +28,7 @@ window.BTT = [
     credit: "Original visual identity: Sophia Jang, VFTCB",
     /* Eventsforce services page showcase (web-design/eventsforce/). words: Aja's services brief */
     svc: {
+      poster: "images/btt/after-fold-1440.webp", /* hero-elevate.webp is the reel's blank first frame */
       words: ["Elegant.", "Editorial.", "Empowering."],
       palette: ["#D61969", "#6E8280", "#B9CAC6", "#F8F3EC", "#C67D58"],
       phoneReel: "images/btt/after-home-scroll-390.mp4",

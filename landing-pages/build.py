@@ -301,7 +301,7 @@ def build(p):
     helps = ["Website design", "Redesign", "Landing page or microsite", "Graphics for email or social", "Presentation", "Something else"]
     pre = "Presentation" if p["slug"] == "presentations" else "Website design"
     rep["HELP_CHIPS"] = "\n".join('          <label><input type="checkbox" name="help" value="%s"%s><span>%s</span></label>' % (h, " checked" if h == pre else "", h) for h in helps)
-    rep["MORE_LINKS"] = "\n".join('      <li><a href="/web-design/%s/">%s</a></li>' % (o["slug"], o["nav_label"]) for o in PAGES if o["slug"] != p["slug"])
+    rep["MORE_LINKS"] = "\n".join('      <li><a href="/web-design/%s/">%s</a></li>' % (o["slug"], o["nav_label"]) for o in ALL if o["slug"] != p["slug"])
     rep["SITE_NAV"] = site_nav()
     rep["SITE_FOOT"] = site_footer()
     rep["FSVC_CSS"] = FOOTER_SVC_CSS.replace("footer ", "footer.site-foot ")
@@ -316,8 +316,19 @@ def build(p):
     return s
 
 
+# Service pages built elsewhere (btt-build/efsvc for Eventsforce): listed on the hub, in every footer and in "Looking for something else?"
+CUSTOM = [
+    dict(slug="eventsforce", nav_label="Eventsforce Website Design",
+         meta="Custom Eventsforce website design for events, conferences and organizations. Brand-driven layouts, cohesive registration styling and responsive design, starting at $495.",
+         hub_bg='url("/images/btt/after-fold-1440.webp")'),
+]
+ALL = CUSTOM + PAGES
+
 INTRO = "I design websites, interactive presentations and digital graphics for businesses that want something more thoughtful, useful and unmistakably their own."
 GROUPS = [
+    ("Event websites",
+     "Your event's brand on every page of its Eventsforce website, from the homepage to checkout.",  # Claude draft
+     ["eventsforce"]),
     ("Websites for local businesses",
      "Responsive websites, redesigns and landing pages created around what your customers actually need to do.",
      ["restaurants", "breweries-wineries-distilleries", "retail", "attractions-events", "contractors-home-services"]),
@@ -337,7 +348,7 @@ def site_nav(prefix="/"):
 
 
 def footer_services():
-    links = "".join('<a href="/web-design/%s/">%s</a>' % (p["slug"], p["nav_label"]) for p in PAGES)
+    links = "".join('<a href="/web-design/%s/">%s</a>' % (p["slug"], p["nav_label"]) for p in ALL)
     return '<nav class="fsvc" aria-label="Services"><a class="fsvc-h" href="/services/">Services</a>%s</nav>' % links
 
 
@@ -484,9 +495,11 @@ SERVICES = """<!DOCTYPE html>
 
 
 def build_services():
-    by = {p["slug"]: p for p in PAGES}
+    by = {p["slug"]: p for p in ALL}
 
     def bg(p):
+        if p.get("hub_bg"):
+            return ' style="--bg:%s"' % p["hub_bg"].replace('"', "'")
         u = img_url(p.get("photos", {}).get("hub") or p.get("photos", {}).get("hero"))
         return ' style="--bg:%s"' % u.replace('"', "'") if u else ""
     out = []
@@ -502,7 +515,7 @@ def build_services():
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": "Services", "url": "https://aja-design.com/services/",
          "about": {"@id": "https://aja-design.com/#business"},
-         "hasPart": [{"@type": "WebPage", "name": strip_tags(p["nav_label"]), "url": "https://aja-design.com/web-design/%s/" % p["slug"]} for p in PAGES]},
+         "hasPart": [{"@type": "WebPage", "name": strip_tags(p["nav_label"]), "url": "https://aja-design.com/web-design/%s/" % p["slug"]} for p in ALL]},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aja-design.com/"},
             {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://aja-design.com/services/"}]}]}
@@ -529,7 +542,10 @@ if __name__ == "__main__":
                     Image.open(src).save(os.path.join(imgdir, os.path.basename(src).replace(".jpg", ".webp")), "WEBP", quality=74, method=6)
         # keep the footer services list on the hand-built pages (home, case studies) in sync
         import glob
-        for f in glob.glob(os.path.join(site, "*.html")):
+        # (also the shared shell footer for btt-build pages, and the pages it built in sub-folders)
+        for f in glob.glob(os.path.join(site, "*.html")) + [os.path.join(HERE, "..", "btt-build", "shell", "footer.html"), os.path.join(site, "web-design", "eventsforce", "index.html")]:
+            if not os.path.exists(f):
+                continue
             s = open(f, encoding="utf-8").read()
             s2 = re.sub(r'<nav class="fsvc".*?</nav>', lambda m: footer_services(), s, flags=re.S)
             if s2 != s:

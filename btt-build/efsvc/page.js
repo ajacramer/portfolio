@@ -19,7 +19,7 @@ const money = n => "$" + n.toLocaleString("en-US");
         <a class="ef-link" href="${u(e.href)}">See the case study <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="ef-rm">
-        <div class="ef-rdk"><video class="reel" muted loop playsinline preload="none" poster="${u(e.poster)}" width="1280" height="800" aria-label="${esc(e.reelAlt)}"><source src="${u(e.reel)}" type="video/mp4"></video></div>
+        <div class="ef-rdk"><video class="reel" muted loop playsinline preload="none" poster="${u(e.svc.poster || e.poster)}" width="1280" height="800" aria-label="${esc(e.reelAlt)}"><source src="${u(e.reel)}${e.svc.poster ? "#t=0.9" : ""}" type="video/mp4"></video></div>
         <div class="ef-rph"><video class="reel" muted loop playsinline preload="none" poster="${u(e.svc.phonePoster)}" width="780" height="1688" aria-label="${esc(e.svc.phoneAlt)}"><source src="${u(e.svc.phoneReel)}" type="video/mp4"></video></div>
       </div>
     </article>`).join("");

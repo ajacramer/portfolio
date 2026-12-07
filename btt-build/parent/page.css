@@ -315,6 +315,9 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
 @media (min-width:768px){.bt-hfoot .bt-disc{max-width:calc((100% - 11*24px)/12*6 + 5*24px)}}
 /* In this collection (same cards as the project pages) */
 .bt-coll{padding-bottom:0}
+/* the way to the services page (Aja's services brief, Dec 7) */
+.bt-svc{margin-top:clamp(2.6rem,5vw,3.6rem);padding-top:1.6rem;border-top:1px solid rgba(80,140,155,.35);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem}
+.bt-svc p{margin:0;font:700 clamp(1.3rem,2.2vw,1.8rem)/1.2 var(--head);letter-spacing:-.01em;max-width:30ch;text-wrap:balance}
 .bt-eb{font:700 .8rem/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-text);margin:0 0 1.1rem}
 .btt-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));grid-auto-rows:1fr;gap:24px}
 .btt-list li{display:flex}
