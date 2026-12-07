@@ -126,7 +126,7 @@ document.querySelectorAll("[data-wipe]").forEach((w, i) => {
 /* VII. the gallery: one Desktop/Phone switch; a tile opens the full page in a viewer, with Play the scroll */
 (() => {
   const G = document.querySelector("[data-gal]"), D = document.querySelector(".ev-dlg"); if(!G || !D) return;
-  const PG = [["home", "Home", [1500, 1500, 1500, 752], [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1410]], ["keynote", "About the Keynote", [1500, 785], [1500, 1500, 1500, 1035]], ["panelists", "Meet Our Panelists", [1500, 1500, 1500, 172], [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 218]], ["agenda", "Agenda", [1500, 1024], [1500, 1500, 1500, 1023]], ["sponsorship", "Sponsorship", [1500, 382], [1500, 1500, 1500, 315]], ["membership", "Membership", [1500, 1036], [1500, 1500, 1500, 1023]]];
+  const PG = [["home", "Home", [1500, 1500, 1500, 753], [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1406]], ["keynote", "About the Keynote", [1500, 786], [1500, 1500, 1500, 1037]], ["panelists", "Meet Our Panelists", [1500, 1500, 1500, 172], [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 220]], ["agenda", "Agenda", [1500, 1025], [1500, 1500, 1500, 1025]], ["sponsorship", "Sponsorship", [1500, 383], [1500, 1500, 1500, 317]], ["membership", "Membership", [1500, 1037], [1500, 1500, 1500, 1025]]];
   const tiles = [...G.querySelectorAll(".ev-tile")], body = D.querySelector(".ev-dlgb"), ttl = D.querySelector("#ev-dlgt"), cnt = D.querySelector(".ev-dlgn"), play = D.querySelector("[data-dplay]");
   let k = 0, from = null;
   const ph = () => G.dataset.dp === "p";

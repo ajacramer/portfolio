@@ -850,7 +850,10 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
           <div class="bt-vf"><video class="reel" muted loop playsinline preload="none" poster="images/elevate/scroll-sponsorship-1440.webp" width="1280" height="800" aria-label="The sponsorship page scrolling: the staircase bars rise into position one after another"><source src="images/elevate/scroll-sponsorship-1440.mp4" type="video/mp4"></video><button class="bt-pp" type="button" aria-label="Pause the video"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button></div>
           <figcaption><span class="ev-lb">Redesign, test copy</span><span class="ev-lbx">The sponsorship staircase</span><!-- Claude draft --></figcaption>
         </figure>
-        <!-- VINE-SLOT: a new recording of the page animations goes here (Aja, Dec 7: the vine and sprig clip did not show what it said) -->
+        <figure class="ev-fig rise" style="--c:2/12">
+          <div class="bt-vf"><video class="reel" muted loop playsinline preload="none" poster="images/elevate/agenda-timeline-1440.webp" width="1280" height="800" aria-label="The agenda page scrolling: the schedule timeline draws itself down the page as each session comes into view"><source src="images/elevate/agenda-timeline-1440.mp4" type="video/mp4"></video><button class="bt-pp" type="button" aria-label="Pause the video"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button></div>
+          <figcaption><span class="ev-lb">Redesign, test copy</span><span class="ev-lbx">The agenda timeline drawing itself</span><!-- Claude draft --></figcaption>
+        </figure>
       </div>
 
     </div>
@@ -1016,8 +1019,8 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
         </div>
         <ul class="ev-tiles ev-sw">
           <li><button class="ev-tile" type="button" data-pg="0" aria-label="Open the Home page, full length">
-            <img data-v="d" src="images/elevate/g-home-1440-first.webp" width="1200" height="750" loading="lazy" decoding="async" alt=""><!-- HOME-REEL: swap for scroll-home-1440.mp4 once re-recorded with the contact card blurred -->
-            <img data-v="p" src="images/elevate/g-home-390-first.webp" width="600" height="1298" loading="lazy" decoding="async" alt="">
+            <video class="reel" data-v="d" muted loop playsinline preload="none" poster="images/elevate/g-home-1440-first.webp" width="1280" height="800" aria-hidden="true"><source src="images/elevate/scroll-home-1440.mp4" type="video/mp4"></video><!-- Megan Tomlinson's contact card blurred in the recording -->
+            <video class="reel" data-v="p" muted loop playsinline preload="none" poster="images/elevate/g-home-390-first.webp" width="780" height="1688" aria-hidden="true"><source src="images/elevate/scroll-home-390.mp4" type="video/mp4"></video>
             <svg class="ev-tarch" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 20 V12 A48 10 0 0 1 98 12 V20"/></svg>
           </button><p class="ev-gname">Home</p><p class="ev-gcap">Sweeping schedule arc &rarr; vertical timeline</p></li>
           <li><button class="ev-tile" type="button" data-pg="1" aria-label="Open the About the Keynote page, full length">
@@ -1262,7 +1265,7 @@ document.querySelectorAll("[data-wipe]").forEach((w, i) => {
 /* VII. the gallery: one Desktop/Phone switch; a tile opens the full page in a viewer, with Play the scroll */
 (() => {
   const G = document.querySelector("[data-gal]"), D = document.querySelector(".ev-dlg"); if(!G || !D) return;
-  const PG = [["home", "Home", [1500, 1500, 1500, 752], [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1410]], ["keynote", "About the Keynote", [1500, 785], [1500, 1500, 1500, 1035]], ["panelists", "Meet Our Panelists", [1500, 1500, 1500, 172], [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 218]], ["agenda", "Agenda", [1500, 1024], [1500, 1500, 1500, 1023]], ["sponsorship", "Sponsorship", [1500, 382], [1500, 1500, 1500, 315]], ["membership", "Membership", [1500, 1036], [1500, 1500, 1500, 1023]]];
+  const PG = [["home", "Home", [1500, 1500, 1500, 753], [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1406]], ["keynote", "About the Keynote", [1500, 786], [1500, 1500, 1500, 1037]], ["panelists", "Meet Our Panelists", [1500, 1500, 1500, 172], [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 220]], ["agenda", "Agenda", [1500, 1025], [1500, 1500, 1500, 1025]], ["sponsorship", "Sponsorship", [1500, 383], [1500, 1500, 1500, 317]], ["membership", "Membership", [1500, 1037], [1500, 1500, 1500, 1025]]];
   const tiles = [...G.querySelectorAll(".ev-tile")], body = D.querySelector(".ev-dlgb"), ttl = D.querySelector("#ev-dlgt"), cnt = D.querySelector(".ev-dlgn"), play = D.querySelector("[data-dplay]");
   let k = 0, from = null;
   const ph = () => G.dataset.dp === "p";
