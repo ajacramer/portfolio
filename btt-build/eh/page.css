@@ -386,9 +386,12 @@ html.dlg-open{overflow:hidden}
 .btt-list{grid-auto-rows:1fr}
 .btt-list li{display:flex}
 .btt-list li>a{flex:1}
-.btt-list a{color:var(--paper);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
-.btt-list a:hover{box-shadow:inset 0 0 0 2px var(--sun)}
-.btt-list a[aria-current=page]{box-shadow:inset 0 0 0 2px var(--teal)}
+.btt-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+.btt-list a{grid-template-columns:minmax(0,1fr);align-items:start;align-content:start;gap:1.25rem;padding:0;overflow:hidden;color:var(--paper);background:var(--card);box-shadow:none;outline:1.5px solid var(--line);outline-offset:-1.5px}
+.btt-list a:hover{box-shadow:none;outline:2px solid var(--sun);outline-offset:-2px}
+.btt-list a[aria-current=page]{box-shadow:none;outline:2px solid var(--teal);outline-offset:-2px}
+.btt-list img{border-radius:0}
+.btt-meta{padding:0 1.25rem 1.4rem}
 .btt-nm{color:var(--paper)}
 .eh-tabs b{font:800 2.2rem/1 var(--head);letter-spacing:-.02em;color:rgba(231,227,241,.5)}
 .eh-dlgh p{font:800 1.6rem/1 var(--head);text-transform:none;letter-spacing:-.02em}
@@ -400,3 +403,8 @@ html.dlg-open{overflow:hidden}
 .eh-apps .eh-pr img[data-v=d]{max-width:none;margin:0}
 /* phones: the hex codes (Michroma, 12px) need more room than a quarter column, so the swatches pair up on two columns */
 @media (max-width:560px){.eh-sws{grid-template-columns:repeat(2,minmax(0,1fr))}.eh-sws i{aspect-ratio:16/9}}
+/* Dec 7: brief and scope under the lede (as on Elevate) */
+.eh-bs{margin:1.6rem 0 0;display:grid;gap:0;max-width:62ch}
+.eh-bs>div{border-top:1px solid var(--line);padding:.7rem 0}
+.eh-bs dt{font:700 .72rem/1.3 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-text)}
+.eh-bs dd{margin:.3rem 0 0;font:600 1.02rem/1.35 var(--head);color:var(--paper)}

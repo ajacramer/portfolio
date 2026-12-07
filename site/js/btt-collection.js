@@ -115,7 +115,7 @@ window.BTT = [
     const cur = el.dataset.current;
     el.innerHTML = `<ul class="btt-list">${L.map(e => `
       <li class="zone-${e.slug}"><a href="${e.href}"${e.slug === cur ? ' aria-current="page"' : ""}>
-        <img loading="lazy" decoding="async" src="${e.posterSm}" width="640" height="400" alt="">
+        <img loading="lazy" decoding="async" src="${e.poster}" srcset="${e.posterSm} 640w, ${e.poster} 1280w" sizes="(max-width:767px) 100vw, 40vw" width="1280" height="800" alt="">
         <span class="btt-meta">${nm(e)}<span class="btt-d">${esc(e.navDesc || e.desc)}</span><span class="btt-st">${esc(e.type)} / ${esc(e.status)}${e.slug === cur ? " / You're here" /* Claude draft */ : ""}</span></span>
       </a></li>`).join("")}</ul>`;
     near(el, () => L.forEach(font));

@@ -78,25 +78,34 @@ document.querySelectorAll(".ev-sw, .ev-gal").forEach(f => {
   draw(0); sync(); seen(S, play, .4);
 })();
 
-/* III. the estate's own arches traced over the photo */
-(() => { const A = document.querySelector("[data-asrc]"); if(!A) return; const P = A.querySelector("path"); /* the INK script has set its real dash length */
-  if(rm){ P.style.strokeDashoffset = 0; return; }
-  seen(A, () => { P.style.transition = "stroke-dashoffset 2.6s cubic-bezier(.45,0,.2,1) .3s"; requestAnimationFrame(() => P.style.strokeDashoffset = 0); }, .5); })();
+/* III. the estate's own arches traced over the photo, one at a time, on a loop while in view (Aja, Dec 7) */
+(() => { const A = document.querySelector("[data-asrc]"); if(!A || rm) return;
+  new IntersectionObserver(es => { const v = es[0].isIntersecting; if(v) A.classList.add("in"); A.classList.toggle("off", !v); }, {threshold: .4}).observe(A); })();
 
 /* III. one arch outline traced over the four frames as the row enters */
 (() => {
   const A = document.querySelector("[data-arch]"); if(!A) return;
-  const svg = A.querySelector(".ev-archl"), path = svg.querySelector("path"), imgs = [...A.querySelectorAll("li img")];
+  const svg = A.querySelector(".ev-archl"), imgs = [...A.querySelectorAll("li img")];
+  svg.innerHTML = imgs.map((_, i) => `<path style="--i:${i}"/>`).join(""); const paths = [...svg.querySelectorAll("path")]; /* one outline per frame (Aja, Dec 7) */
   let drawn = false;
   const build = () => {
     if(phone.matches) return; const R = A.getBoundingClientRect(), o = 9; let d = "";
+    svg.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`);
     imgs.forEach((im, i) => { const r = im.getBoundingClientRect(), x0 = r.left - R.left - o, x1 = r.right - R.left + o, bot = r.bottom - R.top, rad = (x1 - x0) / 2, top = r.top - R.top - o + rad;
-      d += (i ? ` L${x0} ${bot}` : `M${x0} ${bot}`) + ` L${x0} ${top} A${rad} ${rad} 0 0 1 ${x1} ${top} L${x1} ${bot}`; });
-    svg.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`); path.setAttribute("d", d);
-    const len = path.getTotalLength(); path.style.strokeDasharray = len; if(!drawn && !rm) path.style.strokeDashoffset = len; else path.style.strokeDashoffset = 0;
+      const pth = paths[i]; pth.setAttribute("d", `M${x0} ${bot} L${x0} ${top} A${rad} ${rad} 0 0 1 ${x1} ${top} L${x1} ${bot}`);
+      const len = pth.getTotalLength(); pth.style.strokeDasharray = len; pth.style.strokeDashoffset = drawn || rm ? 0 : len; });
   };
   build(); addEventListener("resize", build); imgs.forEach(im => im.complete || im.addEventListener("load", build));
-  seen(A, () => { build(); drawn = true; if(rm) return; path.style.transition = "stroke-dashoffset 1.2s cubic-bezier(.45,0,.2,1)"; requestAnimationFrame(() => path.style.strokeDashoffset = 0); }, .35);
+  seen(A, () => { build(); drawn = true; if(rm) return; requestAnimationFrame(() => paths.forEach(p => p.style.strokeDashoffset = 0)); }, .35);
+})();
+
+/* III. the honors notes write one after another: each waits for the ones before it (Aja, Dec 7) */
+(() => { const H = document.querySelector("[data-hon]"); if(!H || rm) return;
+  const notes = [...H.querySelectorAll(".hand")];
+  const set = () => { let o = 0; notes.forEach(n => { if(phone.matches){ n.style.setProperty("--o", "0ms"); return; } /* phones show one note at a time in the strip */ n.style.setProperty("--o", o + "ms"); const k = +getComputedStyle(n).getPropertyValue("--n") || 30, d = +getComputedStyle(n).getPropertyValue("--d") || 30; o += k * d + 350; }); };
+  setTimeout(set, 0); set();
+  /* the three start together once the row is in view, so the delays run in order */
+  new IntersectionObserver(es => { if(es[0].isIntersecting){ set(); notes.forEach(n => { if(n.classList.contains("go")) return; n.classList.add("go"); }); } }, {threshold: .45}).observe(H.querySelector("ul"));
 })();
 
 /* play/pause on single reels (the REEL script plays them in view; a click here holds the user's choice) */
@@ -108,11 +117,28 @@ document.querySelectorAll(".bt-vf > .bt-pp").forEach(b => {
   sync();
 });
 
-/* VI. wipes: a real range input; the first one eases once to hint at dragging */
-document.querySelectorAll("[data-wipe]").forEach((w, i) => {
-  const r = w.querySelector(".bt-wr"), set = v => w.style.setProperty("--p", v + "%");
-  r.addEventListener("input", () => { w.classList.remove("ease"); set(r.value); });
-  if(!rm && i === 0) seen(w, () => { w.classList.add("ease"); requestAnimationFrame(() => { set(20); r.value = 20; }); setTimeout(() => w.classList.remove("ease"), 1300); }, .5);
+/* V. wipes: a real range input. While in view they drift between before and after on their own; hovering, focusing or dragging
+   hands them to the visitor, and the drift picks up again from where they left it a moment after they let go (Aja, Dec 7) */
+document.querySelectorAll("[data-wipe]").forEach(w => {
+  const r = w.querySelector(".bt-wr"); let v = +r.value;
+  const set = x => { v = x; w.style.setProperty("--p", x.toFixed(2) + "%"); r.value = Math.round(x); };
+  r.addEventListener("input", () => { set(+r.value); hold(); later(2600); });
+  if(rm) return;
+  /* one 10 s cycle: centre, show most of the original, show most of the redesign, back to centre */
+  const K = [[0, 50], [1.6, 22], [3.6, 22], [5.6, 78], [7.8, 78], [9.4, 50], [10, 50]], ss = x => x * x * (3 - 2 * x);
+  const track = t => { t %= 10; for(let i = 1; i < K.length; i++) if(t <= K[i][0]){ const [t0, a] = K[i - 1], [t1, b] = K[i]; return a + (b - a) * ss((t - t0) / (t1 - t0)); } return 50; };
+  let vis = false, held = false, raf = 0, acc = 0, prev = 0, from = 50, blend = 1, tm = 0;
+  const frame = now => { raf = 0; if(!vis || held) return; const dt = prev ? Math.min(.1, (now - prev) / 1000) : 0; prev = now; acc += dt; blend = Math.min(1, blend + dt / 1.2);
+    set(from + (track(acc) - from) * ss(blend)); raf = requestAnimationFrame(frame); };
+  const go = () => { if(!raf && vis && !held){ prev = 0; raf = requestAnimationFrame(frame); } };
+  const hold = () => { held = true; clearTimeout(tm); };
+  const later = ms => { clearTimeout(tm); tm = setTimeout(() => { held = false; from = v; blend = 0; go(); }, ms); };
+  w.addEventListener("pointerenter", e => { if(e.pointerType === "mouse") hold(); });
+  w.addEventListener("pointerleave", e => { if(e.pointerType === "mouse") later(1200); });
+  w.addEventListener("pointerdown", hold);
+  r.addEventListener("focus", () => { if(r.matches(":focus-visible")) hold(); });
+  r.addEventListener("blur", () => later(1200));
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; vis ? go() : 0; }, {threshold: .35}).observe(w);
 });
 
 /* VI. registration steps as tabs (arrow keys move between them) */
