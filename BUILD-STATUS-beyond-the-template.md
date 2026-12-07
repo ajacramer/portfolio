@@ -87,6 +87,8 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 
 ## Log (newest first)
 
+- **Dec 7, Design Field Guide review (all three pages, 1440/1024/768/390/320).** No sideways scroll; every fitted heading lands on its grid lines at every width; no em dashes or pure black. Fixed: parent Before/After toggle (pressed state) was linen on lilac at 2.07:1, now ink on lilac; EH palette hex codes were 9.9px, now 12px, with the swatches on two columns on phones so the codes fit. Open for Aja: see the review notes in chat (centered statement on the parent not fitted; small uppercase labels at 11.5 to 13px site-wide).
+
 - Dec 7 (recordings, after Aja signed in): `capture/smooth_reel.py` records reels frame by frame (exact scroll per frame, CSS animation clock slowed to match, 30 fps; phones at 2x). New: Elevate panelists reel through both panels; Elevate home reels with only Megan Tomlinson's card blurred; agenda timeline reel in the motion row (was VINE-SLOT; caption Claude draft); smooth reels for every Elevate and Endless Horizon gallery page (EH tiles are now reels too). Full pages for both galleries are stitched from viewport shots (`capture/ev_stills_embeds.py`, `capture/eh_stills_embeds.py`; cut by each page's `prep_gallery.py`), so the map and YouTube embeds show and the 16k repeat is gone. EH FAQ: colleagues' emails blurred in the page (Aja's stays); its Play the scroll is now on.
   - Privacy: the Dec 6 Elevate home reels showed Megan's email and phone. With Aja's yes, they were removed from every branch commit (filter-branch over main..branch) and the branch force-pushed; main never had them. Old Netlify deploy previews and GitHub's cached commit views may still show them until removed (Aja's side).
 
