@@ -81,6 +81,7 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 
 ## Next steps (in order)
 
+0. **Reminder for Aja (Dec 7): sign in to EventsForce at your Mac** (the sign-in window from `capture/signin.py`), open the Elevate test copy (event 9), then tell Claude. Claude then re-records the "A little unexpected delight" reel on the collection page (desktop and phone) to start before the schedule arc draws and end after the vines and all four experience icons are in, using `capture/smooth_reel.py`.
 1. Aja reviews the draft PR (#17) on the Netlify deploy preview, including the "Decisions made while building" list above.
 2. Make her changes; rebuild with `btt-build/assemble.py`, re-run the checks in the log entry below.
 3. Merge only when Aja says so (she merges).
