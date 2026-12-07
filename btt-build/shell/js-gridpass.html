@@ -56,7 +56,7 @@ function fit(h){
         if(!pick||lo>pick.lo*1.03)pick={ls,sz,lo};}
       lines.push(...pick.ls);sizes.push(...pick.sz);});
     var bestHard={lines,sizes};}
-  const S=starts.length;let best=bestHard||null;
+  const S=starts.length;let best=bestHard||null;const tries=[];
   if(!best)for(let k=Math.min(ml||1,S);k<=Math.min(4,S);k++){
     /* balanced split into k lines over break points: minimise the largest line width */
     const memo=new Map();
@@ -68,10 +68,14 @@ function fit(h){
     const g=go(0,k);
     const idx=[0,...g.cuts.map(j=>starts[j])],lines=idx.map((a,q)=>[a,(q+1<idx.length?idx[q+1]:n)-1]);
     const sizes=lines.map(([a,b])=>100*W/lineW(a,b));
-    const lo=Math.min(...sizes);
+    const lo=Math.min(...sizes);tries.push({lines,sizes,lo});
     if(lo>=mn){best={lines,sizes};break;}
     if(!best||lo>best.lo*1.03)best={lines,sizes,lo}; /* same fallback as above */
   }
+  /* phones: a short word (up to 5 letters) alone on a line that isn't the last reads as a stray giant word.
+     Take the next fewer lines without one, if it stays at 28px or more */
+  if(W<600&&!bestHard){const lone=t=>t.lines.some(([a,b],q)=>a===b&&q<t.lines.length-1&&ws[a].textContent.trim().length<=5);
+    if(lone(best)){const alt=tries.filter(t=>t.lines.length<best.lines.length&&t.lo>=28&&!lone(t)).pop();if(alt)best=alt;}}
   /* on phones a short word alone on a line would blow up to the max size: hold every line to 1.8x the smallest one */
   const lo0=Math.min(...best.sizes),cap=W<600?Math.min(mx,lo0*1.8):mx;
   best.lines.forEach(([a,b],q)=>{const fs=Math.min(cap,best.sizes[q]);for(let i=a;i<=b;i++)ws[i].style.fontSize=fs.toFixed(2)+"px";
