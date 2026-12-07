@@ -42,10 +42,10 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 - [x] Branch created from PR 3, rebased on main
 - [x] Parent page `beyond-the-template.html`: first build done (commit 665f701), checked at 1440 and 390, zones verified on real scroll. Still to check: 1024, 768, 320, reduced motion, keyboard.
 - [x] Elevate Together `elevate-together.html`: first build done (see log), checked at 1440 and 390 plus reduced motion; viewer, tabs, toggles tested by script. Still to check: 1024, 768, 320, keyboard by hand.
-- [ ] Endless Horizon `endless-horizon.html` rebuilt
+- [x] Endless Horizon `endless-horizon.html` rebuilt (55cdcea): all eight movements in `btt-build/eh/`, assets made by `btt-build/eh/prep_assets.py`; checked at 1440 and 390; every control tested by script (motion, reduced motion, 390). Still to check: 1024, 768, 320, keyboard by hand.
 - [ ] Home card (second in the deck), `PROJECTS` array, next-project loop (Dashboard → BtT → Membership Journey → FFH → LCG → BB → Dashboard), sitemap, share images
 - [ ] `CLAUDE.md`: Sophia exception, next-project order line
-- [ ] Remove PR 3 leftovers from `endless-horizon.html` (unused scripts, CSS, unused images off the page only)
+- [x] PR 3 leftovers off `endless-horizon.html` (the page is rebuilt from the shell; old `loop-*`, `reel*`, `home-hero*`, `spons`, `card-phone`, `faq-card-*` files stay in `site/images/eh/` because the brief says off the page only, and the home card still uses `reel`, `card-phone`, `faq-card`)
 - [ ] Field-guide check at 1440, 1024, 768, 390, 320; reduced motion; keyboard; no sideways scroll
 - [ ] Push, draft PR open, Aja reviews
 
@@ -66,13 +66,25 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
   - Arch outline: one continuous copper line traced over all four frames (arch tops joined along the bottom edge).
   - Claude-draft wording on the page is marked `<!-- Claude draft -->` in `btt-build/elevate/main.html`: movement eyebrows (II / The source ...), figure sub-captions, decomposition step labels, detail-crop captions, "As built" / "With the grid", grid note, timing captions for Rounds 17 and 22, gallery hint, menu caption, testing line, registration disclaimer.
 
+- **Endless Horizon page:**
+  - The fitted-type demo measures League Gothic live with canvas and reads `font-size: 44.014cqi` at 8 columns, matching the event CSS exactly. The value is the same for every span because the container is the span; the second line of the readout gives the column count and pixel width.
+  - "Default size" is 5rem (80 px), so HORIZON runs past 2 columns and falls short of 4, 6 and 8.
+  - Section V's Desktop/Phone toggle uses three new phone crops cut from the 390 captures (FAQ 01 block, Platinum price, band numbers); none show colleagues' emails.
+  - The registration reel is trimmed by its first 1.7 s (blank page loading).
+  - The FAQ has no "Play the scroll" in the gallery (its recording shows colleagues' emails).
+  - VII also shows the optional validation still ("Required fields, flagged") as a fourth phone.
+  - VIII: heading and copy on Twilight Violet, the gallery on the sunrise band with the horizon line at its base, then the quiet end (credits, back card, collection, next card) on White Light with Midnight type.
+  - Handwritten notes: the three from the brief (V annual report, VI numbers, VII timer).
+  - Claude-draft wording is marked `<!-- Claude draft -->` in `btt-build/eh/main.html` and `page.js`: movement eyebrows, section-nav names, lockup caption, chip legend and Fitted/Default size labels, demo readout sentences and label, grid caption values line, V application captions, the comma card, the "sky on every step" and "timer" sub-heads and their paragraphs, phone still captions, timer captions, gallery hint, Event / Project type / Scope rows.
+
 ## Next steps (in order)
 
-1. Endless Horizon rebuild (`btt-build/eh/`, from the EH brief).
-2. Wiring: home card, loop, sitemap, share images, CLAUDE.md.
-3. Checks at 1440, 1024, 768, 390, 320; reduced motion; keyboard.
+1. Wiring: home card, loop, sitemap, share images (beyond-the-template, elevate-together), CLAUDE.md.
+2. Checks at 1440, 1024, 768, 390, 320; reduced motion; keyboard.
 
 ## Log (newest first)
+
+- Dec 6: Endless Horizon first build (55cdcea), assets checkpoint before it (7ef0f62).
 
 - Dec 6: Elevate Together first build: all seven movements in `btt-build/elevate/`, assets in `site/images/elevate/` (32 MB, made by `btt-build/elevate/prep_assets.py`). Collection row uses `navDesc` for Endless Horizon.
 
