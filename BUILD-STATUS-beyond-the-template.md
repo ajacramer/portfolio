@@ -89,6 +89,8 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 
 ## Log (newest first)
 
+- **Dec 7, Design Field Guide review #2 (all three pages, 1440/1024/390/320, plus 768).** Every fitted heading lands on its grid lines at every width; no sideways scroll, em dashes, pure black/white or contrast failures (the wipe-label and range-input flags are false positives: labels sit on a navy pill, the range input is invisible). Fixed: Elevate countdown iterations now span exactly columns 5 to 8 and 9 to 12 (were between lines); collection page "When the brand stops / at the banner." at 900 to 1100 px now fits eight columns like the other section headings (stopped 11px off a line at 1024). Still open for Aja: small uppercase labels at 11.5 to 13px site-wide (on hold); the collection page still says "Redesign, test copy" in its labels while the project pages say "After / My redesign".
+
 - **Dec 7, two trims.** Elevate: "Copper vines grow into place…" paragraph removed from the motion copy. Endless Horizon, design language: "They became section markers…" deleted; the bold line now spans columns 1 to 8 (over the first two cards) and the paragraph columns 9 to 12 (over the third card), each filling its span, tops aligned.
 
 - **Dec 7, "The typography became…" wrap.** Non-breaking spaces keep "The photography", "The botanical" and "visual language" together, and the line is a step smaller on desktop (about 29px at 1440, was 32px). No lone last word at 1440/1280/1024/768/390.

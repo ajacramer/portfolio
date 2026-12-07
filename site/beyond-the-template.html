@@ -428,6 +428,8 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
 /* the hero question on one line from 768 px up: sized to the copy column (the line is 23.16 em wide in this face) */
 .bt-hcopy{container-type:inline-size}
 @media (min-width:768px){.bt-hcopy p.bt-tag{font-size:min(4.31cqi,1.875rem);white-space:nowrap}}
+/* field guide review: at tablet widths the challenge heading fits eight columns, like the other section headings */
+@media (min-width:900px) and (max-width:1100px){.sec .bt-ct-head h2{width:calc((100% - 11*24px)/12*8 + 7*24px)}}
 
 </style>
 </head>
