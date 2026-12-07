@@ -27,11 +27,13 @@ const fitInk = el => { const k = ink(el.dataset.ink, el), v = 100 / k.width; el.
   const F = document.querySelector("[data-lk]"); if(!F) return;
   const H = F.querySelector("[data-ink]"), br = F.querySelector("[data-lkr]"), bp = F.querySelector("[data-lkp]");
   F.classList.add("wait");
-  let done = 0, timer = 0;
-  const end = () => { bp.hidden = true; };
-  const play = () => { clearTimeout(timer); F.classList.remove("play", "held"); void F.offsetWidth; F.classList.add("play"); bp.hidden = false; pill(bp, "pause", "Pause"); left = 3200; t0 = performance.now(); timer = setTimeout(end, left); };
-  let left = 3200, t0 = 0;
-  bp.addEventListener("click", () => { if(F.classList.toggle("held")){ clearTimeout(timer); left -= performance.now() - t0; pill(bp, "play", "Play"); } else { t0 = performance.now(); timer = setTimeout(end, left); pill(bp, "pause", "Pause"); } });
+  let done = 0, timer = 0, left = 3200, t0 = 0, vis = true, pend = false;
+  /* Aja (Dec 7): the build replays after a 3 s pause, while it is on screen and not paused */
+  const again = () => { if(vis && !F.classList.contains("held")) play(); else pend = true; };
+  const end = () => { left = 0; timer = setTimeout(again, 3000); };
+  const play = () => { clearTimeout(timer); pend = false; F.classList.remove("play", "held"); void F.offsetWidth; F.classList.add("play"); bp.hidden = false; pill(bp, "pause", "Pause"); left = 3200; t0 = performance.now(); timer = setTimeout(end, left); };
+  bp.addEventListener("click", () => { if(F.classList.toggle("held")){ clearTimeout(timer); left = Math.max(0, left - (performance.now() - t0)); pill(bp, "play", "Play"); } else { pill(bp, "pause", "Pause"); if(left > 0){ t0 = performance.now(); timer = setTimeout(end, left); } else play(); } });
+  new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if(vis && pend && !F.classList.contains("held")) play(); })).observe(F);
   br.addEventListener("click", play);
   const go = () => { if(done++) return; fitInk(H); F.classList.remove("wait"); if(rm) return; play(); };
   Promise.all([whenFont("100px 'League Gothic'", "HORIZON"), whenFont("64px Michroma", "ENDLESS VFTCB")]).then(go);

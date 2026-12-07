@@ -105,10 +105,15 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* the Endless Horizon zone: stepped night grounds rising to a sunrise band. The portfolio's nav, footer, buttons and focus stay its own.
    Contrast (brief): White Light on all three grounds; Golden Glow small text on Midnight and Indigo only; Dawn Rose only on Midnight. */
-.ehz{--mid:#0D1B3D;--ind:#243B73;--vio:#4A4E91;--rose:#D97BA8;--gold:#F5B74F;--amb:#FFD68A;--wl:#FFFFE8;
-  --lg:'League Gothic',Impact,'Arial Narrow',sans-serif;--mi:Michroma,'Arial',sans-serif;
-  --ac:var(--gold);--line:rgba(255,255,232,.18);--paper:#FFFFE8;--muted:#FFFFE8;
-  color:var(--wl);background:var(--mid);position:relative}
+/* Aja (Dec 7): the page wears the portfolio's styling. The event's own fonts and colors (--x-*) appear only inside specimens. */
+.ehz{--x-mid:#0D1B3D;--x-ind:#243B73;--x-gold:#F5B74F;--x-amb:#FFD68A;--x-wl:#FFFFE8;
+  --x-lg:'League Gothic',Impact,'Arial Narrow',sans-serif;--x-mi:Michroma,'Arial',sans-serif;
+  --mid:var(--navy);--ind:var(--navy);--vio:var(--navy);--rose:var(--sun);--gold:var(--sun);--amb:var(--sun);--wl:var(--paper);
+  --lg:var(--head);--mi:var(--head);--teal-text:#62A0AF;--card:rgba(20,19,42,.4);
+  --ac:var(--teal-text);--line:rgba(80,140,155,.45);--paper:#E7E3F1;--muted:#BFC6D6;
+  color:var(--paper);position:relative}
+/* specimens: the opening lockup, the HORIZON demo and the type samples keep the event's fonts and colors */
+.eh-lks,.eh-dstage,.eh-f-lg,.eh-f-mi,.eh-fit,.eh-to,.eh-sws span{--mid:var(--x-mid);--ind:var(--x-ind);--gold:var(--x-gold);--amb:var(--x-amb);--wl:var(--x-wl);--lg:var(--x-lg);--mi:var(--x-mi)}
 .eh-g1{background:var(--mid)}
 .eh-g2{background:var(--ind);position:relative}
 .eh-g3{background:var(--vio);position:relative;--ac:var(--amb)} /* Golden Glow is large-text only on violet; links and labels go Morning Amber */
@@ -117,7 +122,6 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 .ehz a:not(.btn):not(.next):not(.back):not(.eh-backc):not(.btt-list a){color:var(--ac)}
 .ehz .back{color:var(--wl)}
 .ehz .back:hover{color:var(--gold)}
-.readbar{display:none!important}
 .spot{color:var(--gold)}
 /* 12-column grid, 4 on phones; children say their columns with --c */
 .eg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:2rem;align-items:start}
@@ -255,9 +259,9 @@ figcaption{margin-top:.8rem;display:flex;flex-wrap:wrap;align-items:baseline;gap
 .eh-f-lg{font-family:var(--lg);font-weight:400}
 .eh-f-mi{font-family:var(--mi);font-weight:400}
 .eh-f-mo{font-family:Montserrat,var(--body);font-weight:700}
-.eh-close{margin:clamp(3.5rem,7vw,5rem) 0 0;max-width:44rem;font:800 clamp(1.6rem,2.8vw,2.4rem)/1.15 var(--head);letter-spacing:-.02em}
+.eh-close{margin:clamp(3.5rem,7vw,5rem) auto 0;max-width:46rem;text-align:center;font:800 clamp(1.6rem,2.8vw,2.4rem)/1.15 var(--head);letter-spacing:-.02em}
 .eh-close span{display:block;color:var(--gold)}
-.eh-credit{margin:1.2rem 0 0;font-size:.92rem}
+.eh-credit{margin:1.2rem 0 0;text-align:center;font-size:.92rem}
 
 /* ----- III. The fitted-type demonstration ----- */
 .eh-demo{margin-top:clamp(3rem,6vw,4.5rem)}
@@ -300,26 +304,19 @@ figcaption{margin-top:.8rem;display:flex;flex-wrap:wrap;align-items:baseline;gap
 .eh-lang{margin-top:clamp(3rem,6vw,4.5rem);align-items:start}
 .eh-src img{width:100%;border-radius:8px;margin-bottom:12px}
 .eh-apps .eh-dp{margin-bottom:1.2rem}
-.eh-apps ol{list-style:none;margin:0 0 .8rem;padding:0;display:grid;gap:1.6rem}
+.eh-apps ol{list-style:none;margin:0 0 .8rem;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+/* Aja (Dec 7): source beside its explanation, then the three applications side by side in matching frames */
+.eh-lang{row-gap:clamp(2.5rem,5vw,3.5rem)}
+.eh-langc{align-self:center}
+.eh-apps{margin-top:0}
+.eh-apps .eh-mf{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.eh-apps .eh-mf img{width:100%;height:100%;object-fit:contain}
+.eh-lang[data-dp=p] .eh-apps .eh-mf{aspect-ratio:780/840}
 .eh-apps li p{margin:.6rem 0 0;font-size:.95rem;line-height:1.45}
 .eh-apps li b{display:block;font:400 .66rem/1.5 var(--mi);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.15rem}
-.eh-lang[data-dp=p] .eh-apps ol{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px}
 
 /* ----- VI. Refinement: smaller and denser ----- */
-.eh-small{padding:clamp(3rem,7vh,4.5rem) 0}
 .eh-hs{font-size:clamp(2.4rem,4.2vw,3.6rem);line-height:.9}
-.eh-small .eh-copy p{font-size:1rem}
-.eh-ref{margin-top:2rem}
-.eh-ref ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
-.eh-ref li{display:flex;flex-direction:column;gap:.6rem;padding:14px;border-radius:12px;background:rgba(13,27,61,.45);box-shadow:inset 0 0 0 1px var(--line)}
-.eh-ref li .eh-mf{aspect-ratio:16/7;display:flex;align-items:center}
-.eh-ref li .eh-mf img{object-fit:contain;height:100%}
-.eh-prices{flex-direction:column;justify-content:center;padding:.4rem 0}
-.eh-prices img{height:33.3%!important;width:auto!important}
-.eh-ref h3{margin:.4rem 0 0;font:800 1.15rem/1.2 var(--head);color:var(--wl)}
-.eh-ref li p{margin:0;font-size:.95rem;line-height:1.5}
-.eh-ref .hand.eh-n{font-size:1.35rem;margin-top:.5rem}
-.eh-ref>.eh-lb{display:block;margin-top:.9rem}
 
 /* ----- VII. Registration ----- */
 .eh-journey{align-items:end}
@@ -375,13 +372,8 @@ figcaption{margin-top:.8rem;display:flex;flex-wrap:wrap;align-items:baseline;gap
 .btt-meta{display:flex;flex-direction:column;gap:.4rem}
 .btt-nm{font-size:clamp(1.6rem,2.4vw,2.1rem);line-height:1;color:var(--mid);font-weight:400}
 .btt-d{font-size:.95rem;line-height:1.45}
-.btt-st{font:700 .7rem/1.3 var(--head);letter-spacing:.12em;text-transform:uppercase;color:#3A3F7E}
+.btt-st{font:700 .7rem/1.3 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-text)}
 .eh-nextw{padding-top:clamp(4rem,8vw,6rem);padding-bottom:clamp(4rem,8vw,6rem)}
-.eh-nextw .next{box-shadow:inset 0 0 0 2px #3A3F7E;color:var(--mid)}
-.eh-nextw .next small{color:#3A3F7E}
-.eh-nextw .next p{color:var(--mid)}
-.eh-nextw .next:hover{box-shadow:inset 0 0 0 2px var(--ind)}
-.eh-nextw .next:hover h2{color:var(--ind)}
 .eh-quiet :focus-visible{box-shadow:0 0 0 7px var(--wl)}
 /* the gallery viewer */
 .eh-dlg{width:min(1100px,calc(100vw - 32px));height:min(92svh,1100px);max-width:none;max-height:none;padding:0;border:0;border-radius:16px;background:var(--mid);color:var(--wl);flex-direction:column;overflow:hidden;box-shadow:0 40px 100px -30px rgba(0,0,0,.8)}
@@ -413,7 +405,6 @@ html.dlg-open{overflow:hidden}
 }
 @media (max-width:1023px){
   .eg>*{grid-column:1/-1}
-  .eh-ref ul{grid-template-columns:1fr 1fr}
   .eh-timer .hand.eh-n{margin-left:0}
 }
 /* ----- phones ----- */
@@ -439,8 +430,7 @@ html.dlg-open{overflow:hidden}
   .eh-dcols i:nth-child(n+5){display:none}
   .eh-lkpair{grid-template-columns:1fr 1fr;gap:16px}
   .eh-pick{width:100%}
-  .eh-lang[data-dp=p] .eh-apps ol{grid-template-columns:1fr 1fr}
-  .eh-lang[data-dp=p] .eh-apps li:first-child{grid-row:span 2}
+  .eh-apps ol{grid-template-columns:1fr}
   /* swipe strips with visible arrows */
   .eh-strip ul,.eh-gal .eh-tiles{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:.4rem;scrollbar-width:none}
   .eh-strip ul::-webkit-scrollbar,.eh-gal .eh-tiles::-webkit-scrollbar{display:none}
@@ -466,6 +456,50 @@ html.dlg-open{overflow:hidden}
 .eh-pr{display:grid;place-items:center}
 .eh-pr img[data-v=d]{max-width:340px;margin:1.4rem auto}
 .eh-gov.ph .eh-gf{max-width:21rem;margin:0 auto}
+
+/* ----- portfolio styling (Aja, Dec 7) ----- */
+.eh-g1,.eh-g2,.eh-g3{background:none}
+.eh-g1+.eh-g2::before,.eh-g2+.eh-g3::before{display:none}
+.eh-h{font-weight:800;text-transform:none;letter-spacing:-.03em;line-height:.98}
+.eh-h .spot,.eh-g3 .eh-h .spot{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--sun)}
+.eh-hs{line-height:1}
+.eh-eb,.eh-g3 .eh-eb{font:700 .8rem/1.3 var(--head);letter-spacing:.14em;color:var(--teal-text)}
+.eh-num{font:800 clamp(2.4rem,4vw,3.4rem)/1 var(--head);letter-spacing:-.02em;padding-top:0;background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--sun)}
+.eh-lb,.eh-g3 .eh-lb,.ehz figcaption.eh-lb,.ehz .eh-pair figcaption,.eh-galbar .eh-lb{font:700 .75rem/1.3 var(--head);letter-spacing:.12em;color:var(--teal-text)}
+.eh-copy p{color:var(--muted)}
+.eh-copy p.eh-big,.eh-big{color:var(--paper)}
+.eh-card dt,.eh-credits dt,.eh-quiet .eh-credits dt,.eh-apps li b{font:700 .72rem/1.3 var(--head);letter-spacing:.12em;color:var(--teal-text)}
+.eh-mf{background:var(--ink)}
+.eh-dp{background:rgba(231,227,241,.1)}
+.eh-dp button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.eh-sun{background:none}
+.eh-hz{display:none}
+.eh-tile{background:var(--navy-2);color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line)}
+.eh-tile span{font:800 1.15rem/1.1 var(--head);text-transform:none;letter-spacing:-.01em}
+.eh-tile:hover{box-shadow:inset 0 0 0 2px var(--sun)}
+.eh-tile:hover span{color:var(--sun)}
+.eh-quiet{background:none;color:var(--paper);--line:rgba(80,140,155,.45)}
+.eh-quiet .eh-eb{color:var(--teal-text)}
+.eh-quiet :focus-visible{box-shadow:none}
+.eh-backc{background:var(--card);color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:22px}
+.eh-backc small{font:700 .75rem/1.3 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-text)}
+.eh-backc b{font:800 clamp(1.8rem,3vw,2.6rem)/1 var(--head);letter-spacing:-.03em;text-transform:none;color:var(--paper)}
+.eh-backc:hover{box-shadow:inset 0 0 0 2px var(--sun)}
+.btt-list{grid-auto-rows:1fr}
+.btt-list li{display:flex}
+.btt-list li>a{flex:1}
+.btt-list a{color:var(--paper);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btt-list a:hover{box-shadow:inset 0 0 0 2px var(--sun)}
+.btt-list a[aria-current=page]{box-shadow:inset 0 0 0 2px var(--teal)}
+.btt-nm{color:var(--paper)}
+.eh-tabs b{font:800 2.2rem/1 var(--head);letter-spacing:-.02em;color:rgba(231,227,241,.5)}
+.eh-dlgh p{font:800 1.6rem/1 var(--head);text-transform:none;letter-spacing:-.02em}
+.eh-prog{display:none}
+.eh-ebq{color:var(--teal-text)}
+.eh-backc::after{display:none}
+.eh-backc small{padding-top:0}
+.eh-arr{background:var(--sun);color:var(--ink)}
+.eh-apps .eh-pr img[data-v=d]{max-width:none;margin:0}
 
 </style>
 </head>
@@ -521,6 +555,7 @@ html.dlg-open{overflow:hidden}
         <div class="eh-card" style="--c:9/13">
           <dl>
             <div><dt>Event</dt><dd>Endless Horizon, VFTCB's 2026 Annual Luncheon</dd></div><!-- Claude draft (removes the em dash) -->
+            <div><dt>The brief</dt><dd>Carry the Endless Horizon identity from the style guide into a responsive event website, from the first impression through registration, within the platform's limits.</dd></div><!-- Claude draft: brief -->
             <div><dt>My role</dt><dd>Digital Design &amp; Creative Direction</dd></div>
             <div><dt>Original visual identity</dt><dd>Joel Hoffman, Creative Manager, VFTCB</dd></div>
             <div><dt>Completed</dt><dd>2026</dd></div>
@@ -674,21 +709,23 @@ html.dlg-open{overflow:hidden}
       <div class="eg eh-intro">
         <div class="eh-copy rise" style="--c:1/7">
           <p class="eh-big">I wanted each page to serve its own purpose while still feeling unmistakably part of the same website.</p>
-          <p>I developed a consistent layout system built around section labels, structured content and oversized typography. Visual elements from the original event branding, including the large gradient numbers used in the annual report, were reinterpreted throughout the website.</p>
         </div>
         <div class="eh-copy rise" style="--c:8/13">
-          <p>They became section markers on the FAQ page, price treatments on the sponsorship page and visual highlights for the entertainment information.</p>
+          <p>I developed a consistent layout system built around section labels, structured content and oversized typography. Visual elements from the original event branding, including the large gradient numbers used in the annual report, were reinterpreted throughout the website.</p>
         </div>
       </div>
 
       <div class="eg eh-lang eh-dpw" data-dp="d">
-        <figure class="eh-src rise" style="--c:1/6">
+        <figure class="eh-src rise" style="--c:1/7">
           <img src="images/eh/x-ar-301.webp" width="1200" height="873" loading="lazy" decoding="async" alt="An annual report spread: $301 million in hotel room revenue in large rose gradient numbers, with occupancy, revenue per room and daily rate below">
           <img src="images/eh/x-ar-25.webp" width="1200" height="330" loading="lazy" decoding="async" alt="An annual report band: $2.5 billion total visitor economic impact and $1.8 billion in visitor spending, in large rose numbers on gold">
           <figcaption><span class="eh-lb">The source</span><span class="eh-lbx">2026 Annual Report, VFTCB. Designed by AG Marketing from Joel's brand and style guide.</span></figcaption>
           <p class="hand eh-n">We can also pull design inspiration from the annual report that was created in the same style.</p>
         </figure>
-        <div class="eh-apps rise" style="--c:7/13">
+        <div class="eh-copy eh-langc rise" style="--c:8/13">
+          <p class="eh-big">They became section markers on the FAQ page, price treatments on the sponsorship page and visual highlights for the entertainment information.</p>
+        </div>
+        <div class="eh-apps rise">
           <div class="eh-dp" role="group" aria-label="Show the website on"><button type="button" aria-pressed="true" data-to="d">Desktop</button><button type="button" aria-pressed="false" data-to="p">Phone</button></div>
           <ol>
             <li><div class="eh-mf"><img data-v="d" src="images/eh/x-faq-marker.webp" width="1900" height="1220" loading="lazy" decoding="async" alt="The FAQ page: a large gold gradient 01 beside the Event Information questions"><img data-v="p" src="images/eh/x-faq-marker-390.webp" width="780" height="840" loading="lazy" decoding="async" alt="The FAQ page on a phone: the gold 01 above its section label and questions"></div>
@@ -704,42 +741,10 @@ html.dlg-open{overflow:hidden}
     </div>
   </section>
 
-  <!-- VI. Refinement (Deep Indigo Sky): small and dense, the change of pace -->
-  <section class="sec eh-g2 eh-small" id="refinement" data-nav="Refinement" aria-labelledby="eh-s6">
-    <div class="wrap">
-      <div class="eg">
-        <div class="rise" style="--c:1/6">
-          <p class="eh-eb"><b class="eh-num" aria-hidden="true">VI</b><span>Refinement</span></p><!-- Claude draft -->
-          <h2 class="eh-h eh-hs" id="eh-s6">Not every idea makes it <span class="spot">to the finish line.</span></h2>
-        </div>
-        <div class="eh-copy rise" style="--c:7/13">
-          <p>A big part of the design process is knowing when to keep pushing an idea and when to let it go.</p>
-          <p>Sometimes that means simplifying a visual treatment. Sometimes it means rethinking how information is presented. And sometimes it means letting go of something fun to make room for something more useful.</p>
-        </div>
-      </div>
-      <div class="eh-ref eh-strip rise">
-        <ul>
-          <li><div class="eh-mf"><img src="images/eh/x-band-nums.webp" width="1860" height="640" loading="lazy" decoding="async" alt="The finished band numbers: 46, 24 and 16 with space between them and labels underneath"></div>
-            <h3>Rethinking oversized numbers</h3>
-            <p>Large numbers placed too closely together became difficult to distinguish. Additional spacing and labels improved readability without losing their visual impact.</p>
-            <p class="hand eh-n">Maybe the purple text sits under the number and spans the same width as the number.</p></li>
-          <li><div class="eh-mf eh-prices"><img src="images/eh/x-price-1.webp" width="470" height="226" loading="lazy" decoding="async" alt="$10,000"><img src="images/eh/x-price-2.webp" width="470" height="226" loading="lazy" decoding="async" alt="$6,500"><img src="images/eh/x-price-3.webp" width="470" height="226" loading="lazy" decoding="async" alt="$3,500"></div>
-            <h3>The comma and the dollar sign</h3>
-            <p>At display size, League Gothic's comma read as a period, and the gradient clipped the top of the $. The comma switched to Montserrat, and the prices got room to breathe.</p></li><!-- Claude draft -->
-          <li><div class="eh-mf"><img src="images/eh/x-countdown.webp" width="1860" height="380" loading="lazy" decoding="async" alt="The finished countdown on the home page: days, hours, minutes and seconds in gold numbers with small labels"></div>
-            <h3>Simplifying the countdown</h3>
-            <p>A custom flip-clock treatment was fun, but the limited CSS space was better spent elsewhere.</p></li>
-        </ul>
-        <div class="eh-arrs"><button class="eh-arr" type="button" data-dir="-1" aria-label="Previous card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="eh-arr" type="button" data-dir="1" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-        <p class="eh-lb">Redesign, test copy</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- VII. Registration and responsive design (Twilight Violet) -->
+  <!-- VI. Registration and responsive design (Twilight Violet) -->
   <section class="sec eh-g3" id="registration" data-nav="Registration" aria-labelledby="eh-s7">
     <div class="wrap">
-      <p class="eh-eb rise"><b class="eh-num" aria-hidden="true">VII</b><span>Registration and responsive design</span></p><!-- Claude draft -->
+      <p class="eh-eb rise"><b class="eh-num" aria-hidden="true">VI</b><span>Registration and responsive design</span></p><!-- Claude draft -->
       <h2 class="eh-h eh-hm rise" id="eh-s7" data-fit="40,130,2">Good design shouldn't stop <span class="spot">at registration.</span></h2>
       <div class="eg eh-intro">
         <div class="eh-copy rise" style="--c:1/7">
@@ -787,10 +792,10 @@ html.dlg-open{overflow:hidden}
     </div>
   </section>
 
-  <!-- VIII. The finished experience (the sunrise band, then quiet) -->
+  <!-- VII. The finished experience (the sunrise band, then quiet) -->
   <section class="sec eh-g3 eh-fin" id="finished" data-nav="Finished site" aria-labelledby="eh-s8">
     <div class="wrap">
-      <p class="eh-eb rise"><b class="eh-num" aria-hidden="true">VIII</b><span>The finished experience</span></p><!-- Claude draft -->
+      <p class="eh-eb rise"><b class="eh-num" aria-hidden="true">VII</b><span>The finished experience</span></p><!-- Claude draft -->
       <h2 class="eh-h rise" id="eh-s8" data-fit="44,170,1">It doesn't look <span class="spot">like Eventsforce.</span></h2>
       <div class="eg eh-intro">
         <div class="eh-copy rise" style="--c:1/7">
@@ -935,11 +940,13 @@ const fitInk = el => { const k = ink(el.dataset.ink, el), v = 100 / k.width; el.
   const F = document.querySelector("[data-lk]"); if(!F) return;
   const H = F.querySelector("[data-ink]"), br = F.querySelector("[data-lkr]"), bp = F.querySelector("[data-lkp]");
   F.classList.add("wait");
-  let done = 0, timer = 0;
-  const end = () => { bp.hidden = true; };
-  const play = () => { clearTimeout(timer); F.classList.remove("play", "held"); void F.offsetWidth; F.classList.add("play"); bp.hidden = false; pill(bp, "pause", "Pause"); left = 3200; t0 = performance.now(); timer = setTimeout(end, left); };
-  let left = 3200, t0 = 0;
-  bp.addEventListener("click", () => { if(F.classList.toggle("held")){ clearTimeout(timer); left -= performance.now() - t0; pill(bp, "play", "Play"); } else { t0 = performance.now(); timer = setTimeout(end, left); pill(bp, "pause", "Pause"); } });
+  let done = 0, timer = 0, left = 3200, t0 = 0, vis = true, pend = false;
+  /* Aja (Dec 7): the build replays after a 3 s pause, while it is on screen and not paused */
+  const again = () => { if(vis && !F.classList.contains("held")) play(); else pend = true; };
+  const end = () => { left = 0; timer = setTimeout(again, 3000); };
+  const play = () => { clearTimeout(timer); pend = false; F.classList.remove("play", "held"); void F.offsetWidth; F.classList.add("play"); bp.hidden = false; pill(bp, "pause", "Pause"); left = 3200; t0 = performance.now(); timer = setTimeout(end, left); };
+  bp.addEventListener("click", () => { if(F.classList.toggle("held")){ clearTimeout(timer); left = Math.max(0, left - (performance.now() - t0)); pill(bp, "play", "Play"); } else { pill(bp, "pause", "Pause"); if(left > 0){ t0 = performance.now(); timer = setTimeout(end, left); } else play(); } });
+  new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if(vis && pend && !F.classList.contains("held")) play(); })).observe(F);
   br.addEventListener("click", play);
   const go = () => { if(done++) return; fitInk(H); F.classList.remove("wait"); if(rm) return; play(); };
   Promise.all([whenFont("100px 'League Gothic'", "HORIZON"), whenFont("64px Michroma", "ENDLESS VFTCB")]).then(go);
