@@ -9,7 +9,7 @@ rd = lambda p: p.read_text()
 page = sys.argv[1]
 P = B / page
 h = json.loads(rd(P / "head.json"))
-url = f"https://aja-design.com/{h['file']}"
+url = f"https://aja-design.com/{h.get('canon', h['file'])}"
 img = f"https://aja-design.com/images/share/{h['share']}"
 t = f"{h['title']} | Aja Cramer Designs"
 head = f"""<!DOCTYPE html>
@@ -55,6 +55,16 @@ if (P / "page.js").exists():
 for part in h.get("scripts", ["reel", "glv", "ink", "menu"]):
     js += rd(SH / f"js-{part}.html")
 js += rd(SH / "js-gridpass.html") + "</body>\n</html>\n"
+html = head + body + js
+if "/" in h["file"]:
+    # a page in a sub-folder (e.g. web-design/eventsforce/index.html): make every site-relative link absolute
+    import re
+    html = re.sub(r'((?:href|src|poster)=")(?!https?:|/|#|mailto:|tel:|data:|\$)', r'\1/', html)
+    html = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + re.sub(r'(^|,\s*)(?!https?:|/)', r'\1/', m.group(1)) + '"', html)
+    html = html.replace('href="/index.html#', 'href="/#').replace('href="/index.html"', 'href="/"')
+if h.get("logo"):
+    html = html.replace('aria-label="Aja Cramer, home">Aja Cramer<i', 'aria-label="%s, home">%s<i' % (h["logo"], h["logo"]))
 out = B.parent / "site" / h["file"]
-out.write_text(head + body + js)
-print("wrote", out, len(head + body + js))
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(html)
+print("wrote", out, len(html))
