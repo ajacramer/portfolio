@@ -513,6 +513,8 @@ html.dlg-open{overflow:hidden}
 .eh-bs dd{margin:.3rem 0 0;font:600 1.02rem/1.35 var(--head);color:var(--paper)}
 .eh-lang{margin-top:clamp(1.8rem,3.4vw,2.6rem)}
 .eh-regi+.eh-phones{margin-top:clamp(2.6rem,5vw,3.6rem)}
+/* design language intro: bold line over the first two cards, paragraph over the third (Aja, Dec 7) */
+.eh-langi .eh-copy p{max-width:none}
 
 </style>
 </head>
@@ -721,19 +723,16 @@ html.dlg-open{overflow:hidden}
     <div class="wrap">
       <p class="eh-eb rise"><b class="eh-num" aria-hidden="true">V</b><span>A consistent design language</span></p><!-- Claude draft -->
       <h2 class="eh-h eh-hm rise" id="eh-s5" data-fit="40,130,2">Different pages. <span class="spot">Same design language.</span></h2>
-      <div class="eg eh-intro">
-        <div class="eh-copy rise" style="--c:1/7">
+      <div class="eg eh-intro eh-langi">
+        <div class="eh-copy rise" style="--c:1/9">
           <p class="eh-big">I wanted each page to serve its own purpose while still feeling unmistakably part of the same website.</p>
         </div>
-        <div class="eh-copy rise" style="--c:8/13">
+        <div class="eh-copy rise" style="--c:9/13">
           <p>I developed a consistent layout system built around section labels, structured content and oversized typography. Visual elements from the original event branding, including the large gradient numbers, were reinterpreted throughout the website.</p><!-- "used in the annual report" removed (Aja, Dec 7: remove the annual report part) -->
         </div>
       </div>
 
       <div class="eg eh-lang eh-dpw" data-dp="d">
-        <div class="eh-copy eh-langc rise" style="--c:1/8">
-          <p class="eh-big">They became section markers on the FAQ page, price treatments on the sponsorship page and visual highlights for the entertainment information.</p>
-        </div>
         <div class="eh-apps rise">
           <div class="eh-dp" role="group" aria-label="Show the website on"><button type="button" aria-pressed="true" data-to="d">Desktop</button><button type="button" aria-pressed="false" data-to="p">Phone</button></div>
           <ol>

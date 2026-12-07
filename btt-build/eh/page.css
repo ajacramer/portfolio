@@ -410,3 +410,5 @@ html.dlg-open{overflow:hidden}
 .eh-bs dd{margin:.3rem 0 0;font:600 1.02rem/1.35 var(--head);color:var(--paper)}
 .eh-lang{margin-top:clamp(1.8rem,3.4vw,2.6rem)}
 .eh-regi+.eh-phones{margin-top:clamp(2.6rem,5vw,3.6rem)}
+/* design language intro: bold line over the first two cards, paragraph over the third (Aja, Dec 7) */
+.eh-langi .eh-copy p{max-width:none}

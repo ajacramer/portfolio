@@ -89,6 +89,8 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 
 ## Log (newest first)
 
+- **Dec 7, two trims.** Elevate: "Copper vines grow into place…" paragraph removed from the motion copy. Endless Horizon, design language: "They became section markers…" deleted; the bold line now spans columns 1 to 8 (over the first two cards) and the paragraph columns 9 to 12 (over the third card), each filling its span, tops aligned.
+
 - **Dec 7, "The typography became…" wrap.** Non-breaking spaces keep "The photography", "The botanical" and "visual language" together, and the line is a step smaller on desktop (about 29px at 1440, was 32px). No lone last word at 1440/1280/1024/768/390.
 
 - **Dec 7, closing line placement.** "Standardize the process, not the personality." moved up into The methodology's left column, right under the Design Field Guide boxes (Aja). On phones it follows the field guide, before the playbook.
