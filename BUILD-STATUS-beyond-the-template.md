@@ -89,6 +89,8 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 
 ## Log (newest first)
 
+- **Dec 7, closing line placement.** "Standardize the process, not the personality." moved up into The methodology's left column, right under the Design Field Guide boxes (Aja). On phones it follows the field guide, before the playbook.
+
 - **Dec 7, hero question on one line.** "Who says a templated website has to look like one?" now sits on one line from 768 px up, sized to its copy column (min(4.31cqi, 30px), so at 1440 and 1280 it runs edge to edge of columns 1 to 7 at about 27.7px). Phones wrap as before. The fit script was tried first but breaks the line badly on phones, so this is CSS only.
 
 - **Dec 7, EH registration section.** "The sky on every step" heading and its sky-band sentence removed; "I tested the experience…" now sits under the intro on the left (columns 1 to 5) with the registration reel to its right (7 to 12); the "Yes, even the timer." note removed. Checked at 1440/1024/768/390/320, no sideways scroll, no missing files.
