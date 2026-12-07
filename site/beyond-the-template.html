@@ -411,7 +411,9 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
 /* Dec 7 (round 3) */
 .copy p.bt-lead{font:800 clamp(1.35rem,2.2vw,1.9rem)/1.15 var(--head);letter-spacing:-.02em;color:var(--paper)}
 .statement.bt-proc{margin-top:clamp(1.8rem,3.4vw,2.6rem)}
-.bt-hfoot .bt-disc{max-width:calc((100% - 11*24px)/12*6 + 5*24px)}
+/* hero note: italic at every size; six columns wide only from 768 px up (on phones the 12-column math made it a sliver) */
+.bt-hfoot .bt-disc{font-style:italic}
+@media (min-width:768px){.bt-hfoot .bt-disc{max-width:calc((100% - 11*24px)/12*6 + 5*24px)}}
 /* In this collection (same cards as the project pages) */
 .bt-coll{padding-bottom:0}
 .bt-eb{font:700 .8rem/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-text);margin:0 0 1.1rem}
