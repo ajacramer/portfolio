@@ -1,0 +1,9 @@
+<script>/*DS*/document.querySelectorAll('[data-ds]').forEach(x=>{const st=[...x.querySelectorAll('.xs-step')],ps=[...x.querySelectorAll('.ds-p')];
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,auto=!rm,inView=false,t0=0,raf=0;const DEF=8,MAX=14;
+const vOf=i=>ps[i].querySelector('video');
+const tick=()=>{cancelAnimationFrame(raf);const v=vOf(cur);const D=v&&v.duration?Math.min(Math.max(v.duration,DEF),MAX):DEF;const p=Math.min(1,(performance.now()-t0)/(D*1000));st[cur].style.setProperty('--prog',auto?p.toFixed(3):1);if(auto&&inView&&p>=1){go((cur+1)%st.length);return}if(auto&&inView)raf=requestAnimationFrame(tick)};
+const go=i=>{cur=i;st.forEach((b,k)=>{b.setAttribute('aria-selected',String(k===i));b.tabIndex=k===i?0:-1;b.classList.toggle('done',auto&&k<i);if(k!==i)b.style.setProperty('--prog',0)});ps.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i;p.querySelectorAll('video').forEach(v=>{if(k===i&&inView&&!rm){v.preload='auto';try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}else v.pause()})});t0=performance.now();tick()};
+const stop=()=>{auto=false;st.forEach(b=>b.classList.remove('done'))};
+st.forEach((b,i)=>{b.addEventListener('click',()=>{stop();go(i)});b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const j=(i+d+st.length)%st.length;stop();go(j);st[j].focus()})});
+new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;const v=vOf(cur);const vs=[...ps[cur].querySelectorAll('video')];if(inView){vs.forEach(x=>{x.preload='auto';if(!rm)x.play().catch(()=>{})});t0=performance.now()-(parseFloat(st[cur].style.getPropertyValue('--prog'))||0)*(vOf(cur)&&vOf(cur).duration?Math.min(Math.max(vOf(cur).duration,DEF),MAX):DEF)*1000;if(v&&!rm){v.preload='auto';v.play().catch(()=>{})}tick()}else{cancelAnimationFrame(raf);vs.forEach(x=>x.pause())}}),{threshold:.35}).observe(x);
+go(0)});</script>

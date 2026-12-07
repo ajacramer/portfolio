@@ -1,0 +1,116 @@
+<!-- gridpass:start -->
+<script>
+(()=>{
+const fits=[...document.querySelectorAll("[data-fit]")],trks=[...document.querySelectorAll("[data-track]")];
+if(!fits.length&&!trks.length)return;
+/* split every text node in a heading into word spans, keeping the inline markup around them */
+function prep(h){
+  if(h._words)return h._words;
+  {const cs=getComputedStyle(h),ls=parseFloat(cs.letterSpacing)||0;h.style.setProperty("--fls",(ls/parseFloat(cs.fontSize)).toFixed(4)+"em");} /* keep the heading's own tracking */
+  const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();
+      parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){const sp=document.createElement("span");sp.className="fsp";sp.textContent=" ";f.appendChild(sp);}else{const s=document.createElement("span");s.className="fw";s.textContent=p;f.appendChild(s);}});
+      c.replaceWith(f);}
+    else if(c.nodeType===1&&c.tagName==="BR"){const sp=document.createElement("span");sp.className=c.classList.contains("hb")?"fsp hb":"fsp";sp.textContent=" ";c.replaceWith(sp);} /* br.hb: a line break the fit always keeps */
+    /* an animated word (.spot) is kept whole: page scripts rebuild its letters, so it carries its own size */
+    else if(c.nodeType===1&&c.classList.contains("spot")){c.classList.add("fw");}
+    else if(c.nodeType===1&&!c.classList.contains("fw")&&!c.classList.contains("sr"))walk(c);});};
+  walk(h);
+  /* a word that was split across markup (e.g. "made" + ".") stays together: join spans with no space between */
+  h._words=[...h.querySelectorAll(".fw")];return h._words;
+}
+function gaps(ws){ /* true where a space comes before word i */
+  return ws.map((w,i)=>{if(!i)return false;let n=w;while(n&&!n.previousSibling)n=n.parentNode;const p=n&&n.previousSibling;return !!p&&p.nodeType===1&&p.classList.contains("fsp");});
+}
+function fit(h){
+  const ws=prep(h);if(!ws.length)return;
+  const [mn0,mx,ml]=(h.dataset.fit||"34,190,1").split(",").map(Number);
+  h.querySelectorAll("br.fbr").forEach(b=>b.remove());
+  const W=h.clientWidth-parseFloat(getComputedStyle(h).paddingLeft)-parseFloat(getComputedStyle(h).paddingRight);
+  if(W<40)return;
+  /* phones: a lower minimum, so lines restack into fewer, fuller lines instead of one word each */
+  const mn=W<600?Math.min(mn0,44):mn0;
+  /* measure every word at 100px on one line */
+  const sps=[...h.querySelectorAll(".fsp")];
+  /* each space takes the size of the next word, so word spacing scales with the line */
+  const sizeSpaces=()=>sps.forEach(s=>{const w=ws.find(x=>s.compareDocumentPosition(x)&4);s.style.fontSize=w?w.style.fontSize:"0px";});
+  h.classList.add("fit-on");ws.forEach(w=>w.style.fontSize="100px");sps.forEach(s=>s.style.fontSize="100px");
+  const r=ws.map(w=>w.getBoundingClientRect());
+  const gp=gaps(ws);
+  const lineW=(a,b)=>r[b].right-r[a].left; /* words a..b inclusive, spaces included */
+  const n=ws.length,starts=[0];for(let i=1;i<n;i++)if(gp[i])starts.push(i);
+  /* candidate break points are only where there is a space */
+  /* hard breaks (br.hb) split the heading into segments; each segment is balanced on its own */
+  const hard=new Set(ws.map((w,i)=>{let x=w;while(x&&!x.previousSibling)x=x.parentNode;const p=x&&x.previousSibling;return i&&p&&p.nodeType===1&&p.classList.contains("hb")?i:-1;}).filter(i=>i>0));
+  if(hard.size){const segs=[];let cur=[];starts.forEach(i=>{if(hard.has(i)&&cur.length){segs.push(cur);cur=[];}cur.push(i);});segs.push(cur);
+    const lines=[],sizes=[];
+    segs.forEach((st,si)=>{const end=si+1<segs.length?segs[si+1][0]-1:n-1,S=st.length;let pick=null;
+      for(let k=1;k<=Math.min(4,S);k++){const memo=new Map();
+        const go=(i,left)=>{const key=i+","+left;if(memo.has(key))return memo.get(key);let res;
+          if(left===1)res={cost:lineW(st[i],end),cuts:[]};
+          else{res={cost:Infinity,cuts:[]};for(let j=i+1;j<=S-left+1;j++){const c=Math.max(lineW(st[i],st[j]-1),go(j,left-1).cost);if(c<res.cost)res={cost:c,cuts:[j,...go(j,left-1).cuts]};}}
+          memo.set(key,res);return res;};
+        const g=go(0,k),idx=[0,...g.cuts].map(j=>st[j]),ls=idx.map((a,q)=>[a,q+1<idx.length?idx[q+1]-1:end]),sz=ls.map(([a,b])=>100*W/lineW(a,b));
+        const lo=Math.min(...sz);if(lo>=mn){pick={ls,sz};break;}
+        /* no split reaches the minimum (a long unbreakable word): keep the fewest lines that get the best size, rather than isolating short words */
+        if(!pick||lo>pick.lo*1.03)pick={ls,sz,lo};}
+      lines.push(...pick.ls);sizes.push(...pick.sz);});
+    var bestHard={lines,sizes};}
+  const S=starts.length;let best=bestHard||null;const tries=[];
+  if(!best)for(let k=Math.min(ml||1,S);k<=Math.min(4,S);k++){
+    /* balanced split into k lines over break points: minimise the largest line width */
+    const memo=new Map();
+    const go=(i,left)=>{const key=i+","+left;if(memo.has(key))return memo.get(key);
+      const end=n-1;let res;
+      if(left===1){const w=lineW(starts[i],end);res={cost:w,cuts:[]};}
+      else{res={cost:Infinity,cuts:[]};for(let j=i+1;j<=S-left+1;j++){const w=lineW(starts[i],starts[j]-1);const sub=go(j,left-1);const c=Math.max(w,sub.cost);if(c<res.cost)res={cost:c,cuts:[j,...sub.cuts]};}}
+      memo.set(key,res);return res;};
+    const g=go(0,k);
+    const idx=[0,...g.cuts.map(j=>starts[j])],lines=idx.map((a,q)=>[a,(q+1<idx.length?idx[q+1]:n)-1]);
+    const sizes=lines.map(([a,b])=>100*W/lineW(a,b));
+    const lo=Math.min(...sizes);tries.push({lines,sizes,lo});
+    if(lo>=mn){best={lines,sizes};break;}
+    if(!best||lo>best.lo*1.03)best={lines,sizes,lo}; /* same fallback as above */
+  }
+  /* phones: a short word (up to 5 letters) alone on a line that isn't the last reads as a stray giant word.
+     Take the next fewer lines without one, if it stays at 28px or more */
+  if(W<600&&!bestHard){const lone=t=>t.lines.some(([a,b],q)=>a===b&&q<t.lines.length-1&&ws[a].textContent.trim().length<=5);
+    if(lone(best)){const alt=tries.filter(t=>t.lines.length<best.lines.length&&t.lo>=28&&!lone(t)).pop();if(alt)best=alt;}}
+  /* on phones a short word alone on a line would blow up to the max size: hold every line to 1.8x the smallest one */
+  const lo0=Math.min(...best.sizes),cap=W<600?Math.min(mx,lo0*1.8):mx;
+  best.lines.forEach(([a,b],q)=>{const fs=Math.min(cap,best.sizes[q]);for(let i=a;i<=b;i++)ws[i].style.fontSize=fs.toFixed(2)+"px";
+    if(q){const br=document.createElement("br");br.className="fbr";
+      /* break outside any wrapper the line starts in (a <br> inside an inline-block would only break inside it) */
+      let at=ws[a];const prev=n=>{let p=n.previousSibling;while(p&&p.nodeType===3&&!p.textContent.trim())p=p.previousSibling;return p;};
+      while(at.parentNode!==h&&!prev(at))at=at.parentNode;at.before(br);}});
+  /* second pass: correct for rounding so each line lands on the edge to the pixel */
+  sizeSpaces();
+  for(let pass=0;pass<2;pass++){const r2=ws.map(w=>w.getBoundingClientRect());
+    best.lines.forEach(([a,b],q)=>{if(best.sizes[q]>cap)return;const w=r2[b].right-r2[a].left;if(!w)return;const k=W/w;
+      for(let i=a;i<=b;i++)ws[i].style.fontSize=(parseFloat(ws[i].style.fontSize)*k).toFixed(3)+"px";});sizeSpaces();}
+  /* fit-on stays: lines are set with <br>s, and nowrap stops a line that fits to the pixel from wrapping on rounding */
+}
+function track(el){
+  const t=document.querySelector(el.dataset.track);el.style.letterSpacing="";el.style.marginRight="";el.classList.remove("trk-on");
+  if(!t||!el.offsetParent)return;
+  const rng=document.createRange();const tw=(()=>{const ws=t.querySelectorAll(".fw");if(ws.length){let l=1e9,rr=-1e9;ws.forEach(w=>{const b=w.getBoundingClientRect();l=Math.min(l,b.left);rr=Math.max(rr,b.right);});return rr-l;}rng.selectNodeContents(t);const b=rng.getBoundingClientRect();return b.width;})();
+  el.classList.add("trk-on");
+  rng.selectNodeContents(el);let w=rng.getBoundingClientRect().width;
+  const cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),ls0=parseFloat(cs.letterSpacing)||0;
+  const chars=[...el.textContent.trim()].length;
+  let ls=ls0+(tw-w)/Math.max(1,chars);
+  if(ls<fs*.02||ls>fs*.8){el.classList.remove("trk-on");return;} /* too long or too short to track nicely: leave it */
+  el.style.letterSpacing=ls.toFixed(3)+"px";
+  rng.selectNodeContents(el);w=rng.getBoundingClientRect().width-ls; /* trailing space after the last letter doesn't count */
+  ls+= (tw-w)/Math.max(1,chars);el.style.letterSpacing=ls.toFixed(3)+"px";el.style.marginRight=(-ls).toFixed(3)+"px";
+}
+let raf=0;
+function run(){fits.forEach(fit);trks.forEach(track);}
+const again=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(run);};
+run();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(run);
+let lw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==lw){lw=innerWidth;again();}});
+window.gridFit=run;
+})();
+</script>
+<!-- gridpass:end -->

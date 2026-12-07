@@ -1,0 +1,328 @@
+  <!-- Endless Horizon (mini case study). Copy: the Endless Horizon implementation brief (Dec 6), word for word.
+       "Final" and "Proposal" copy is Aja's. Lines marked "Claude draft" are Claude's wording for small labels and captions, for Aja to check.
+       Handwritten notes are Aja's own words from the design log, lightly edited (brief, Dec 6).
+       Grounds step up the sunrise: Midnight Horizon (I to III), Deep Indigo Sky (IV to VI), Twilight Violet (VII), the sunrise band (VIII). -->
+<div class="ehz">
+
+  <!-- I. Opening (Midnight Horizon) -->
+  <section class="intro eh-g1 eh-open" id="opening" aria-labelledby="eh-h1">
+    <div class="wrap">
+      <a class="back" href="beyond-the-template.html"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Beyond the Template</a>
+      <h1 id="eh-h1" class="sr">Endless Horizon</h1>
+      <figure class="eh-lk" data-lk>
+        <div class="eh-lks" aria-hidden="true">
+          <img class="eh-lkimg" src="images/eh/guide-lockup.webp" width="600" height="375" alt="">
+          <div class="eh-lkcols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="eh-lkt">
+            <svg class="eh-lke" viewBox="0 0 1000 70" preserveAspectRatio="none"><text x="0" y="62" textLength="1000" lengthAdjust="spacing">ENDLESS</text></svg>
+            <div class="eh-lkh"><span data-ink="HORIZON">HORIZON</span></div>
+            <svg class="eh-lks2" viewBox="0 0 1000 56" preserveAspectRatio="none"><text x="0" y="48" textLength="1000" lengthAdjust="spacing">VFTCB ANNUAL LUNCHEON</text></svg>
+          </div>
+          <i class="eh-lkline"></i>
+        </div>
+        <figcaption><span class="eh-lb">Portfolio animation</span><span class="eh-lbx">The style guide lockup, rebuilt in live type and fitted to the grid</span><!-- Claude draft -->
+          <span class="eh-lkb"><button class="eh-vbtn" type="button" data-lkr><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2a5.8 5.8 0 1 1-5.5 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M1.6 2.6l1 3.8 3.7-1.2"/></svg><span>Replay</span></button><button class="eh-vbtn" type="button" data-lkp><svg viewBox="0 0 16 16" aria-hidden="true"></svg><span>Pause</span></button></span></figcaption>
+      </figure>
+      <p class="eh-hook">Making a big impression.</p>
+      <div class="eg eh-ogrid">
+        <div class="eh-copy eh-lede" style="--c:1/8">
+          <p>For VFTCB's 2026 Annual Luncheon, a distinctive visual identity built around progress, momentum and possibility offered an exciting opportunity to explore how typography, color and composition could transform an event website.</p>
+          <p>I wanted to create something that felt expansive, immersive and unmistakably Endless Horizon.</p>
+          <p>The homepage needed to capture the energy of the event while making it easy for attendees to find information and register.</p>
+          <dl class="eh-bs"><!-- moved here from the card, as on Elevate (Aja, Dec 7) -->
+              <div><dt>The brief</dt><dd>Carry the Endless Horizon identity from the style guide into a responsive event website, from the first impression through registration, within the platform's limits.</dd></div><!-- Claude draft: brief -->
+              <div><dt>Scope</dt><dd>Five content pages and registration experience</dd></div><!-- Claude draft -->
+          </dl>
+        </div>
+        <div class="eh-card" style="--c:9/13">
+          <dl>
+            <div><dt>Event</dt><dd>Endless Horizon, VFTCB's 2026 Annual Luncheon</dd></div><!-- Claude draft (removes the em dash) -->
+            <div><dt>My role</dt><dd>Digital Design &amp; Creative Direction</dd></div>
+            <div><dt>Original visual identity</dt><dd>Joel Hoffman, Creative Manager, VFTCB</dd></div>
+            <div><dt>Completed</dt><dd>2026</dd></div>
+            <div><dt>Project type</dt><dd>Self-initiated, retrospective website redesign</dd></div><!-- Claude draft -->
+          </dl>
+          <p class="eh-disc">A self-initiated redesign of the event website for VFTCB's 2026 Annual Luncheon, completed on a test copy after the event. The original event website remained unchanged.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- II. Brand adaptation (Midnight Horizon) -->
+  <section class="sec eh-g1" id="brand" data-nav="Brand" aria-labelledby="eh-s2"><!-- nav labels: Claude draft -->
+    <div class="wrap">
+      <p class="eh-eb rise"><b class="eh-num" aria-hidden="true">II</b><span>Brand adaptation</span></p><!-- Claude draft -->
+      <h2 class="eh-h rise" id="eh-s2" data-fit="44,170,1">From brand guidelines <span class="spot">to browser.</span></h2>
+      <div class="eg eh-intro">
+        <div class="eh-copy rise" style="--c:1/7">
+          <p>The Endless Horizon visual identity, developed by VFTCB Creative Manager Joel Hoffman, celebrates progress, momentum and the possibilities that lie ahead.</p>
+          <p>With dramatic condensed typography, rich midnight blues, warm sunrise gradients and radiating graphic elements, the brand already had a strong personality.</p>
+        </div>
+        <div class="eh-copy rise" style="--c:8/13">
+          <p class="eh-big">My challenge was figuring out how to carry that personality into an interactive, responsive website.</p>
+        </div>
+      </div>
+
+      <div class="eh-tabsw rise" data-tabs>
+        <div class="eh-tabs" role="tablist" aria-label="Brand adaptation">
+          <button type="button" role="tab" id="eh-t0" aria-controls="eh-p0" aria-selected="true"><b>01</b>Color</button>
+          <button type="button" role="tab" id="eh-t1" aria-controls="eh-p1" aria-selected="false" tabindex="-1"><b>02</b>Typography</button>
+        </div>
+        <div class="eh-tp eg" role="tabpanel" id="eh-p0" aria-labelledby="eh-t0" tabindex="0">
+          <div style="--c:1/5"><h3 class="eh-h3">The palette</h3><div class="eh-copy"><p>Rather than simply applying the brand colors to existing website components, I looked at how the typography, gradients, proportions and visual hierarchy could inform the design of the entire digital experience.</p></div></div>
+          <div style="--c:6/13">
+            <ul class="eh-sws" aria-label="The Endless Horizon palette, from page 6 of the style guide">
+              <li style="--s:#0D1B3D"><i></i><b>Midnight Horizon</b><span>#0D1B3D</span></li>
+              <li style="--s:#243B73"><i></i><b>Deep Indigo Sky</b><span>#243B73</span></li>
+              <li style="--s:#4A4E91"><i></i><b>Twilight Violet</b><span>#4A4E91</span></li>
+              <li style="--s:#D97BA8"><i></i><b>Dawn Rose</b><span>#D97BA8</span></li>
+              <li style="--s:#F5B74F"><i></i><b>Golden Glow</b><span>#F5B74F</span></li>
+              <li style="--s:#FFD68A"><i></i><b>Morning Amber</b><span>#FFD68A</span></li>
+              <li style="--s:#FFFFE8"><i></i><b>White Light</b><span>#FFFFE8</span></li>
+            </ul>
+            <div class="eh-pair">
+              <figure><img loading="lazy" decoding="async" width="480" height="495" src="images/eh/guide-gradient.webp" alt="The sunrise gradient from the Endless Horizon style guide: amber at the top through rose to midnight blue"><figcaption class="eh-lb">Style guide</figcaption></figure>
+              <figure><img loading="lazy" decoding="async" width="800" height="340" src="images/eh/site-sky.webp" alt="The home page hero: the same sunrise gradient as a sky behind the wordmark, ending in a glowing horizon line"><figcaption class="eh-lb">Website</figcaption></figure>
+            </div>
+          </div>
+        </div>
+        <div class="eh-tp eg" role="tabpanel" id="eh-p1" aria-labelledby="eh-t1" tabindex="0" hidden inert>
+          <div style="--c:1/5"><h3 class="eh-h3">Typography adaptations</h3><div class="eh-copy"><p>Even the typography required some creative problem-solving. With limitations on which fonts I could use within the platform, I selected web-friendly alternatives that maintained the character and hierarchy of the original typefaces.</p></div></div>
+          <ul class="eh-type" style="--c:6/13" aria-label="Typography adaptations">
+            <li><img loading="lazy" decoding="async" width="300" height="410" src="images/eh/guide-type-dharma.webp" alt="Dharma Gothic E specimen from the style guide"><span class="eh-to" aria-hidden="true">&rarr;</span><div class="eh-web"><b class="eh-fit eh-f-lg" data-ink="ENDLESS HORIZON">ENDLESS HORIZON</b><span>Dharma Gothic E &rarr; League Gothic</span></div></li>
+            <li><img loading="lazy" decoding="async" width="300" height="410" src="images/eh/guide-type-kallisto.webp" alt="Kallisto specimen from the style guide"><span class="eh-to" aria-hidden="true">&rarr;</span><div class="eh-web"><b class="eh-fit eh-f-mi" data-ink="ENDLESS">ENDLESS</b><span>Kallisto &rarr; Michroma</span></div></li>
+            <li><img loading="lazy" decoding="async" width="300" height="410" src="images/eh/guide-type-avenir.webp" alt="Avenir Next specimen from the style guide"><span class="eh-to" aria-hidden="true">&rarr;</span><div class="eh-web"><b class="eh-fit eh-f-mo" data-ink="VFTCB Annual Luncheon">VFTCB Annual Luncheon</b><span>Avenir Next &rarr; Montserrat</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="eh-close rise">The goal wasn't to reinvent the brand. <span>It was to give it a digital home that felt just as intentional as everything else created for the event.</span></p>
+      <p class="eh-credit rise">Original visual identity: Joel Hoffman, VFTCB.</p>
+    </div>
+  </section>
+
+  <!-- III. The signature idea (Midnight Horizon) -->
+  <section class="sec eh-g1" id="idea" data-nav="The idea" aria-labelledby="eh-s3">
+    <div class="wrap">
+      <p class="eh-eb rise"><b class="eh-num" aria-hidden="true">III</b><span>The signature idea</span></p><!-- Claude draft -->
+      <h2 class="eh-h rise" id="eh-s3" data-fit="44,170,2">What if the typography <span class="spot">became the hero?</span></h2>
+      <div class="eg eh-intro">
+        <div class="eh-copy rise" style="--c:1/7">
+          <p class="eh-big">One of my favorite elements of the Endless Horizon visual identity was its oversized, tightly fitted typography.</p>
+          <p>Instead of uploading the existing artwork as a traditional banner image, I recreated the typographic treatment using live text, layered over a sunrise-inspired sky and a glowing horizon line.</p>
+        </div>
+        <div class="eh-copy rise" style="--c:8/13">
+          <p>The horizon became a recurring visual element across the website, connecting each page to the larger event identity.</p>
+          <p>Through several iterations, I refined the balance between visual impact and functionality. The website needed to make a memorable first impression, but finding event information and registering still needed to be straightforward.</p>
+        </div>
+      </div>
+
+      <figure class="eh-demo rise" data-demo>
+        <div class="eh-dbar">
+          <fieldset class="eh-chips"><legend class="eh-lb">Fit HORIZON to</legend><!-- Claude draft -->
+            <label><input type="radio" name="eh-span" value="2"><span>2 columns</span></label>
+            <label><input type="radio" name="eh-span" value="4"><span>4 columns</span></label>
+            <label class="dk"><input type="radio" name="eh-span" value="6"><span>6 columns</span></label>
+            <label class="dk"><input type="radio" name="eh-span" value="8" checked><span>8 columns</span></label>
+          </fieldset>
+          <button class="eh-sw2" type="button" aria-pressed="true" data-fitbtn><i aria-hidden="true"></i><span>Fitted</span></button><!-- Claude draft -->
+        </div>
+        <div class="eh-dstage">
+          <div class="eh-dcols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="eh-dword" aria-hidden="true"><span>HORIZON</span><i class="tk l"></i><i class="tk r"></i></div>
+        </div>
+        <div class="eh-dread"><code aria-live="polite" data-read>font-size: 44.014cqi</code><span class="eh-lbx" data-readx></span></div>
+        <figcaption><span class="eh-lb">Interactive demonstration</span><span class="eh-lbx">Interactive demonstration built for this case study. The event site does this in CSS alone.</span></figcaption><!-- Claude draft -->
+      </figure>
+
+      <div class="eg eh-beat">
+        <p class="eh-copy eh-quote rise" style="--c:1/6">Working with Claude, we calculated the typography sizing based on the actual widths of the letterforms, allowing the headlines to scale with the layout.</p>
+        <div class="eh-pair eh-lkpair rise" style="--c:7/13">
+          <figure><img loading="lazy" decoding="async" width="600" height="375" src="images/eh/guide-lockup.webp" alt="The Endless Horizon lockup from the style guide"><figcaption class="eh-lb">Style guide</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" width="520" height="325" src="images/eh/site-lockup.webp" alt="The same lockup on the website, set in live type over the sky"><figcaption class="eh-lb">Website, in live type</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IV. Layout and typography (Deep Indigo Sky) -->
+  <section class="sec eh-g2" id="grid" data-nav="Grid" aria-labelledby="eh-s4">
+    <div class="wrap">
+      <p class="eh-eb rise"><b class="eh-num" aria-hidden="true">IV</b><span>Layout and typography</span></p><!-- Claude draft -->
+      <h2 class="eh-h eh-hm rise" id="eh-s4" data-fit="40,130,1">A little obsessed <span class="spot">with alignment.</span></h2>
+      <div class="eg eh-intro">
+        <div class="eh-copy rise" style="--c:1/7">
+          <p class="eh-big">There's something particularly satisfying about a layout where everything lines up exactly as it should.</p>
+          <p>I established a 12-column grid with 24px gutters, creating consistent boundaries for typography, content, imagery, buttons and even the platform's built-in components.</p>
+        </div>
+        <div class="eh-copy rise" style="--c:8/13">
+          <p>The oversized headlines presented their own challenge. I wanted them to stretch precisely across the available space without relying on JavaScript or sacrificing responsiveness.</p>
+          <p>It's one of those details that makes a design feel intentional rather than assembled.</p>
+        </div>
+      </div>
+
+      <figure class="eh-gov rise" data-gov>
+        <div class="eh-gbar">
+          <button class="eh-sw2" type="button" aria-pressed="true" data-gsw><i aria-hidden="true"></i><span>Show the grid</span></button>
+          <div class="eh-pick" role="group" aria-label="Page">
+            <button type="button" aria-pressed="true" data-pg="home">Home</button>
+            <button type="button" aria-pressed="false" data-pg="keynote" class="dk">About the Keynote</button>
+            <button type="button" aria-pressed="false" data-pg="band" class="dk">Meet the Band</button>
+            <button type="button" aria-pressed="false" data-pg="sponsorship">Sponsorship</button>
+            <button type="button" aria-pressed="false" data-pg="faq" class="dk">FAQ</button>
+          </div>
+        </div>
+        <div class="eh-gf">
+          <img class="off" src="images/eh/x-grid-off-home-1440.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="">
+          <img class="on" src="images/eh/x-grid-on-home-1440.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="">
+        </div>
+        <figcaption><span class="eh-lb">After / My redesign</span><span class="eh-lbx">Grid lines added for this case study.</span><span class="eh-lbx eh-gnote" data-gcap></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- V. A consistent design language (Deep Indigo Sky) -->
+  <section class="sec eh-g2" id="language" data-nav="Design language" aria-labelledby="eh-s5">
+    <div class="wrap">
+      <p class="eh-eb rise"><b class="eh-num" aria-hidden="true">V</b><span>A consistent design language</span></p><!-- Claude draft -->
+      <h2 class="eh-h eh-hm rise" id="eh-s5" data-fit="40,130,2">Different pages. <span class="spot">Same design language.</span></h2>
+      <div class="eg eh-intro eh-langi">
+        <div class="eh-copy rise" style="--c:1/9">
+          <p class="eh-big">I wanted each page to serve its own purpose while still feeling unmistakably part of the same website.</p>
+        </div>
+        <div class="eh-copy rise" style="--c:9/13">
+          <p>I developed a consistent layout system built around section labels, structured content and oversized typography. Visual elements from the original event branding, including the large gradient numbers, were reinterpreted throughout the website.</p><!-- "used in the annual report" removed (Aja, Dec 7: remove the annual report part) -->
+        </div>
+      </div>
+
+      <div class="eg eh-lang eh-dpw" data-dp="d">
+        <div class="eh-apps rise">
+          <div class="eh-dp" role="group" aria-label="Show the website on"><button type="button" aria-pressed="true" data-to="d">Desktop</button><button type="button" aria-pressed="false" data-to="p">Phone</button></div>
+          <ol>
+            <li><div class="eh-mf"><img data-v="d" src="images/eh/x-faq-marker.webp" width="1900" height="1220" loading="lazy" decoding="async" alt="The FAQ page: a large gold gradient 01 beside the Event Information questions"><img data-v="p" src="images/eh/x-faq-marker-390.webp" width="780" height="840" loading="lazy" decoding="async" alt="The FAQ page on a phone: the gold 01 above its section label and questions"></div>
+              <p><b>FAQ</b> Section markers that stay beside each answer as you scroll.</p></li><!-- Claude draft -->
+            <li><div class="eh-mf eh-pr"><img data-v="d" src="images/eh/x-price-1.webp" width="470" height="226" loading="lazy" decoding="async" alt="The sponsorship page: PLATINUM beside $10,000 in fitted gold gradient numbers"><img data-v="p" src="images/eh/x-price-1-390.webp" width="780" height="210" loading="lazy" decoding="async" alt="The sponsorship page on a phone: PLATINUM beside $10,000"></div>
+              <p><b>Sponsorship</b> Prices fitted to their column.</p></li><!-- Claude draft -->
+            <li><div class="eh-mf"><img data-v="d" src="images/eh/x-band-nums.webp" width="1860" height="640" loading="lazy" decoding="async" alt="The band page: By the numbers, 46, 24 and 16 in gold gradient numbers with labels underneath"><img data-v="p" src="images/eh/x-band-nums-390.webp" width="780" height="510" loading="lazy" decoding="async" alt="The band page on a phone: 46, 24 and 16 side by side with their labels"></div>
+              <p><b>Meet the Band</b> Stats with room to breathe.</p></li><!-- Claude draft -->
+          </ol>
+          <p class="eh-lb">After / My redesign</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VI. Registration and responsive design (Twilight Violet) -->
+  <section class="sec eh-g3" id="registration" data-nav="Registration" aria-labelledby="eh-s7">
+    <div class="wrap">
+      <p class="eh-eb rise"><b class="eh-num" aria-hidden="true">VI</b><span>Registration and responsive design</span></p><!-- Claude draft -->
+      <h2 class="eh-h eh-hm rise" id="eh-s7" data-fit="40,130,2">Good design shouldn't stop <span class="spot">at registration.</span></h2>
+      <div class="eg eh-intro eh-regi">
+        <div class="eh-copy rise" style="--c:1/6">
+          <p class="eh-big">Ticket selection, attendee information, forms and checkout all had to be visually transformed using CSS alone.</p>
+          <p>I tested the experience at desktop, tablet and phone widths, down to 320px, and let a test registration expire to review the countdown warnings and timeout messages.</p>
+          <p>Because those little moments are part of the experience, too.</p>
+        </div>
+        <figure class="eh-regv rise" style="--c:7/13">
+          <div class="bt-vf eh-vf"><video class="reel" muted loop playsinline preload="none" poster="images/eh/x-reg-journey-1440.webp" width="1280" height="800" aria-label="Registration on the test copy: ticket selection, attendee details and checkout, each under the same sky band and title"><source src="images/eh/x-reg-journey-1440.mp4" type="video/mp4"></video>
+            <button class="bt-pp" type="button" aria-label="Pause the video"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button></div>
+          <figcaption><span class="eh-lb">After / My redesign</span></figcaption>
+        </figure>
+      </div>
+
+      <ul class="eh-phones rise">
+        <li><img src="images/eh/x-reg-1-tickets-390.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Ticket selection on a phone, under the sky band"><span class="eh-lbx">Tickets</span></li>
+        <li><img src="images/eh/x-reg-3-attendee-390.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Attendee details on a phone, filled in with the dummy attendee"><span class="eh-lbx">Attendee details</span></li>
+        <li><img src="images/eh/x-reg-6-checkout-390.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Checkout on a phone, with the order summary"><span class="eh-lbx">Checkout</span></li>
+        <li><img src="images/eh/x-reg-4-attendee-errors-390.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Attendee details on a phone with the required fields flagged"><span class="eh-lbx">Required fields, flagged</span></li><!-- Claude draft -->
+      </ul>
+
+      <h3 class="eh-h3 rise">The timer</h3><!-- Claude draft -->
+      <div class="eg">
+        <div class="eh-copy rise" style="--c:1/8">
+          <p>In the last three minutes, Eventsforce adds a grey box and blinks the digits, which made the gold digits hard to read. The redesign glows the box gold, pulses the label and keeps the digits steady.</p><!-- Claude draft, from the design log -->
+        </div>
+      </div>
+      <div class="eh-timer eh-strip rise">
+        <ul>
+          <li><div class="eh-mf"><img class="dk" src="images/eh/x-timer-0-start-1440.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Checkout with the timer at 14:44"><img class="mb" src="images/eh/x-timer-0-start-390.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Checkout on a phone with the timer at 14:44"></div><p>Fifteen minutes on the clock.</p></li><!-- Claude draft -->
+          <li><div class="eh-mf bt-vf eh-tv"><video class="reel dk" muted loop playsinline preload="none" poster="images/eh/x-timer-urgent-1440.webp" width="1280" height="800" aria-label="The timer in its last three minutes: the box glows gold and the label pulses while the digits stay steady"><source src="images/eh/x-timer-urgent-1440.mp4" type="video/mp4"></video><button class="bt-pp dk" type="button" aria-label="Pause the video"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button><img class="mb" src="images/eh/x-timer-1-urgent-390.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The timer on a phone at 02:39, its box glowing gold"></div><p>The last three minutes glow instead of blink.</p></li><!-- Claude draft -->
+          <li><div class="eh-mf"><img class="dk" src="images/eh/x-timer-2-timesup-1440.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The time's up message: Your ticket reservation has been released, styled in the event's colors"><img class="mb" src="images/eh/x-timer-2-timesup-390.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The time's up message on a phone"></div><p>Even time's up stays on brand.</p></li><!-- Claude draft -->
+        </ul>
+        <div class="eh-arrs"><button class="eh-arr" type="button" data-dir="-1" aria-label="Previous state"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="eh-arr" type="button" data-dir="1" aria-label="Next state"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VII. The finished experience (the sunrise band, then quiet) -->
+  <section class="sec eh-g3 eh-fin" id="finished" data-nav="Finished site" aria-labelledby="eh-s8">
+    <div class="wrap">
+      <p class="eh-eb rise"><b class="eh-num" aria-hidden="true">VII</b><span>The finished experience</span></p><!-- Claude draft -->
+      <h2 class="eh-h rise" id="eh-s8" data-fit="44,170,1">It doesn't look <span class="spot">like Eventsforce.</span></h2>
+      <div class="eg eh-intro">
+        <div class="eh-copy rise" style="--c:1/7">
+          <p class="eh-big">And that's my favorite thing about it.</p>
+          <p>It looks like a website designed specifically for Endless Horizon, which was exactly what I set out to accomplish.</p>
+        </div>
+        <div class="eh-copy rise" style="--c:8/13">
+          <p>From oversized typography and sunrise-inspired gradients to the smallest details of registration, the event's visual identity carries throughout the experience.</p>
+          <p>What began as an opportunity to push the platform a little further became the foundation for an ongoing exploration of event website design.</p>
+        </div>
+      </div>
+    </div>
+    <div class="eh-sun">
+      <div class="wrap">
+        <div class="eh-gal eh-dpw" data-dp="d" data-gal>
+          <div class="eh-galbar">
+            <div class="eh-dp" role="group" aria-label="Show the gallery on"><button type="button" aria-pressed="true" data-to="d">Desktop</button><button type="button" aria-pressed="false" data-to="p">Phone</button></div>
+            <span class="eh-lb">My redesign / each page scrolls through; select one to see all of it</span><!-- Claude draft -->
+          </div>
+          <ul class="eh-tiles">
+            <li><button class="eh-tile" type="button" aria-label="Open the Home page, full length"><video class="reel" data-v="d" muted loop playsinline preload="none" poster="images/eh/x-g-home-1440-first.webp" width="1280" height="800" aria-hidden="true"><source src="images/eh/x-scroll-home-1440.mp4" type="video/mp4"></video><video class="reel" data-v="p" muted loop playsinline preload="none" poster="images/eh/x-g-home-390-first.webp" width="780" height="1688" aria-hidden="true"><source src="images/eh/x-scroll-home-390.mp4" type="video/mp4"></video><span>Home</span></button></li>
+            <li><button class="eh-tile" type="button" aria-label="Open the About the Keynote page, full length"><video class="reel" data-v="d" muted loop playsinline preload="none" poster="images/eh/x-g-keynote-1440-first.webp" width="1280" height="800" aria-hidden="true"><source src="images/eh/x-scroll-keynote-1440.mp4" type="video/mp4"></video><video class="reel" data-v="p" muted loop playsinline preload="none" poster="images/eh/x-g-keynote-390-first.webp" width="780" height="1688" aria-hidden="true"><source src="images/eh/x-scroll-keynote-390.mp4" type="video/mp4"></video><span>About the Keynote</span></button></li>
+            <li><button class="eh-tile" type="button" aria-label="Open the Meet the Band page, full length"><video class="reel" data-v="d" muted loop playsinline preload="none" poster="images/eh/x-g-band-1440-first.webp" width="1280" height="800" aria-hidden="true"><source src="images/eh/x-scroll-band-1440.mp4" type="video/mp4"></video><video class="reel" data-v="p" muted loop playsinline preload="none" poster="images/eh/x-g-band-390-first.webp" width="780" height="1688" aria-hidden="true"><source src="images/eh/x-scroll-band-390.mp4" type="video/mp4"></video><span>Meet the Band</span></button></li>
+            <li><button class="eh-tile" type="button" aria-label="Open the Sponsorship page, full length"><video class="reel" data-v="d" muted loop playsinline preload="none" poster="images/eh/x-g-sponsorship-1440-first.webp" width="1280" height="800" aria-hidden="true"><source src="images/eh/x-scroll-sponsorship-1440.mp4" type="video/mp4"></video><video class="reel" data-v="p" muted loop playsinline preload="none" poster="images/eh/x-g-sponsorship-390-first.webp" width="780" height="1688" aria-hidden="true"><source src="images/eh/x-scroll-sponsorship-390.mp4" type="video/mp4"></video><span>Sponsorship</span></button></li>
+            <li><button class="eh-tile" type="button" aria-label="Open the FAQ page, full length"><video class="reel" data-v="d" muted loop playsinline preload="none" poster="images/eh/x-g-faq-1440-first.webp" width="1280" height="800" aria-hidden="true"><source src="images/eh/x-scroll-faq-1440.mp4" type="video/mp4"></video><video class="reel" data-v="p" muted loop playsinline preload="none" poster="images/eh/x-g-faq-390-first.webp" width="780" height="1688" aria-hidden="true"><source src="images/eh/x-scroll-faq-390.mp4" type="video/mp4"></video><span>FAQ</span></button></li>
+          </ul>
+          <div class="eh-arrs"><button class="eh-arr" type="button" data-dir="-1" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="eh-arr" type="button" data-dir="1" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        </div>
+      </div>
+      <i class="eh-hz" aria-hidden="true"></i>
+    </div>
+
+    <div class="eh-quiet">
+      <div class="wrap">
+        <div class="eg eh-end">
+          <dl class="eh-credits rise" style="--c:1/7">
+            <div><dt>Original visual identity</dt><dd>Joel Hoffman, Creative Manager, VFTCB</dd></div>
+            <div><dt>Digital redesign and creative direction</dt><dd>Aja Cramer</dd></div>
+            <div><dt>AI-assisted development</dt><dd>Claude Code</dd></div>
+          </dl>
+          <a class="eh-backc rise" href="beyond-the-template.html" style="--c:8/13">
+            <small>Back to the collection</small>
+            <b>Beyond the Template</b>
+            <span>Explore the possibilities of designing beyond a restrictive platform.</span>
+          </a>
+        </div>
+
+        <nav class="btt-nav rise" aria-labelledby="eh-inc">
+          <h2 class="eh-eb eh-ebq" id="eh-inc"><span>In this collection</span></h2>
+          <div data-btt="nav" data-current="eh"></div>
+          <noscript><ul class="btt-list"><li><a href="elevate-together.html">Elevate Together</a></li><li><a href="endless-horizon.html" aria-current="page">Endless Horizon</a></li></ul></noscript>
+        </nav>
+      </div>
+
+      <section class="wrap eh-nextw" aria-label="Next project">
+        <a class="next rise" href="vftcb-membership.html">
+          <div><small>Next project</small><h2>Valley Forge Tourism Membership Journey</h2><p>A connected membership experience for a tourism board, from the first pitch through sign-up, onboarding, and renewal.</p></div>
+          <div class="cover"><img loading="lazy" decoding="async" width="1600" height="1000" class="layer" src="images/cover-vftcb-0.webp" alt=""><img loading="lazy" decoding="async" width="1600" height="1000" class="layer" src="images/cover-vftcb-1.webp" alt=""></div>
+        </a>
+      </section>
+    </div>
+  </section>
+</div>
+<dialog class="eh-dlg" aria-labelledby="eh-dlgt">
+  <div class="eh-dlgh"><p id="eh-dlgt">Home</p><span class="eh-dlgn" aria-live="polite"></span><button class="eh-vbtn" type="button" data-dplay><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg><span>Play the scroll</span></button></div>
+  <div class="eh-dlgb" tabindex="0"></div>
+  <div class="eh-dlgf"><button class="eh-vbtn" type="button" data-dprev>Previous</button><button class="eh-vbtn eh-dclose" type="button" data-dclose>Close</button><button class="eh-vbtn" type="button" data-dnext>Next</button></div>
+</dialog>

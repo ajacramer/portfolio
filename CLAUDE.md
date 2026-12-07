@@ -16,16 +16,19 @@ Read this before changing anything on the site. It records how the site is built
 | `vftcb-membership.html` | VFTCB hub page linking the 4 mini projects |
 | `vftcb-presentation.html`, `vftcb-signup.html`, `vftcb-coop.html`, `vftcb-renewal.html` | VFTCB mini projects |
 | `freedom-from-hunger.html`, `beyond-barriers.html`, `last-chance-getaways.html`, `membership-dashboard.html` | Case studies |
+| `beyond-the-template.html` | Beyond the Template, the collection page for event website redesigns on a restrictive platform (one home page card) |
+| `elevate-together.html`, `endless-horizon.html` | The collection's mini case studies. Generated: don't edit by hand, see "Beyond the Template" below |
+| `js/btt-collection.js` | The collection list: one entry per mini case study drives the parent's hero and rows and every mini's "In this collection" row |
 | `membership-dashboard.html` | Also the reference page for new case studies (see `case-study-kit/`) |
 | `dashboard-demo/` | Clickable sample of the membership dashboard (noindex, not in the sitemap). Built from `dashboard-demo/` in the repo root, see its README |
-| `images/` | All images and videos, one folder per project (`vftcb/`, `ffh/`, `bb/`, `lcg/`, `deck/`, `landing/`, `dash/`) |
+| `images/` | All images and videos, one folder per project (`vftcb/`, `ffh/`, `bb/`, `lcg/`, `deck/`, `landing/`, `dash/`, `eh/`, `btt/`, `elevate/`), plus `share/` for link preview images |
 | `services/` | Services overview page, linked in the main nav (generated, see below) |
 | `web-design/` | SEO landing pages (see below) |
 | `sitemap.xml`, `robots.txt` | For search engines |
 | `images/share-card.jpg` | Link preview image (1200×630) |
 | `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png` | Site icon: an "A" plus a lilac dot on navy |
 
-"View the next project" order: VFTCB hub → Membership Progress Dashboard → Freedom From Hunger → Last Chance Getaways → Beyond Barriers → VFTCB hub. The VFTCB minis go Presentation → Sign-up → Co-op → Renewal.
+"View the next project" order (follows the home page deck, Dec 2026): Membership Progress Dashboard → Beyond the Template → VFTCB hub (Membership Journey) → Freedom From Hunger → Last Chance Getaways → Beyond Barriers ("Back to the top") → Membership Progress Dashboard. The Beyond the Template minis (Elevate Together, Endless Horizon) end with an "In this collection" row, then the Membership Journey card. The VFTCB minis go Presentation → Sign-up → Co-op → Renewal.
 
 ## Rules Aja has set (always follow)
 **Name**
@@ -42,6 +45,8 @@ Read this before changing anything on the site. It records how the site is built
 - Never invent numbers or stats.
 - Headers must not sound AI-written.
 - Credit the colleague as "a colleague at VFTCB". Never name her.
+- Exception: on the Endless Horizon page, Aja asked to credit the original event brand by name to Joel Hoffman, Creative Manager, VFTCB.
+- Exception (Dec 2026): on the Beyond the Template and Elevate Together pages, Aja approved crediting the Elevate Together identity by name to Sophia Jang, Creative Associate, VFTCB. Every mention of her name links to her portfolio, https://sophiajang.com/ (Aja, Dec 7). Joel Hoffman is credited by name across the collection too (no link yet; Aja will share one if she finds it).
 
 **Handwritten notes**
 - Only add notes where she asks for them.
@@ -123,3 +128,12 @@ Claude then:
 - **Last Chance Getaways:** her copy says "Twenty fictional five-star reviews", but the site shows five reviews with mixed star ratings.
 - **Last Chance Getaways:** the recording doesn't show where the countdown comes from.
 - **Share cards for project pages:** only the home page has one so far.
+
+## Beyond the Template (collection)
+- Three pages: `beyond-the-template.html` (the parent) and two mini case studies, `elevate-together.html` and `endless-horizon.html`.
+- They are generated. Each page's parts live in `btt-build/<page>/` in the repo root (not public): `head.json`, `page.css`, `main.html`, `page.js`. `btt-build/shell/` holds the shared header, footer, fonts, CSS and scripts. Run `python3 btt-build/assemble.py parent|elevate|eh` to rebuild a page into `site/`.
+- Web cuts of the recordings and stills are made by `btt-build/elevate/prep_assets.py` and `btt-build/eh/prep_assets.py` from source captures kept outside the repo. Share cards come from `btt-build/share.py` (house style, needs the local server).
+- Every visual carries a label saying what it is ("Redesign, test copy", "Portfolio animation", "Interactive demonstration", "Original site"). The redesigns were made on test copies of the event sites; the original event sites were never changed.
+- Adding a project to the collection: one entry in `js/btt-collection.js` with finished assets. No placeholders.
+- `btt-build/README.md` and `BUILD-STATUS-beyond-the-template.md` record how the pages were built and what is still open.
+

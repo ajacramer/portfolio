@@ -1,0 +1,15 @@
+<script>
+(()=>{const h=document.querySelector("header.top,header.site-top"),b=h&&h.querySelector(".menu-btn"),n=document.getElementById("main-nav");if(!b||!n)return;
+/* keep the main action in reach on phones: a Contact button beside Menu (points at this page's own form when it has one) */
+const nc=[...n.querySelectorAll("a")].find(a=>/contact/i.test(a.textContent));if(nc&&!h.querySelector(".menu-cta")){const f=document.querySelector("form[name=work-with-me]"),sec=f&&f.closest("[id]");
+const c=document.createElement("a");c.className="menu-cta";c.textContent=nc.textContent.trim();c.href=sec?"#"+sec.id:nc.getAttribute("href");b.before(c);}
+const set=o=>{h.classList.toggle("menu-open",o);document.documentElement.classList.toggle("menu-lock",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Close menu":"Open menu");};
+b.addEventListener("click",e=>{e.stopPropagation();set(!h.classList.contains("menu-open"));if(h.classList.contains("menu-open"))n.querySelector("a").focus({preventScroll:true});});
+n.addEventListener("click",e=>{if(e.target.closest("a"))set(false);});
+document.addEventListener("click",e=>{if(!h.contains(e.target))set(false);});
+document.addEventListener("keydown",e=>{if(!h.classList.contains("menu-open"))return;
+  if(e.key==="Escape"){set(false);b.focus();return;}
+  if(e.key==="Tab"){const f=[b,...n.querySelectorAll("a")],i=f.indexOf(document.activeElement);
+    if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus();}}});
+addEventListener("resize",()=>{if(innerWidth>640)set(false);});})();
+</script>
