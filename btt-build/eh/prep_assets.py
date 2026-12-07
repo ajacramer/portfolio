@@ -1,7 +1,7 @@
 """Web cuts for the Endless Horizon mini case study, from the event 8 (test copy) captures.
 Run from the session folder: .venv/bin/python -I portfolio/btt-build/eh/prep_assets.py
 Sources (not in the repo): after/eh/ (captures, lossless PNGs in png/), the 2026 annual report PDF.
-Writes site/images/eh/ (new files only; the PR 3 files there are left alone) and the share image.
+Writes site/images/eh/ (new files only; the PR 3 files there are left alone).
 Privacy: colleagues' email addresses on the FAQ are blurred in every FAQ still (positions read from the
 test page's mailto links at 1440 and 390). Aja's own address stays (approved). The FAQ scroll recording
 is not used, because it can't be blurred cleanly."""
@@ -102,9 +102,5 @@ for p in PAGES:
         save(Image.open(SRC / f"eh-{p}-scroll-1440.webp"), f"x-scroll-{p}-1440.webp")
 print("tile heights", sizes)
 
-# share image: the home fold, 1200 x 630
-im = Image.open(PNG / "eh-home-fold-1440.png").convert("RGB"); k = im.width / 1440
-im = im.crop((0, round(60 * k), im.width, round(60 * k + im.width * 630 / 1200))).resize((1200, 630), Image.LANCZOS)
-(ROOT / "portfolio/site/images/share").mkdir(exist_ok=True)
-im.save(ROOT / "portfolio/site/images/share/share-endless-horizon.jpg", quality=86)
+# share image: made by btt-build/share.py in the portfolio house style (not here)
 print("done")
