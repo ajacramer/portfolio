@@ -37,6 +37,7 @@ window.BTT = [
     fonts: "https://fonts.googleapis.com/css2?family=League+Gothic&family=Michroma&display=swap",
     href: "endless-horizon.html",
     desc: "An exploration of typography, scale, composition and immersive brand expression.",
+    navDesc: "An entirely different approach to event website design, exploring bold typography, scale and cinematic brand expression.", /* the minis' collection row (Elevate brief) */
     reel: "images/btt/hero-eh.mp4",
     poster: "images/btt/hero-eh.webp",
     posterSm: "images/btt/hero-eh-sm.webp",
@@ -115,7 +116,7 @@ window.BTT = [
     el.innerHTML = `<ul class="btt-list">${L.map(e => `
       <li class="zone-${e.slug}"><a href="${e.href}"${e.slug === cur ? ' aria-current="page"' : ""}>
         <img loading="lazy" decoding="async" src="${e.posterSm}" width="640" height="400" alt="">
-        <span class="btt-meta">${nm(e)}<span class="btt-d">${esc(e.desc)}</span><span class="btt-st">${esc(e.type)} / ${esc(e.status)}${e.slug === cur ? " / You're here" : ""}</span></span>
+        <span class="btt-meta">${nm(e)}<span class="btt-d">${esc(e.navDesc || e.desc)}</span><span class="btt-st">${esc(e.type)} / ${esc(e.status)}${e.slug === cur ? " / You're here" /* Claude draft */ : ""}</span></span>
       </a></li>`).join("")}</ul>`;
     near(el, () => L.forEach(font));
   });

@@ -41,7 +41,7 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 - [x] Briefs final; ENDLESS 390 checked (invisible trailing tracking, no change, no recapture)
 - [x] Branch created from PR 3, rebased on main
 - [x] Parent page `beyond-the-template.html`: first build done (commit 665f701), checked at 1440 and 390, zones verified on real scroll. Still to check: 1024, 768, 320, reduced motion, keyboard.
-- [ ] Elevate Together `elevate-together.html`
+- [x] Elevate Together `elevate-together.html`: first build done (see log), checked at 1440 and 390 plus reduced motion; viewer, tabs, toggles tested by script. Still to check: 1024, 768, 320, keyboard by hand.
 - [ ] Endless Horizon `endless-horizon.html` rebuilt
 - [ ] Home card (second in the deck), `PROJECTS` array, next-project loop (Dashboard → BtT → Membership Journey → FFH → LCG → BB → Dashboard), sitemap, share images
 - [ ] `CLAUDE.md`: Sophia exception, next-project order line
@@ -56,15 +56,25 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 - Fold wipe hint: the brief says "eases to about 80%"; built as the divider moving to show 80% of the redesign (divider at 20% from the left). Flip in `btt-build/parent/page.js` if she meant the other way.
 - Claude-draft wording on the parent (each marked `<!-- Claude draft -->` or listed here): strip credit "Designed by Creative Associate Sophia Jang."; screen-reader summary of the CSS box; section labels "The challenge", "Creative problem-solving", "Creative versatility", "The methodology" (from the brief's section names); small labels "From my Design Field Guide", "The growing playbook"; frame/alt text; "You're here" on the minis' collection row; section-nav names.
 - Elevate card at the end of 03 keeps linen colors on its own so it reads whichever zone is active.
+- **Elevate Together page:**
+  - Handwritten notes: all nine from the brief's table are on the page (the brief says "about six"; Aja picks). The optional ones ("A moment to pause.", "Reimagined for mobile, not just resized.", "Finish animation sooner.", the espresso-blocks note) are left out.
+  - Round 20 and 21 quotes are set as small italic captions under the timing frames, not handwritten.
+  - Small berry text on the paper bands uses #B8145A (berry #D61969 is 4.31:1 on paper #F4EDE5, under AA); large headings keep #D61969.
+  - Banner decomposition: built in the page as specced. On phones it plays in the same 16:10 stage inside the 4-column frame rather than a stacked version. Step labels under it are Claude draft.
+  - Copper vine B (espresso) is the option the vine note sits under.
+  - Menu inset shows only in the gallery's Phone view (brief: "one small inset in the phone view").
+  - Arch outline: one continuous copper line traced over all four frames (arch tops joined along the bottom edge).
+  - Claude-draft wording on the page is marked `<!-- Claude draft -->` in `btt-build/elevate/main.html`: movement eyebrows (II / The source ...), figure sub-captions, decomposition step labels, detail-crop captions, "As built" / "With the grid", grid note, timing captions for Rounds 17 and 22, gallery hint, menu caption, testing line, registration disclaimer.
 
 ## Next steps (in order)
 
-1. Elevate Together page (`btt-build/elevate/`, from the Elevate brief). Pay particular attention to pacing, whitespace and hierarchy.
-2. Endless Horizon rebuild (`btt-build/eh/`, from the EH brief).
-3. Wiring: home card, loop, sitemap, share images, CLAUDE.md.
-4. Checks at 1440, 1024, 768, 390, 320; reduced motion; keyboard.
+1. Endless Horizon rebuild (`btt-build/eh/`, from the EH brief).
+2. Wiring: home card, loop, sitemap, share images, CLAUDE.md.
+3. Checks at 1440, 1024, 768, 390, 320; reduced motion; keyboard.
 
 ## Log (newest first)
+
+- Dec 6: Elevate Together first build: all seven movements in `btt-build/elevate/`, assets in `site/images/elevate/` (32 MB, made by `btt-build/elevate/prep_assets.py`). Collection row uses `navDesc` for Endless Horizon.
 
 - Dec 6: parent page first build (665f701); build parts moved into `btt-build/`.
 
