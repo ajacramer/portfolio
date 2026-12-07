@@ -1,0 +1,39 @@
+# Eventsforce website design page: build status and design log
+
+Branch `eventsforce-services`, draft PR. Page: `/web-design/eventsforce/`. Nothing merges or publishes until Aja approves.
+
+## How it's built
+- Source: `btt-build/efsvc/` (`head.json`, `main.html`, `page.css`, `page.js`), assembled with the portfolio shell: `python3 btt-build/assemble.py efsvc` writes `site/web-design/eventsforce/index.html`. Don't hand-edit the output.
+- `assemble.py` now handles pages in sub-folders (links made absolute) and a `logo` option ("Aja Cramer Designs", like the other service pages). Every build prints the terms still marked "to confirm".
+- The showcase reads `site/js/btt-collection.js`: each entry's `svc` block (three words, palette, phone reel, optional poster) plus its name, font, reel, credit and link. A new event example is one new entry there, nothing else.
+- Hub, footers and "Looking for something else?": `landing-pages/build.py` (`CUSTOM` list and the new "Event websites" group). Run `python3 build.py --repo ../site` from `landing-pages/`; it also syncs the footer in `btt-build/shell/footer.html` and this page.
+- Inquiry form: separate Netlify form `eventsforce-inquiry` (honeypot, source page, estimate fields). A failed send shows an error with an email link; it never shows a fake success.
+- Share image: `btt-build/share.py share-eventsforce.jpg`.
+
+## Before publishing (Aja)
+1. Confirm the terms marked "to confirm" (dashed underline on the preview; the build lists them):
+   - post-launch support: 14 days, design-related issues only (proposed)
+   - payment: 50% upfront, 50% on final approval before launch (proposed)
+2. Commercial-use permission for showing the two VFTCB event examples on a sales page.
+3. Netlify: after the first deploy with the new form, check that "eventsforce-inquiry" sends notifications to the same email as "work-with-me" (Netlify can set notifications per form).
+4. Hosting: the page makes no hosting promise. Externally hosted CSS needs long-term hosting, ownership and maintenance terms before it's offered.
+5. Review every line marked "Claude draft" or "Claude edit" in `main.html` comments.
+
+## Decisions (newest first)
+| Date | Decision | Why | Decided by |
+|---|---|---|---|
+| Dec 7 | One week means the first completed design is ready for review, once all materials and access are in | Aja's definition | Aja |
+| Dec 7 | $495 starting price, $50 per extra content page | Pricing | Aja |
+| Dec 7 | 14 days of design-only support; 50/50 payment: both proposed, marked to confirm | Not final yet | Aja |
+| Dec 7 | Separate Netlify form, same destination email | New fields (event and launch dates, estimate) need saving | Aja |
+| Dec 7 | `/web-design/eventsforce/` and an "Event websites" group on the services hub | Fits the existing services structure | Claude suggestion Aja approved |
+| Dec 7 | Eight sections (problem and proof merged; branding folded into pricing as a feature panel) | Less repetition; branding stays a visible extra | Claude suggestion Aja approved |
+| Dec 7 | Signature moments: the sitemap estimator, and the six benefits as numbered pins on real Elevate screens | Aja: "I really like... the interactive sitemap pricing estimator and the annotated visual approach" | Claude suggestion Aja approved |
+| Dec 7 | Hero shows both desktop and phone designs from both events | Aja: showcase the strength of the desktop designs as well as mobile | Aja |
+| Dec 7 | Event styling stays inside the screens, names and swatches; the page stays in the portfolio's look | Aja's direction | Aja |
+| Dec 7 | Photo: aja-kasi | Aja's preference | Aja |
+
+## Log (newest first)
+- **Dec 7, first build.** Page built with all eight sections. Hero: fitted headline across the grid, copy and price at left, two desktop reels and two phones overlapping at right. Problem: before/after wipe of the Elevate home page with the test-copy disclosure. Showcase: one row per collection entry. Benefits: numbered pins on the Elevate home page and three registration phones, linked to the list (hover, focus or tap lights the pin). Pricing: package card, sitemap estimator (chips and an "other pages" counter grow the tree; total updates live; "Use this estimate" fills the form), extras list and the event branding panel. Process: four steps with a drawing line. About with the independence note. FAQ (nine), then the form.
+  - Checked at 1440, 1024, 768, 390 and 320 in headless Chrome: no sideways scroll, fitted headings on the grid edges, no em dashes, no contrast failures, body copy at 16px. Estimator maths tested ($645 for three pages; counter and reset work). Form: errors beside fields, focus moves to the first one; a failed send shows the error state. Reduced motion: videos don't play, the wipe becomes side by side, the steps show at once. Not tested on a real phone, and the Netlify form only works once deployed.
+  - Also: the services hub, every footer and each service page's "Looking for something else?" list link to the page; Beyond the Template ends with "Have an event website that could use a little more personality?" and a link; sitemap and share image added.

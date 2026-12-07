@@ -68,3 +68,8 @@ out = B.parent / "site" / h["file"]
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(html)
 print("wrote", out, len(html))
+# proposed terms still waiting for Aja's OK (class="tbc"): listed on every build so they can't be forgotten
+import re as _re
+tbc = sorted(set(_re.findall(r'data-tbc="([^"]+)"', html)))
+if tbc:
+    print("TO CONFIRM BEFORE PUBLISHING:", *tbc, sep="\n  - ")

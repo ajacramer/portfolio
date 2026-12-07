@@ -320,7 +320,7 @@ def build(p):
 CUSTOM = [
     dict(slug="eventsforce", nav_label="Eventsforce Website Design",
          meta="Custom Eventsforce website design for events, conferences and organizations. Brand-driven layouts, cohesive registration styling and responsive design, starting at $495.",
-         hub_bg='url("/images/btt/after-fold-1440.webp")'),
+         hub_bg='url("/images/landing/eventsforce-hub.webp")'),
 ]
 ALL = CUSTOM + PAGES
 

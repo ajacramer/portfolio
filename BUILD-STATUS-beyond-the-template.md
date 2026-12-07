@@ -89,6 +89,12 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 
 ## Log (newest first)
 
+- **Dec 7, published.** Aja: "can we push this live for now". PR 17 merged to main (3b3635e); all three pages serve on aja-design.com. Still open: the delight reel and arc reel (need her sign-in), small labels on hold, the "Redesign, test copy" label question.
+
+- **Dec 7, phone headings, round 2 (Aja's screenshot of EH "What / if the typography").** Under 600px, if a short word (5 letters or fewer) would sit alone on a line that isn't the last, the fit now takes the next fewer lines without one, as long as they stay at 28px or more. EH is now "What if the typography / became the hero?" at 430 to 320. Desktop, 1024 and 768 unchanged (diffed). Her earlier screenshots of "Giving / their / stories" and "The / functional" were the old page in her phone's cache; the live preview already had them on 2 and 3 lines.
+
+- **Dec 7, phone headings (Aja: "This font is way too huge on mobile, that first white part shouldn't take up 3 lines").** Cause: the fit script went to 4 lines whenever a long colored phrase couldn't reach the minimum size, so short words like "Taking", "cues", "from" each sat alone at the max size. Fix in `shell/js-gridpass.html`, all three pages: (1) when no split reaches the minimum, keep the fewest lines that get the best size; (2) under 600px the minimum is 44px at most; (3) under 600px no line is more than 1.8x the smallest line. "Taking cues from / the surroundings." is now 2 lines at 390 and 320. Desktop, 1024 and 768 line breaks are unchanged (diffed). Still 3 lines at 320: "Taking / "Elevate" / literally." and EH "What / if the typography / became the hero?" (the lone word is held to 1.8x).
+
 - **Dec 7, Elevate phone overlap fixed.** The palette text and swatches (and the wordmark text and picture) are placed side by side in grid row 1 on desktop; on phones they kept that row and drew on top of each other (Aja's screenshot). Under 768 px those pairs now stack, text first. Missed by the overflow audit because nothing went sideways.
 
 - **Dec 7, challenge notes on phones.** "…where did it all go?" is now right-aligned on phones (it was left-aligned under the first note), matching desktop (Aja).
