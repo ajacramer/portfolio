@@ -103,7 +103,7 @@ window.BTT = [
           <h3>${nm(e)}</h3>
           <p class="bt-row-k">${esc(r.kicker)}</p>
           <p>${esc(e.desc)}</p>
-          ${e.href ? `<a class="btn" href="${e.href}">Explore the project <span aria-hidden="true">&rarr;</span></a>` : ""}
+          ${e.href ? `<a class="btn" href="${e.href}">Explore the full project <span aria-hidden="true">&rarr;</span></a>` : ""}
         </div>
         <img class="bt-row-still" loading="lazy" decoding="async" src="${e.still}" width="1920" height="1200" alt="${esc(e.stillAlt)}">
       </article>`; }).join("");
