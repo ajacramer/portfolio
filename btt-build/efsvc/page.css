@@ -333,7 +333,7 @@
   .ef-steps{grid-template-columns:1fr 1fr;row-gap:2.6rem}
   .ef-steps::before{display:none}
   .ef-fh{grid-column:1/-1}.ef-qs{grid-column:1/-1}
-  .ef-il{grid-column:1/-1}.ef-form{grid-column:1/-1}
+  .ef-il{grid-column:1/-1;position:static}.ef-form{grid-column:1/-1}
   .ef-me{grid-column:1/6}.ef-acopy{grid-column:6/13}
 }
 @media (max-width:900px){
