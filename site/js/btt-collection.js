@@ -1,6 +1,6 @@
 /* Beyond the Template: the collection.
    One list drives the parent's hero row, its section 05 rows and the "In this collection" row on every mini page.
-   Adding a project = one entry here, its assets in images/btt/<slug>/ (or images/<slug>/), and a .zone-<slug> token set in the pages' CSS.
+   Adding a project = one entry here, its assets in images/btt/<slug>/ (or images/<slug>/), and nothing else: the parent page keeps the portfolio's look, so projects show their personality only in their media and names.
    Copy in this list is Aja's unless marked "Claude draft". No placeholders: only real, finished entries go here. */
 window.BTT = [
   {
@@ -91,7 +91,7 @@ window.BTT = [
   /* parent section 05: one row per entry that isn't the featured redesign */
   document.querySelectorAll('[data-btt="rows"]').forEach(el => {
     el.innerHTML = L.filter(e => !e.featured && e.row).map(e => { const r = e.row; return `
-      <article class="bt-row zone-${e.slug}" data-zone="${e.slug}">
+      <article class="bt-row zone-${e.slug}">
         <div class="bt-row-intro copy">${r.intro.map(p => `<p>${esc(p)}</p>`).join("")}</div>
         <figure class="bt-row-reel">
           <div class="bt-rframe"><video class="reel bt-dsk" muted loop playsinline preload="none" poster="${r.poster}" width="${r.w}" height="${r.h}" aria-label="${esc(r.reelAlt)}"><source src="${r.reel}" type="video/mp4"></video>

@@ -87,6 +87,14 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 
 ## Log (newest first)
 
+- Dec 7: Aja's first review notes on the parent page, all done:
+  1. First challenge note now reads "So much personality conveyed through the invitation..." (her words; Claude kept the trailing "..." that leads into "...where did it all go?"). The click-through loops while in view (about 11 s a cycle), with a Pause/Play button; reduced motion shows the end state and no button.
+  2. The three number boxes sit just under the dialog's title bar, so "Maximum 32000 characters" is visible at every width (measured at 1440, 1280, 1024, 768; stacked on phones). Smaller boxes at 1024 and under.
+  3. Zones removed: the page keeps the portfolio's navy, type and colors all the way down. Gone: the scroll zone script, zone tokens, Elevate/EH label fonts, the EH gradient behind section 05, the Michroma kicker on collection rows, and the linen colors on the Elevate card. Project names keep their own display fonts (Claude's call: they act as each project's logo; ask Aja if she wants them in League Spartan too). Media keep their own colors.
+  4. Every "Sophia Jang" (and "Sophia's") on the parent and Elevate pages links to https://sophiajang.com/. No link for Joel yet.
+  5. The hosted enhancements On/Off figure and its script and styles are removed. Her two lines of copy about testing the hosted files stay (ask Aja). `images/btt/hosted-on/off.webp` are kept in case she wants it back.
+  6. New section 08 "Work with me" before the next card: fitted heading, two short paragraphs, "Start a conversation" button (home contact form), and links to Attraction & Event Venue Website Design, Interactive Presentation Design and All services. All wording is Claude draft. Later, when an event-platform service page exists, point the first link there.
+
 - Dec 6: Checks. All three pages at 1024, 768, 320 (1440 and 390 earlier): no page-level sideways scroll; every element past the edge sits in a swipe or clipped container; no small taps; no console errors. Keyboard pass (Tab through every stop) on all three, with and without reduced motion: every stop has a visible focus ring, nothing hidden or inert takes focus, and with reduced motion every `.rise` block is visible. Home page and the three changed next cards checked at 1440, 390, 320; the flags there (13 px checkbox inputs inside larger labels, a 1 px note overhang at 320, VFTCB inline links) are identical on main, so not from this branch.
 - Dec 6: Wired into the site (4ea4829): home card second in the deck, `PROJECTS`, next-project loop, sitemap, three share cards, CLAUDE.md, card media.
 

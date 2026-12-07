@@ -110,31 +110,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 .spot{color:var(--spot,var(--sun))}
 
 :root{--spot:#B69CFF;--line:rgba(80,140,155,.45);--card:rgba(20,19,42,.4)}
-/* ----- zones: the page takes on each event's personality as it scrolls; the portfolio's nav, type, grid and focus stay ----- */
-body{transition:background-color .6s ease}
-main :is(p,h2,h3,li,span,b,dt,dd,figcaption,small,em){transition:color .6s ease}
-html:not(.zjs) [data-zone=elevate],body[data-zone=elevate]{--z-bg:#F8F3EC;--paper:#4A3F36;--muted:#5D4F44;--teal-text:#A8124F;--spot:#B8145A;--line:rgba(93,79,68,.22);--card:#F4EDE5}
-html:not(.zjs) [data-zone=eh],body[data-zone=eh]{--z-bg:#0D1B3D;--paper:#FFFFE8;--muted:rgba(255,255,232,.84);--teal-text:#FFD68A;--spot:#F5B74F;--line:rgba(255,214,138,.28);--card:rgba(13,27,61,.6)}
-html:not(.zjs) [data-zone]{background-color:var(--z-bg,var(--navy));color:var(--paper)}
-body[data-zone=elevate]{background-color:#F8F3EC;color:#4A3F36;background-image:radial-gradient(rgba(93,79,68,.09) .7px,transparent 1px)}
-body[data-zone=eh]{background-color:#0D1B3D;color:#FFFFE8}
-/* the nav, section nav and footer keep the portfolio's colors in every zone */
-.top,.secnav,footer,section[aria-label="Next project"]{--paper:#E7E3F1;--muted:#BFC6D6;--teal-text:#62A0AF;--spot:var(--sun)}
-.top{color:#E7E3F1}
-footer{background:var(--navy);color:#E7E3F1}
-section[aria-label="Next project"]{color:#E7E3F1}
-body[data-zone=elevate] section[aria-label="Next project"],body[data-zone=eh] section[aria-label="Next project"]{color:inherit}
-/* focus stays lilac; on linen it gets a navy ring so it still shows */
-body[data-zone=elevate] main :focus-visible{box-shadow:0 0 0 7px #201E43}
-/* zone label fonts */
-section[data-zone=elevate].sec p.label{font-family:'Noto Serif Display',Georgia,serif!important;font-stretch:62.5%;font-weight:800!important;letter-spacing:.08em;font-size:.95rem}
-section[data-zone=eh].sec p.label{font-family:Michroma,sans-serif!important;font-weight:400!important;letter-spacing:.2em;font-size:.72rem}
-/* Endless Horizon: midnight rising to dawn, with a horizon glow at the bottom */
-.bt-05{position:relative;isolation:isolate}
-.bt-05::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .6s ease;
-  background:radial-gradient(120% 40% at 50% 104%,rgba(245,183,79,.55),rgba(217,123,168,.32) 40%,transparent 72%),linear-gradient(#0D1B3D,#243B73 58%,#4A4E91)}
-html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
-.bt-05::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#F5B74F 30%,#FFD68A 50%,#D97BA8 70%,transparent);opacity:.9}
+/* Aja (Dec 7): the page keeps the portfolio's look all the way down; projects show their personality only inside their screenshots, reels and names. */
 
 /* ----- 01 hero ----- */
 .bt-intro{padding-bottom:clamp(3rem,7vw,5rem)}
@@ -213,7 +189,8 @@ html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
 .bt-dlg{grid-column:1/8;grid-row:1;margin:0}
 .bt-dlg img{width:100%;border-radius:12px;box-shadow:0 0 0 1.5px rgba(80,140,155,.45),0 30px 60px -30px rgba(10,9,30,.85)}
 .bt-dlg figcaption{margin-top:.6rem}
-.bt-nums{grid-column:6/13;grid-row:1;z-index:2;list-style:none;margin:0;padding:0;display:grid;gap:12px}
+/* Aja (Dec 7): the boxes sit high, just under the dialog's title bar, so the "Maximum 32000 characters" note stays visible */
+.bt-nums{grid-column:6/13;grid-row:1;align-self:start;z-index:2;list-style:none;margin:5.5% 0 0;padding:0;display:grid;gap:12px}
 .bt-nums li{display:grid;grid-template-columns:minmax(7.5rem,auto) minmax(0,1fr);align-items:baseline;gap:1.1rem;padding:1rem 1.3rem;border-radius:14px;background:rgba(26,24,56,.94);box-shadow:inset 0 0 0 1.5px rgba(182,156,255,.35);backdrop-filter:blur(6px)}
 .bt-nums b{font:800 clamp(2.4rem,4.6vw,3.8rem)/.9 var(--head);letter-spacing:-.04em;color:var(--sun);text-align:right;font-variant-numeric:tabular-nums}
 .bt-nums span{font:600 1.1rem/1.3 var(--head)}
@@ -273,12 +250,12 @@ html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
 .bt-sv>figcaption.bt-ev{display:block;margin-top:.6rem}
 .bt-mob{display:none!important}
 .bt-wipe-sm{aspect-ratio:1440/1186}
-.bt-card{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;margin-top:clamp(4rem,9vw,7rem);padding:clamp(1.4rem,3vw,2.4rem);border-radius:22px;text-decoration:none;background:#F4EDE5;color:#4A3F36;box-shadow:inset 0 0 0 1.5px rgba(93,79,68,.22);transition:box-shadow .25s}
-.bt-card:hover{box-shadow:inset 0 0 0 2px #B8145A}
+.bt-card{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;margin-top:clamp(4rem,9vw,7rem);padding:clamp(1.4rem,3vw,2.4rem);border-radius:22px;text-decoration:none;background:var(--card);color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .25s}
+.bt-card:hover{box-shadow:inset 0 0 0 2px var(--sun)}
 .bt-card-t{grid-column:1/6}
-.bt-card h3{font-size:clamp(2.6rem,5vw,4.4rem);line-height:.95;letter-spacing:0;color:#B8145A}
-.bt-card p{margin:.9rem 0 1.4rem;font-size:1.08rem;line-height:1.55;color:#5D4F44}
-.bt-card img{grid-column:6/13;border-radius:12px;box-shadow:0 20px 40px -24px rgba(40,30,20,.5)}
+.bt-card h3{font-size:clamp(2.6rem,5vw,4.4rem);line-height:.95;letter-spacing:0;color:var(--paper)}
+.bt-card p{margin:.9rem 0 1.4rem;font-size:1.08rem;line-height:1.55;color:var(--muted)}
+.bt-card img{grid-column:6/13;border-radius:12px;box-shadow:0 0 0 1.5px var(--line),0 30px 60px -30px rgba(10,9,30,.85)}
 
 /* ----- 04 creative problem-solving ----- */
 .bt-c6{grid-column:1/8;margin-top:clamp(1.2rem,2.4vw,1.8rem)}
@@ -305,18 +282,6 @@ html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
 .bt-link path{fill:none;stroke:var(--sun);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.45,0,.2,1)}
 .bt-boxes.link .bt-link path{stroke-dashoffset:0}
 .calm .bt-link path{transition:none}
-.bt-host{margin:clamp(1.8rem,3.5vw,2.6rem) 0 0}
-.bt-host-bar{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem;font:700 1rem/1 var(--head)}
-.bt-sw{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 .35rem;border:0;border-radius:999px;background:rgba(20,19,42,.55);box-shadow:inset 0 0 0 1.5px rgba(182,156,255,.45);color:var(--muted);font:700 .9rem/1 var(--head);cursor:pointer}
-.bt-sw span{position:relative;z-index:1;padding:.75rem 1rem;transition:color .25s}
-.bt-sw i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--sun);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.bt-sw[aria-checked=true] .bt-sw-on,.bt-sw[aria-checked=false] .bt-sw-off{color:var(--ink)}
-.bt-sw[aria-checked=false] i{transform:translateX(100%)}
-.bt-host-f{position:relative;aspect-ratio:1920/1547;border-radius:14px;overflow:hidden;background:#F8F3EC;box-shadow:0 0 0 1.5px rgba(80,140,155,.45),0 30px 60px -30px rgba(10,9,30,.85)}
-.bt-host-f img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}
-.bt-host.off .bt-h-on{opacity:0}
-.calm .bt-host-f img{transition:none}
-.bt-host figcaption{margin-top:.7rem;display:block}
 
 /* ----- 05 creative versatility (one row per collection entry) ----- */
 .bt-05{padding-bottom:clamp(5rem,11vw,8rem)}
@@ -330,7 +295,7 @@ html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
 .bt-row-copy{grid-column:1/6}
 .bt-row-copy h3{margin:0}
 .bt-row-copy .btt-nm{font-size:clamp(3.2rem,7vw,6rem);line-height:.9;color:var(--paper)}
-.bt-row-k{margin:.8rem 0 1rem!important;font:400 .75rem/1.4 Michroma,var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--teal-text)}
+.bt-row-k{margin:.8rem 0 1rem!important;font:700 .75rem/1.4 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-text)}
 .bt-row-copy p{margin:0 0 1.4rem;font-size:1.08rem;line-height:1.55;color:var(--muted);max-width:40ch}
 .bt-row-still{grid-column:7/13;border-radius:12px;box-shadow:0 0 0 1.5px var(--line),0 30px 60px -30px rgba(5,10,30,.9)}
 
@@ -363,6 +328,7 @@ html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
 
 /* ----- tablets ----- */
 @media (max-width:1024px){
+  .bt-nums{gap:8px}.bt-nums li{padding:.6rem 1rem}.bt-nums b{font-size:2.1rem}
   .bt-hcopy{grid-column:1/-1}.bt-hmeta{grid-column:1/-1;grid-template-columns:2fr 1fr;gap:1.4rem}
   .bt-ct-copy{grid-column:1/-1}.bt-click{grid-column:1/-1}
   .bt-c-intro,.bt-c6{grid-column:1/11}
@@ -398,7 +364,7 @@ html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
   .bt-strip li{flex:0 0 62%;scroll-snap-align:start}
   .bt-strip li.wide{flex-basis:86%;aspect-ratio:1200/628;align-self:center}
   .bt-nums li{grid-template-columns:1fr;gap:.35rem;padding:.9rem 1.1rem}.bt-nums b{text-align:left}
-  .bt-dlg{margin-bottom:-2.5rem}
+  .bt-dlg{margin-bottom:0}.bt-nums{margin-top:0}.bt-nums li{padding:.9rem 1.1rem}.bt-nums b{font-size:clamp(2.4rem,4.6vw,3.8rem)}
   .bt-wipe{aspect-ratio:390/700}
   .bt-wipe-sm{aspect-ratio:1440/1186}
   .bt-wipe-fig figcaption,.bt-sv figcaption:not(.bt-ev){flex-direction:column;gap:.3rem}
@@ -421,6 +387,22 @@ html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
   .bt-m-col{grid-column:1/-1}
 }
 .statement span{color:var(--spot,var(--sun))}
+a.ext{color:inherit;padding:.75em 0;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}a.ext:hover{text-decoration-thickness:3px}
+
+/* ----- 08 work with me ----- */
+.bt-08{padding-top:clamp(5rem,10vw,8rem)}
+.bt-svc{align-items:start;row-gap:2rem}
+.bt-svc-copy{grid-column:1/6}
+.bt-svc-copy .btn{margin-top:.6rem}
+.bt-svc-list{grid-column:7/13;list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+.bt-svc-list li{border-bottom:1.5px solid var(--line)}
+.bt-svc-list a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px;padding:1.2rem .2rem;color:var(--paper);text-decoration:none}
+.bt-svc-list b{display:block;font:700 clamp(1.1rem,1.6vw,1.35rem)/1.2 var(--head)}
+.bt-svc-list small{display:block;margin-top:.35rem;font-size:.95rem;line-height:1.4;color:var(--muted)}
+.bt-svc-list svg{flex:none;width:1.5rem;height:1.5rem;fill:none;stroke:var(--teal-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s,stroke .2s}
+.bt-svc-list a:hover b{color:var(--sun)}.bt-svc-list a:hover svg{stroke:var(--sun);transform:translateX(4px)}
+@media (max-width:1024px){.bt-svc-copy{grid-column:1/7}.bt-svc-list{grid-column:7/13}}
+@media (max-width:767px){.bt-svc-copy,.bt-svc-list{grid-column:1/-1}}
 
 </style>
 </head>
@@ -490,8 +472,8 @@ html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
             <svg class="bt-carr" viewBox="0 0 120 40"><path d="M6 24 C 40 8, 80 8, 108 20" pathLength="1"/><path d="M98 11 L 110 20 L 97 27" pathLength="1"/></svg>
           </div>
           <p class="sr">An email invitation for Elevate Together, full of the event's branding, and the original event website it led to: a plain template with a banner image.</p>
-          <div class="bt-cnotes" aria-hidden="true"><p class="bt-n bt-n1"><span class="bt-hw">So much personality here...</span></p><p class="bt-n bt-n2"><span class="bt-hw">...where did it all go?</span></p></div>
-          <div class="bt-cbar"><span class="bt-ev" data-cl>Original brand materials</span><button class="bt-replay" type="button">Replay</button></div>
+          <div class="bt-cnotes" aria-hidden="true"><p class="bt-n bt-n1"><span class="bt-hw">So much personality conveyed through the invitation...</span></p><p class="bt-n bt-n2"><span class="bt-hw">...where did it all go?</span></p></div>
+          <div class="bt-cbar"><span class="bt-ev" data-cl>Original brand materials</span><button class="bt-pp" type="button" data-cpp aria-label="Pause the animation"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button></div>
           <figcaption>Portfolio animation using the original invitation and website.</figcaption>
         </figure>
       </div>
@@ -502,7 +484,7 @@ html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
           <li><img src="images/btt/brand-email-4.webp" width="800" height="2590" loading="lazy" decoding="async" alt="The Full Schedule email on a botanical background"></li>
           <li class="wide"><img src="images/btt/brand-social.webp" width="1200" height="628" loading="lazy" decoding="async" alt="The Elevate Together social graphic"></li>
         </ul>
-        <figcaption><span class="bt-ev">Original brand materials</span> Designed by Creative Associate Sophia Jang.<!-- Claude draft: credit line --></figcaption>
+        <figcaption><span class="bt-ev">Original brand materials</span> Designed by Creative Associate <a class="ext" href="https://sophiajang.com/" rel="noopener">Sophia Jang</a>.<!-- Claude draft: credit line --></figcaption>
       </figure>
       <div class="bt-g bt-limits">
         <figure class="bt-dlg rise">
@@ -519,13 +501,13 @@ html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
     </div>
   </section>
 
-  <!-- 03 The transformation (Elevate zone) -->
-  <section class="sec bt-03" id="transformation" data-zone="elevate" data-nav="The transformation" aria-labelledby="s03">
+  <!-- 03 The transformation -->
+  <section class="sec bt-03" id="transformation" data-nav="The transformation" aria-labelledby="s03">
     <div class="wrap">
       <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label">Featured redesign / Elevate Together</p><h2 data-fit="28,96" id="s03">From invitation <span class="spot">to experience.</span></h2></div></div>
       <div class="bt-g">
         <div class="copy bt-c-intro rise">
-          <p>For VFTCB's inaugural women's event, Creative Associate Sophia Jang had established a sophisticated visual identity through editorial typography, botanical illustrations, rich colors and estate photography.</p>
+          <p>For VFTCB's inaugural women's event, Creative Associate <a class="ext" href="https://sophiajang.com/" rel="noopener">Sophia Jang</a> had established a sophisticated visual identity through editorial typography, botanical illustrations, rich colors and estate photography.</p>
           <p>My goal was to translate her creative vision into a digital experience that felt just as considered as the materials that introduced it.</p>
         </div>
       </div>
@@ -593,8 +575,8 @@ html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
     </div>
   </section>
 
-  <!-- 04 Creative problem-solving (portfolio navy) -->
-  <section class="sec bt-04" id="problem-solving" data-zone="base" data-nav="Problem-solving" aria-labelledby="s04">
+  <!-- 04 Creative problem-solving -->
+  <section class="sec bt-04" id="problem-solving" data-nav="Problem-solving" aria-labelledby="s04">
     <div class="wrap">
       <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s04">Creative problem-solving</p><h2 data-fit="28,96" id="s04">A big design vision. <span class="spot">A very small CSS box.</span></h2></div></div>
       <div class="bt-g">
@@ -627,20 +609,12 @@ html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
           <p>I tested exactly that. The layout, typography and color remained intact. Only the motion and some decorative artwork were lost.</p>
         </div>
       </div>
-      <figure class="bt-host rise" data-host>
-        <div class="bt-host-bar"><span id="bt-hl">Hosted enhancements</span><button type="button" role="switch" aria-checked="true" aria-labelledby="bt-hl" class="bt-sw"><span class="bt-sw-on">On</span><span class="bt-sw-off">Off</span><i aria-hidden="true"></i></button></div>
-        <div class="bt-host-f">
-          <img class="bt-h-on" src="images/btt/hosted-on.webp" width="1920" height="1547" loading="lazy" decoding="async" alt="The schedule and experiences on the redesigned home page, with the schedule arc, copper vines, a sprig and five round experience icons">
-          <img class="bt-h-off" src="images/btt/hosted-off.webp" width="1920" height="1547" loading="lazy" decoding="async" alt="The same section with the hosted files off: the layout, type and color hold, but the arc, vines, sprig and icons are gone and the icon frames lose their round shape">
-        </div>
-        <figcaption class="bt-ev" aria-live="polite" data-hcap>Redesign, test copy</figcaption>
-      </figure>
       <p class="statement bt-st rise">More room for creativity, <span>without compromising the core experience.</span></p>
     </div>
   </section>
 
-  <!-- 05 Creative versatility (each entry in its own zone) -->
-  <section class="sec bt-05" id="versatility" data-zone="eh" data-nav="Versatility" aria-labelledby="s05">
+  <!-- 05 Creative versatility -->
+  <section class="sec bt-05" id="versatility" data-nav="Versatility" aria-labelledby="s05">
     <div class="wrap">
       <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label">Creative versatility</p><h2 data-fit="28,96" id="s05">Same platform. <span class="spot">A completely different personality.</span></h2></div></div>
       <div class="bt-rows" data-btt="rows"></div>
@@ -649,7 +623,7 @@ html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
   </section>
 
   <!-- 06 The methodology -->
-  <section class="sec bt-06" id="method" data-zone="base" data-nav="Method" aria-labelledby="s06">
+  <section class="sec bt-06" id="method" data-nav="Method" aria-labelledby="s06">
     <div class="wrap">
       <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s06">The methodology</p><h2 data-fit="28,96" id="s06">Building something <span class="spot">I can build on.</span></h2></div></div>
       <div class="bt-g">
@@ -689,9 +663,28 @@ html:not(.zjs) .bt-05::before,body[data-zone=eh] .bt-05::before{opacity:1}
   </section>
 
   <!-- 07 Closing -->
-  <section class="sec bt-07" data-zone="base" aria-label="Closing">
+  <section class="sec bt-07" aria-label="Closing">
     <div class="wrap">
       <p class="bt-close rise" data-fit="34,220,1">Standardize the process, <span class="spot">not the personality.</span></p>
+    </div>
+  </section>
+
+  <!-- 08 Work with me: leads to the services pages (Aja asked for an ending that leads to services, Dec 7). All wording here is Claude draft. -->
+  <section class="sec bt-08" id="work-with-me" data-nav="Work with me" aria-labelledby="s08">
+    <div class="wrap">
+      <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s08">Work with me</p><h2 data-fit="28,96" id="s08">Stuck inside a template? <span class="spot">Let's make it yours.</span></h2></div></div>
+      <div class="bt-g bt-svc">
+        <div class="copy bt-svc-copy rise">
+          <p>The same approach works anywhere a brand has to live inside someone else's system, from event platforms to website builders.</p>
+          <p>If your event, venue or organization deserves more than the default, let's talk about what it could become.</p>
+          <p><a class="btn" href="index.html#contact">Start a conversation <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+        <ul class="bt-svc-list rise" aria-label="Related services">
+          <li><a href="/web-design/attractions-events/"><span><b>Attraction &amp; Event Venue Website Design</b><small>Websites for venues, attractions and events</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="/web-design/presentations/"><span><b>Interactive Presentation Design</b><small>Pitch decks and browser-based presentations</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li>
+          <li><a href="/services/"><span><b>All services</b><small>Websites, presentations and digital graphics</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -757,13 +750,6 @@ const icon = (b, paused, what) => { b.querySelector("svg").innerHTML = paused ? 
 const seen = (el, fn, th = .4) => { if(!el) return; const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); fn(); } }, {threshold: th}); io.observe(el); };
 const fmt = n => n.toLocaleString("en-US");
 
-/* zones: the section at the middle of the screen sets the page's colors */
-document.documentElement.classList.add("zjs");
-const secs = [...document.querySelectorAll("main > section")];
-let zr = 0;
-const zone = () => { zr = 0; const mid = innerHeight / 2; let z = "base"; for(const s of secs){ const r = s.getBoundingClientRect(); if(r.top <= mid && r.bottom > mid){ z = s.dataset.zone || "base"; break; } } if(z === "base") delete document.body.dataset.zone; else document.body.dataset.zone = z; };
-addEventListener("scroll", () => { if(!zr) zr = requestAnimationFrame(zone); }, {passive: true}); addEventListener("resize", zone); zone();
-
 /* 01 hero: desktop plays two reels together; phones crossfade one frame every 5 s; chips pick one and stop it */
 (() => {
   const H = document.querySelector(".bt-intro"); if(!H) return;
@@ -786,20 +772,25 @@ addEventListener("scroll", () => { if(!zr) zr = requestAnimationFrame(zone); }, 
   if(!rm) setInterval(() => { if(picked || !phone.matches || document.hidden) return; show((k + 1) % F.length); }, 5000);
 })();
 
-/* 02 the click-through: a portfolio animation, once at 40% in view, with Replay */
+/* 02 the click-through: a portfolio animation that loops while in view (Aja, Dec 7), with Pause */
 (() => {
   const W = document.querySelector("[data-click]"); if(!W) return;
-  const st = W.querySelector(".bt-cstage"), em = W.querySelector(".bt-cemail"), img = em.querySelector("img"), lab = W.querySelector("[data-cl]");
+  const st = W.querySelector(".bt-cstage"), em = W.querySelector(".bt-cemail"), img = em.querySelector("img"), lab = W.querySelector("[data-cl]"), pp = W.querySelector("[data-cpp]");
   const BTN = 1173 / 1270; /* the Get Tickets button, as a share of the email's height */
   const place = () => { const Hs = st.clientHeight, Hi = em.clientWidth * 1270 / 800; const ey = Math.max(-(Hi - Hs), Math.min(0, -(Hi * BTN - .78 * Hs))); W.style.setProperty("--ey", ey + "px"); W.style.setProperty("--bx", "calc(50% - 6px)"); W.style.setProperty("--by", ((Hi * BTN + ey) / Hs * 100) + "%"); };
-  let T = [];
+  let T = [], on = false, vis = false, held = false;
   const at = (ms, fn) => T.push(setTimeout(fn, ms));
   const reset = () => { T.forEach(clearTimeout); T = []; W.dataset.s = "0"; W.classList.remove("n1", "n2"); lab.textContent = "Original brand materials"; };
-  const run = () => { reset(); place(); at(400, () => W.classList.add("n1")); at(900, () => W.dataset.s = "1"); at(2900, () => W.dataset.s = "2"); at(4100, () => W.dataset.s = "3"); at(4350, () => { W.dataset.s = "2"; }); at(4500, () => { W.dataset.s = "4"; lab.textContent = "Original site"; }); at(5700, () => W.classList.add("n2")); };
+  const run = () => { reset(); place(); at(400, () => W.classList.add("n1")); at(900, () => W.dataset.s = "1"); at(2900, () => W.dataset.s = "2"); at(4100, () => W.dataset.s = "3"); at(4350, () => { W.dataset.s = "2"; }); at(4500, () => { W.dataset.s = "4"; lab.textContent = "Original site"; }); at(5700, () => W.classList.add("n2"));
+    at(10200, () => W.classList.remove("n1", "n2")); at(10800, run); };
+  const sync = () => icon(pp, !on, "the animation");
+  const start = () => { on = true; run(); sync(); };
+  const stop = () => { on = false; T.forEach(clearTimeout); T = []; sync(); };
   addEventListener("resize", place);
-  if(rm){ W.classList.add("n1", "n2"); lab.textContent = "Original brand materials / Original site"; return; }
-  reset(); seen(W, run, .4);
-  W.querySelector(".bt-replay").addEventListener("click", run);
+  if(rm){ W.classList.add("n1", "n2"); lab.textContent = "Original brand materials / Original site"; pp.remove(); return; }
+  reset(); sync();
+  pp.addEventListener("click", () => { held = on; on ? stop() : start(); });
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if(vis && !on && !held) start(); else if(!vis && on){ stop(); reset(); } }, {threshold: .4}).observe(W);
 })();
 
 /* fold wipes: a real range input; the first one eases once (to show 80% of the redesign) to hint at dragging */
@@ -864,13 +855,6 @@ document.querySelectorAll(".bt-vf .bt-pp,.bt-rframe .bt-pp").forEach(b => {
   }).catch(() => { c1.textContent = "31,660"; c2.textContent = "10,092"; B.classList.add("full"); });
   addEventListener("resize", () => { if(!ready) return; size(); if(linked) draw(); });
   const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); init(); } }, {rootMargin: "400px 0px"}); io.observe(B);
-})();
-
-/* 04 hosted enhancements on/off */
-(() => {
-  const F = document.querySelector("[data-host]"); if(!F) return;
-  const sw = F.querySelector("[role=switch]"), cap = F.querySelector("[data-hcap]");
-  sw.addEventListener("click", () => { const on = sw.getAttribute("aria-checked") !== "true"; sw.setAttribute("aria-checked", on); F.classList.toggle("off", !on); cap.textContent = on ? "Redesign, test copy" : "Hosted files off (test)"; });
 })();
 
 /* 06 the playbook entries draw in one by one */

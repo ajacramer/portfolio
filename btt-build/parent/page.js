@@ -8,13 +8,6 @@ const icon = (b, paused, what) => { b.querySelector("svg").innerHTML = paused ? 
 const seen = (el, fn, th = .4) => { if(!el) return; const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); fn(); } }, {threshold: th}); io.observe(el); };
 const fmt = n => n.toLocaleString("en-US");
 
-/* zones: the section at the middle of the screen sets the page's colors */
-document.documentElement.classList.add("zjs");
-const secs = [...document.querySelectorAll("main > section")];
-let zr = 0;
-const zone = () => { zr = 0; const mid = innerHeight / 2; let z = "base"; for(const s of secs){ const r = s.getBoundingClientRect(); if(r.top <= mid && r.bottom > mid){ z = s.dataset.zone || "base"; break; } } if(z === "base") delete document.body.dataset.zone; else document.body.dataset.zone = z; };
-addEventListener("scroll", () => { if(!zr) zr = requestAnimationFrame(zone); }, {passive: true}); addEventListener("resize", zone); zone();
-
 /* 01 hero: desktop plays two reels together; phones crossfade one frame every 5 s; chips pick one and stop it */
 (() => {
   const H = document.querySelector(".bt-intro"); if(!H) return;
@@ -37,20 +30,25 @@ addEventListener("scroll", () => { if(!zr) zr = requestAnimationFrame(zone); }, 
   if(!rm) setInterval(() => { if(picked || !phone.matches || document.hidden) return; show((k + 1) % F.length); }, 5000);
 })();
 
-/* 02 the click-through: a portfolio animation, once at 40% in view, with Replay */
+/* 02 the click-through: a portfolio animation that loops while in view (Aja, Dec 7), with Pause */
 (() => {
   const W = document.querySelector("[data-click]"); if(!W) return;
-  const st = W.querySelector(".bt-cstage"), em = W.querySelector(".bt-cemail"), img = em.querySelector("img"), lab = W.querySelector("[data-cl]");
+  const st = W.querySelector(".bt-cstage"), em = W.querySelector(".bt-cemail"), img = em.querySelector("img"), lab = W.querySelector("[data-cl]"), pp = W.querySelector("[data-cpp]");
   const BTN = 1173 / 1270; /* the Get Tickets button, as a share of the email's height */
   const place = () => { const Hs = st.clientHeight, Hi = em.clientWidth * 1270 / 800; const ey = Math.max(-(Hi - Hs), Math.min(0, -(Hi * BTN - .78 * Hs))); W.style.setProperty("--ey", ey + "px"); W.style.setProperty("--bx", "calc(50% - 6px)"); W.style.setProperty("--by", ((Hi * BTN + ey) / Hs * 100) + "%"); };
-  let T = [];
+  let T = [], on = false, vis = false, held = false;
   const at = (ms, fn) => T.push(setTimeout(fn, ms));
   const reset = () => { T.forEach(clearTimeout); T = []; W.dataset.s = "0"; W.classList.remove("n1", "n2"); lab.textContent = "Original brand materials"; };
-  const run = () => { reset(); place(); at(400, () => W.classList.add("n1")); at(900, () => W.dataset.s = "1"); at(2900, () => W.dataset.s = "2"); at(4100, () => W.dataset.s = "3"); at(4350, () => { W.dataset.s = "2"; }); at(4500, () => { W.dataset.s = "4"; lab.textContent = "Original site"; }); at(5700, () => W.classList.add("n2")); };
+  const run = () => { reset(); place(); at(400, () => W.classList.add("n1")); at(900, () => W.dataset.s = "1"); at(2900, () => W.dataset.s = "2"); at(4100, () => W.dataset.s = "3"); at(4350, () => { W.dataset.s = "2"; }); at(4500, () => { W.dataset.s = "4"; lab.textContent = "Original site"; }); at(5700, () => W.classList.add("n2"));
+    at(10200, () => W.classList.remove("n1", "n2")); at(10800, run); };
+  const sync = () => icon(pp, !on, "the animation");
+  const start = () => { on = true; run(); sync(); };
+  const stop = () => { on = false; T.forEach(clearTimeout); T = []; sync(); };
   addEventListener("resize", place);
-  if(rm){ W.classList.add("n1", "n2"); lab.textContent = "Original brand materials / Original site"; return; }
-  reset(); seen(W, run, .4);
-  W.querySelector(".bt-replay").addEventListener("click", run);
+  if(rm){ W.classList.add("n1", "n2"); lab.textContent = "Original brand materials / Original site"; pp.remove(); return; }
+  reset(); sync();
+  pp.addEventListener("click", () => { held = on; on ? stop() : start(); });
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if(vis && !on && !held) start(); else if(!vis && on){ stop(); reset(); } }, {threshold: .4}).observe(W);
 })();
 
 /* fold wipes: a real range input; the first one eases once (to show 80% of the redesign) to hint at dragging */
@@ -115,13 +113,6 @@ document.querySelectorAll(".bt-vf .bt-pp,.bt-rframe .bt-pp").forEach(b => {
   }).catch(() => { c1.textContent = "31,660"; c2.textContent = "10,092"; B.classList.add("full"); });
   addEventListener("resize", () => { if(!ready) return; size(); if(linked) draw(); });
   const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); init(); } }, {rootMargin: "400px 0px"}); io.observe(B);
-})();
-
-/* 04 hosted enhancements on/off */
-(() => {
-  const F = document.querySelector("[data-host]"); if(!F) return;
-  const sw = F.querySelector("[role=switch]"), cap = F.querySelector("[data-hcap]");
-  sw.addEventListener("click", () => { const on = sw.getAttribute("aria-checked") !== "true"; sw.setAttribute("aria-checked", on); F.classList.toggle("off", !on); cap.textContent = on ? "Redesign, test copy" : "Hosted files off (test)"; });
 })();
 
 /* 06 the playbook entries draw in one by one */

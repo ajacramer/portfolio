@@ -46,7 +46,7 @@ Read this before changing anything on the site. It records how the site is built
 - Headers must not sound AI-written.
 - Credit the colleague as "a colleague at VFTCB". Never name her.
 - Exception: on the Endless Horizon page, Aja asked to credit the original event brand by name to Joel Hoffman, Creative Manager, VFTCB.
-- Exception (Dec 2026): on the Beyond the Template and Elevate Together pages, Aja approved crediting the Elevate Together identity by name to Sophia Jang, Creative Associate, VFTCB. Joel Hoffman is credited by name across the collection too.
+- Exception (Dec 2026): on the Beyond the Template and Elevate Together pages, Aja approved crediting the Elevate Together identity by name to Sophia Jang, Creative Associate, VFTCB. Every mention of her name links to her portfolio, https://sophiajang.com/ (Aja, Dec 7). Joel Hoffman is credited by name across the collection too (no link yet; Aja will share one if she finds it).
 
 **Handwritten notes**
 - Only add notes where she asks for them.
