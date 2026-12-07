@@ -40,13 +40,13 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 
 - [x] Briefs final; ENDLESS 390 checked (invisible trailing tracking, no change, no recapture)
 - [x] Branch created from PR 3, rebased on main
-- [x] Parent page `beyond-the-template.html`: first build done (commit 665f701), checked at 1440 and 390, zones verified on real scroll. Still to check: 1024, 768, 320, reduced motion, keyboard.
-- [x] Elevate Together `elevate-together.html`: first build done (see log), checked at 1440 and 390 plus reduced motion; viewer, tabs, toggles tested by script. Still to check: 1024, 768, 320, keyboard by hand.
-- [x] Endless Horizon `endless-horizon.html` rebuilt (55cdcea): all eight movements in `btt-build/eh/`, assets made by `btt-build/eh/prep_assets.py`; checked at 1440 and 390; every control tested by script (motion, reduced motion, 390). Still to check: 1024, 768, 320, keyboard by hand.
-- [ ] Home card (second in the deck), `PROJECTS` array, next-project loop (Dashboard → BtT → Membership Journey → FFH → LCG → BB → Dashboard), sitemap, share images
-- [ ] `CLAUDE.md`: Sophia exception, next-project order line
+- [x] Parent page `beyond-the-template.html`: first build done (commit 665f701), checked at 1440 and 390, zones verified on real scroll.
+- [x] Elevate Together `elevate-together.html`: first build done (see log), checked at 1440 and 390 plus reduced motion; viewer, tabs, toggles tested by script.
+- [x] Endless Horizon `endless-horizon.html` rebuilt (55cdcea): all eight movements in `btt-build/eh/`, assets made by `btt-build/eh/prep_assets.py`; checked at 1440 and 390; every control tested by script (motion, reduced motion, 390).
+- [x] Home card (second in the deck), `PROJECTS` array, next-project loop (Dashboard → BtT → Membership Journey → FFH → LCG → BB → Dashboard), sitemap, share images (4ea4829)
+- [x] `CLAUDE.md`: Sophia exception, next-project order line, collection section (4ea4829)
 - [x] PR 3 leftovers off `endless-horizon.html` (the page is rebuilt from the shell; old `loop-*`, `reel*`, `home-hero*`, `spons`, `card-phone`, `faq-card-*` files stay in `site/images/eh/` because the brief says off the page only, and the home card still uses `reel`, `card-phone`, `faq-card`)
-- [ ] Field-guide check at 1440, 1024, 768, 390, 320; reduced motion; keyboard; no sideways scroll
+- [x] Field-guide check at 1440, 1024, 768, 390, 320; reduced motion; keyboard; no sideways scroll (Dec 6, see log)
 - [ ] Push, draft PR open, Aja reviews
 
 ## Decisions made while building (tell Aja; marked for her review)
@@ -75,14 +75,20 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
   - VII also shows the optional validation still ("Required fields, flagged") as a fourth phone.
   - VIII: heading and copy on Twilight Violet, the gallery on the sunrise band with the horizon line at its base, then the quiet end (credits, back card, collection, next card) on White Light with Midnight type.
   - Handwritten notes: the three from the brief (V annual report, VI numbers, VII timer).
+  - Share cards for all three pages are rebuilt in the house style by `btt-build/share.py` (needs the :8765 server).
+  - Home card: laptop reel `images/btt/card-elevate.mp4` (Elevate hero, first 0.9 s of blank load trimmed), phone reel `images/btt/card-eh-phone.mp4` (300 px wide to keep it light). Old PR 3 EH media stay in `site/images/eh/` unused.
   - Claude-draft wording is marked `<!-- Claude draft -->` in `btt-build/eh/main.html` and `page.js`: movement eyebrows, section-nav names, lockup caption, chip legend and Fitted/Default size labels, demo readout sentences and label, grid caption values line, V application captions, the comma card, the "sky on every step" and "timer" sub-heads and their paragraphs, phone still captions, timer captions, gallery hint, Event / Project type / Scope rows.
 
 ## Next steps (in order)
 
-1. Wiring: home card, loop, sitemap, share images (beyond-the-template, elevate-together), CLAUDE.md.
-2. Checks at 1440, 1024, 768, 390, 320; reduced motion; keyboard.
+1. Aja reviews the draft PR (#17) on the Netlify deploy preview, including the "Decisions made while building" list above.
+2. Make her changes; rebuild with `btt-build/assemble.py`, re-run the checks in the log entry below.
+3. Merge only when Aja says so (she merges).
 
 ## Log (newest first)
+
+- Dec 6: Checks. All three pages at 1024, 768, 320 (1440 and 390 earlier): no page-level sideways scroll; every element past the edge sits in a swipe or clipped container; no small taps; no console errors. Keyboard pass (Tab through every stop) on all three, with and without reduced motion: every stop has a visible focus ring, nothing hidden or inert takes focus, and with reduced motion every `.rise` block is visible. Home page and the three changed next cards checked at 1440, 390, 320; the flags there (13 px checkbox inputs inside larger labels, a 1 px note overhang at 320, VFTCB inline links) are identical on main, so not from this branch.
+- Dec 6: Wired into the site (4ea4829): home card second in the deck, `PROJECTS`, next-project loop, sitemap, three share cards, CLAUDE.md, card media.
 
 - Dec 6: Endless Horizon first build (55cdcea), assets checkpoint before it (7ef0f62).
 
