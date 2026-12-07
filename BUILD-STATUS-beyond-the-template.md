@@ -89,6 +89,8 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 
 ## Log (newest first)
 
+- **Dec 7, hero question on one line.** "Who says a templated website has to look like one?" now sits on one line from 768 px up, sized to its copy column (min(4.31cqi, 30px), so at 1440 and 1280 it runs edge to edge of columns 1 to 7 at about 27.7px). Phones wrap as before. The fit script was tried first but breaks the line badly on phones, so this is CSS only.
+
 - **Dec 7, EH registration section.** "The sky on every step" heading and its sky-band sentence removed; "I tested the experience…" now sits under the intro on the left (columns 1 to 5) with the registration reel to its right (7 to 12); the "Yes, even the timer." note removed. Checked at 1440/1024/768/390/320, no sideways scroll, no missing files.
 
 - **Dec 7, more trims.** Elevate: the phone menu before/after under the gallery is removed (images deleted); phone reels in the gallery are 3 per row on desktop. Endless Horizon: the annual report part is removed (the two report crops, their caption and handwritten note, the "Annual report" credit, and "used in the annual report" from the layout paragraph; crops deleted and no longer cut by prep_assets.py). "They became section markers…" now sits on the left under the intro. Checked at 1440/1024/768/390/320, no sideways scroll, no missing files.
