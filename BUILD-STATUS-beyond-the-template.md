@@ -89,6 +89,8 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 
 ## Log (newest first)
 
+- **Dec 7, EH registration section.** "The sky on every step" heading and its sky-band sentence removed; "I tested the experience…" now sits under the intro on the left (columns 1 to 5) with the registration reel to its right (7 to 12); the "Yes, even the timer." note removed. Checked at 1440/1024/768/390/320, no sideways scroll, no missing files.
+
 - **Dec 7, more trims.** Elevate: the phone menu before/after under the gallery is removed (images deleted); phone reels in the gallery are 3 per row on desktop. Endless Horizon: the annual report part is removed (the two report crops, their caption and handwritten note, the "Annual report" credit, and "used in the annual report" from the layout paragraph; crops deleted and no longer cut by prep_assets.py). "They became section markers…" now sits on the left under the intro. Checked at 1440/1024/768/390/320, no sideways scroll, no missing files.
 
 - **Dec 7, Elevate register sliders smaller.** Aja found the "Beyond the Register button" sliders hard to see on one screen with the tabs and caption above. From 900 px wide up, the toggle, caption, slider and Before/After labels now sit in the middle 10 columns, and on shorter screens they shrink further to fit the screen height. Tabs to slider bottom is now 738 px (was 858) at 1440 wide. Phones unchanged.
