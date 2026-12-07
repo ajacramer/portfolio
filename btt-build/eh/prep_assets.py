@@ -65,15 +65,16 @@ crop("home", (255, 895, 1185, 1085), "x-countdown.webp")
 for i in (1, 2, 3):
     save(Image.open(PNG / f"eh-detail-price-{i}.png"), f"x-price-{i}.webp")
 
-# V. annual report crops (rendered from the PDF at 300 dpi)
-try:
+# V. annual report crops: removed from the page (Aja, Dec 7), so no longer cut
+if False:
+  try:
     import pymupdf as fitz
-except ImportError:
+  except ImportError:
     import fitz
-doc = fitz.open(PDF)
-for pg, clip, name in ((19, (560, 120, 1000, 440), "x-ar-301.webp"), (9, (0, 415, 513, 556), "x-ar-25.webp")):
-    pix = doc[pg].get_pixmap(dpi=300, clip=fitz.Rect(*clip)); tmp = OUT / "_ar.png"; pix.save(tmp)
-    save(fit_w(Image.open(tmp), 1200), name); tmp.unlink()
+  doc = fitz.open(PDF)
+  for pg, clip, name in ((19, (560, 120, 1000, 440), "x-ar-301.webp"), (9, (0, 415, 513, 556), "x-ar-25.webp")):
+      pix = doc[pg].get_pixmap(dpi=300, clip=fitz.Rect(*clip)); tmp = OUT / "_ar.png"; pix.save(tmp)
+      save(fit_w(Image.open(tmp), 1200), name); tmp.unlink()
 
 # VII. registration: the step-to-step reel, three phone first screens, the timer states
 ff(SRC / "eh-reg-journey-1440.mp4", "x-reg-journey-1440.mp4", 26, 1.7)  # the first 1.7 s is the blank page loading

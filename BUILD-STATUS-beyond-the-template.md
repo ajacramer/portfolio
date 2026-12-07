@@ -89,6 +89,8 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 
 ## Log (newest first)
 
+- **Dec 7, more trims.** Elevate: the phone menu before/after under the gallery is removed (images deleted); phone reels in the gallery are 3 per row on desktop. Endless Horizon: the annual report part is removed (the two report crops, their caption and handwritten note, the "Annual report" credit, and "used in the annual report" from the layout paragraph; crops deleted and no longer cut by prep_assets.py). "They became section markers…" now sits on the left under the intro. Checked at 1440/1024/768/390/320, no sideways scroll, no missing files.
+
 - **Dec 7, Elevate register sliders smaller.** Aja found the "Beyond the Register button" sliders hard to see on one screen with the tabs and caption above. From 900 px wide up, the toggle, caption, slider and Before/After labels now sit in the middle 10 columns, and on shorter screens they shrink further to fit the screen height. Tabs to slider bottom is now 738 px (was 858) at 1440 wide. Phones unchanged.
 
 - **Dec 7, collection list on the main page.** Aja asked for an easy place at the bottom of the Beyond the Template page to find every project: an "In this collection" section now sits after Work with me, before Next project, with the same cards as the project pages (built by js/btt-collection.js). Checked at 1440/1024/768/390/320.

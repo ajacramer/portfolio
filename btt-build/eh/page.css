@@ -408,3 +408,4 @@ html.dlg-open{overflow:hidden}
 .eh-bs>div{border-top:1px solid var(--line);padding:.7rem 0}
 .eh-bs dt{font:700 .72rem/1.3 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-text)}
 .eh-bs dd{margin:.3rem 0 0;font:600 1.02rem/1.35 var(--head);color:var(--paper)}
+.eh-lang{margin-top:clamp(1.8rem,3.4vw,2.6rem)}
