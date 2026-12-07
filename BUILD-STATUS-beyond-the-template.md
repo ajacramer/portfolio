@@ -89,6 +89,8 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 
 ## Log (newest first)
 
+- **Dec 7, Elevate phone overlap fixed.** The palette text and swatches (and the wordmark text and picture) are placed side by side in grid row 1 on desktop; on phones they kept that row and drew on top of each other (Aja's screenshot). Under 768 px those pairs now stack, text first. Missed by the overflow audit because nothing went sideways.
+
 - **Dec 7, challenge notes on phones.** "…where did it all go?" is now right-aligned on phones (it was left-aligned under the first note), matching desktop (Aja).
 
 - **Dec 7, hero note fix.** "Inspired by two past events…" was squeezed into about 160px on phones (the six-column width was calculated from a 12-column grid at every size). The six-column limit now applies from 768 px up only; on phones it runs the full width. The note is italic at every size (Aja).

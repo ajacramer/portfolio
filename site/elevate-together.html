@@ -456,6 +456,8 @@ html.dlg-open{overflow:hidden}
 @media (max-width:767px){
   .eg{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px;row-gap:1.6rem}
   .eg>*{grid-column:1/-1!important}
+  .eg>[style*="grid-row"]{grid-row:auto!important} /* side-by-side pairs placed in row 1 on desktop stack on phones instead of overlapping */
+  .ev-wm>.ev-copy{order:-1} /* wordmark: the copy reads before its picture */
   .ev-h2b{margin-top:4.5rem}
   .ev-beat{margin-top:3.5rem}
   .ev-ovf{aspect-ratio:780/1688;max-height:78svh;margin:0 auto}
