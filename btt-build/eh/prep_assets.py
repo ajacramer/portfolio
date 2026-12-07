@@ -35,8 +35,8 @@ def full(page, w):
             im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(9 * k / 2)), box[:2])
     return im
 
-def ff(src, dst, crf=28):
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-an", "-c:v", "libx264", "-crf", str(crf), "-preset", "slow",
+def ff(src, dst, crf=28, ss=0):
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(ss), "-i", str(src), "-an", "-c:v", "libx264", "-crf", str(crf), "-preset", "slow",
                     "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(OUT / dst)], check=True)
 
 PAGES = ["home", "keynote", "band", "sponsorship", "faq"]
@@ -54,6 +54,12 @@ def crop(page, box, name, w=None):
     im = full(page, 1440); k = im.width / 1440
     c = im.crop(tuple(round(v * k) for v in box)); save(fit_w(c, w) if w else c, name)
 crop("faq", (250, 350, 1200, 960), "x-faq-marker.webp")
+def crop390(page, box, name):
+    im = full(page, 390); k = im.width / 390; save(im.crop(tuple(round(v * k) for v in box)), name)
+crop390("faq", (0, 300, 390, 720), "x-faq-marker-390.webp")      # V, phone view (no colleague emails in this box)
+crop390("band", (0, 1790, 390, 2045), "x-band-nums-390.webp")
+crop390("sponsorship", (0, 320, 390, 425), "x-price-1-390.webp")
+if os.environ.get("ONLY") == "v390": raise SystemExit("phone crops done")
 crop("band", (255, 1910, 1185, 2230), "x-band-nums.webp")
 crop("home", (255, 895, 1185, 1085), "x-countdown.webp")
 for i in (1, 2, 3):
@@ -70,7 +76,7 @@ for pg, clip, name in ((19, (560, 120, 1000, 440), "x-ar-301.webp"), (9, (0, 415
     save(fit_w(Image.open(tmp), 1200), name); tmp.unlink()
 
 # VII. registration: the step-to-step reel, three phone first screens, the timer states
-ff(SRC / "eh-reg-journey-1440.mp4", "x-reg-journey-1440.mp4", 26)
+ff(SRC / "eh-reg-journey-1440.mp4", "x-reg-journey-1440.mp4", 26, 1.7)  # the first 1.7 s is the blank page loading
 save(Image.open(SRC / "eh-reg-journey-1440.webp"), "x-reg-journey-1440.webp")
 for n in ("1-tickets", "3-attendee", "6-checkout", "4-attendee-errors"):
     save(Image.open(PNG / f"eh-reg-{n}-390.png").crop((0, 0, 780, 1688)), f"x-reg-{n}-390.webp")
