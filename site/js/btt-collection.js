@@ -56,7 +56,7 @@ window.BTT = [
       reel: "images/btt/eh-highlights.mp4",
       poster: "images/btt/eh-highlights.webp",
       w: 1280, h: 722,
-      reelAlt: "The finished Endless Horizon site: the home, keynote, band, sponsorship and FAQ page headers in turn",
+      reelAlt: "The finished Endless Horizon site: the home page scrolling from its header to last year's video, then the keynote, band, sponsorship and FAQ page headers in turn",
       phoneReel: "images/btt/eh-home-scroll-390.mp4",
       phonePoster: "images/btt/eh-home-scroll-390.webp",
       phoneAlt: "The Endless Horizon home page scrolling on a phone",

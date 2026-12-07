@@ -378,4 +378,4 @@ html.dlg-open{overflow:hidden}
   .ev-dlgh p{font-size:1.4rem}
   .ev-dlgh .ev-vbtn span{font-size:.85rem}
 }
-a.ext{color:inherit;padding:.75em 0;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}a.ext:hover{text-decoration-thickness:3px}
+a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}a.ext:hover{text-decoration-thickness:3px}

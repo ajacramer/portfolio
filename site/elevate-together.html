@@ -480,7 +480,7 @@ html.dlg-open{overflow:hidden}
   .ev-dlgh p{font-size:1.4rem}
   .ev-dlgh .ev-vbtn span{font-size:.85rem}
 }
-a.ext{color:inherit;padding:.75em 0;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}a.ext:hover{text-decoration-thickness:3px}
+a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}a.ext:hover{text-decoration-thickness:3px}
 
 </style>
 </head>
@@ -1370,7 +1370,7 @@ function prep(h){
     if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();
       parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){const sp=document.createElement("span");sp.className="fsp";sp.textContent=" ";f.appendChild(sp);}else{const s=document.createElement("span");s.className="fw";s.textContent=p;f.appendChild(s);}});
       c.replaceWith(f);}
-    else if(c.nodeType===1&&c.tagName==="BR"){const sp=document.createElement("span");sp.className="fsp";sp.textContent=" ";c.replaceWith(sp);}
+    else if(c.nodeType===1&&c.tagName==="BR"){const sp=document.createElement("span");sp.className=c.classList.contains("hb")?"fsp hb":"fsp";sp.textContent=" ";c.replaceWith(sp);} /* br.hb: a line break the fit always keeps */
     /* an animated word (.spot) is kept whole: page scripts rebuild its letters, so it carries its own size */
     else if(c.nodeType===1&&c.classList.contains("spot")){c.classList.add("fw");}
     else if(c.nodeType===1&&!c.classList.contains("fw")&&!c.classList.contains("sr"))walk(c);});};
@@ -1397,8 +1397,22 @@ function fit(h){
   const lineW=(a,b)=>r[b].right-r[a].left; /* words a..b inclusive, spaces included */
   const n=ws.length,starts=[0];for(let i=1;i<n;i++)if(gp[i])starts.push(i);
   /* candidate break points are only where there is a space */
-  const S=starts.length;let best=null;
-  for(let k=Math.min(ml||1,S);k<=Math.min(4,S);k++){
+  /* hard breaks (br.hb) split the heading into segments; each segment is balanced on its own */
+  const hard=new Set(ws.map((w,i)=>{let x=w;while(x&&!x.previousSibling)x=x.parentNode;const p=x&&x.previousSibling;return i&&p&&p.nodeType===1&&p.classList.contains("hb")?i:-1;}).filter(i=>i>0));
+  if(hard.size){const segs=[];let cur=[];starts.forEach(i=>{if(hard.has(i)&&cur.length){segs.push(cur);cur=[];}cur.push(i);});segs.push(cur);
+    const lines=[],sizes=[];
+    segs.forEach((st,si)=>{const end=si+1<segs.length?segs[si+1][0]-1:n-1,S=st.length;let pick=null;
+      for(let k=1;k<=Math.min(4,S);k++){const memo=new Map();
+        const go=(i,left)=>{const key=i+","+left;if(memo.has(key))return memo.get(key);let res;
+          if(left===1)res={cost:lineW(st[i],end),cuts:[]};
+          else{res={cost:Infinity,cuts:[]};for(let j=i+1;j<=S-left+1;j++){const c=Math.max(lineW(st[i],st[j]-1),go(j,left-1).cost);if(c<res.cost)res={cost:c,cuts:[j,...go(j,left-1).cuts]};}}
+          memo.set(key,res);return res;};
+        const g=go(0,k),idx=[0,...g.cuts].map(j=>st[j]),ls=idx.map((a,q)=>[a,q+1<idx.length?idx[q+1]-1:end]),sz=ls.map(([a,b])=>100*W/lineW(a,b));
+        if(Math.min(...sz)>=mn||k===Math.min(4,S)){pick={ls,sz};break;}}
+      lines.push(...pick.ls);sizes.push(...pick.sz);});
+    var bestHard={lines,sizes};}
+  const S=starts.length;let best=bestHard||null;
+  if(!best)for(let k=Math.min(ml||1,S);k<=Math.min(4,S);k++){
     /* balanced split into k lines over break points: minimise the largest line width */
     const memo=new Map();
     const go=(i,left)=>{const key=i+","+left;if(memo.has(key))return memo.get(key);

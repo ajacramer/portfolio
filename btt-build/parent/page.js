@@ -103,7 +103,7 @@ document.querySelectorAll(".bt-vf .bt-pp,.bt-rframe .bt-pp").forEach(b => {
   };
   const finish = () => { if(linked) return; linked = true; show1(t1.length); B.classList.add("full"); mk.classList.add("on"); draw(); requestAnimationFrame(() => B.classList.add("link"));
     if(rm){ show2(t2.length); return; } const t0 = performance.now() + 900; const f = now => { const p = Math.max(0, Math.min(1, (now - t0) / 1600)); show2(Math.round(t2.length * (1 - Math.pow(1 - p, 2)))); if(p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
-  const tick = () => { if(!ready || linked) return; const r = p1.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (innerHeight * .95 - r.top) / (innerHeight * .75))); show1(Math.round(t1.length * p)); if(p >= 1) finish(); };
+  const tick = () => { if(!ready || linked) return; const r = p1.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (innerHeight * .95 - r.top) / (innerHeight * .35))); show1(Math.round(t1.length * p)); if(p >= 1) finish(); };
   const init = () => Promise.all([p1.dataset.src, p2.dataset.src].map(u => fetch(u).then(r => r.text()))).then(([a, b]) => {
     t1 = a; t2 = b; const i = t1.indexOf("@import url('https://aja-design.com"); imp = [i, t1.indexOf(";", i) + 1];
     n1 = document.createTextNode(""); mk = document.createElement("mark"); n3 = document.createTextNode(""); p1.append(n1, mk, n3); n2 = document.createTextNode(""); p2.append(n2);

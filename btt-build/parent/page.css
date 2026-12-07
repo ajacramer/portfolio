@@ -45,8 +45,10 @@
 .bt-replay:hover{box-shadow:inset 0 0 0 1.5px var(--sun);color:var(--sun)}
 
 /* ----- 02 the challenge ----- */
-.bt-ct{row-gap:2rem;align-items:start;margin-top:clamp(1.4rem,3vw,2rem)}
-.bt-ct-copy{grid-column:1/5}
+.bt-ct{row-gap:2rem;align-items:start}
+.bt-ct-copy{grid-column:1/6}
+.sec .bt-ct-head{width:auto;margin-bottom:clamp(1.4rem,3vw,2rem)}
+.bt-ct-copy .sec-head+.copy{width:auto;max-width:62ch}
 .bt-click{grid-column:6/13;margin:0}
 .bt-cstage{position:relative;aspect-ratio:16/11;border-radius:16px;overflow:hidden;background:#6E8280;box-shadow:0 0 0 1.5px rgba(80,140,155,.45),0 30px 60px -30px rgba(10,9,30,.85)}
 .bt-cemail{position:absolute;top:0;bottom:0;left:50%;width:46%;transform:translateX(-50%);overflow:hidden;box-shadow:0 0 40px rgba(20,19,42,.35);transition:transform 1s cubic-bezier(.6,0,.2,1)}
@@ -65,7 +67,7 @@
 .bt-n{margin:0;font:600 clamp(1.35rem,2vw,1.7rem)/1.05 var(--hand);color:var(--sun);transform:rotate(-3deg);opacity:0;transition:opacity .4s}
 .bt-n2{text-align:right;transform:rotate(2deg)}
 .bt-click.n1 .bt-n1,.bt-click.n2 .bt-n2{opacity:1}
-.bt-cbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.4rem}
+.bt-cbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.5rem}
 .bt-click figcaption{font-size:.9rem;color:var(--muted);margin-top:.3rem}
 /* reduced motion: both states side by side, a drawn arrow, both notes, no cursor */
 .calm .bt-cstage{display:grid;grid-template-columns:.62fr 40px 1fr;align-items:center;gap:12px;padding:16px;aspect-ratio:auto}
@@ -93,7 +95,7 @@
 .bt-nums li{display:grid;grid-template-columns:minmax(7.5rem,auto) minmax(0,1fr);align-items:baseline;gap:1.1rem;padding:1rem 1.3rem;border-radius:14px;background:rgba(26,24,56,.94);box-shadow:inset 0 0 0 1.5px rgba(182,156,255,.35);backdrop-filter:blur(6px)}
 .bt-nums b{font:800 clamp(2.4rem,4.6vw,3.8rem)/.9 var(--head);letter-spacing:-.04em;color:var(--sun);text-align:right;font-variant-numeric:tabular-nums}
 .bt-nums span{font:600 1.1rem/1.3 var(--head)}
-.bt-limits .bt-st{grid-row:2}
+.bt-limits .bt-st{grid-row:2;grid-column:1/-1;text-align:center;justify-self:center;max-width:none}
 
 /* ----- 03 the transformation ----- */
 .bt-c-intro{grid-column:1/7;margin-top:clamp(1.2rem,2.4vw,1.8rem)}
@@ -158,7 +160,6 @@
 
 /* ----- 04 creative problem-solving ----- */
 .bt-c6{grid-column:1/8;margin-top:clamp(1.2rem,2.4vw,1.8rem)}
-.bt-04b{margin-top:clamp(3rem,6vw,4.5rem)}
 .bt-boxes{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:2rem;margin-top:clamp(2.5rem,5vw,3.5rem);align-items:start}
 .bt-box{margin:0;min-width:0}
 .bt-box1{grid-column:1/9}
@@ -286,19 +287,13 @@
   .bt-m-col{grid-column:1/-1}
 }
 .statement span{color:var(--spot,var(--sun))}
-a.ext{color:inherit;padding:.75em 0;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}a.ext:hover{text-decoration-thickness:3px}
+a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}a.ext:hover{text-decoration-thickness:3px}
 
 /* ----- 08 work with me ----- */
 .bt-08{padding-top:clamp(5rem,10vw,8rem)}
 .bt-svc{align-items:start;row-gap:2rem}
 .bt-svc-copy{grid-column:1/6}
 .bt-svc-copy .btn{margin-top:.6rem}
-.bt-svc-list{grid-column:7/13;list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
-.bt-svc-list li{border-bottom:1.5px solid var(--line)}
-.bt-svc-list a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px;padding:1.2rem .2rem;color:var(--paper);text-decoration:none}
-.bt-svc-list b{display:block;font:700 clamp(1.1rem,1.6vw,1.35rem)/1.2 var(--head)}
-.bt-svc-list small{display:block;margin-top:.35rem;font-size:.95rem;line-height:1.4;color:var(--muted)}
-.bt-svc-list svg{flex:none;width:1.5rem;height:1.5rem;fill:none;stroke:var(--teal-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s,stroke .2s}
-.bt-svc-list a:hover b{color:var(--sun)}.bt-svc-list a:hover svg{stroke:var(--sun);transform:translateX(4px)}
-@media (max-width:1024px){.bt-svc-copy{grid-column:1/7}.bt-svc-list{grid-column:7/13}}
-@media (max-width:767px){.bt-svc-copy,.bt-svc-list{grid-column:1/-1}}
+
+@media (max-width:1024px){.bt-svc-copy{grid-column:1/9}}
+@media (max-width:767px){.bt-svc-copy{grid-column:1/-1}}

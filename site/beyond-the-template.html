@@ -146,8 +146,10 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 .bt-replay:hover{box-shadow:inset 0 0 0 1.5px var(--sun);color:var(--sun)}
 
 /* ----- 02 the challenge ----- */
-.bt-ct{row-gap:2rem;align-items:start;margin-top:clamp(1.4rem,3vw,2rem)}
-.bt-ct-copy{grid-column:1/5}
+.bt-ct{row-gap:2rem;align-items:start}
+.bt-ct-copy{grid-column:1/6}
+.sec .bt-ct-head{width:auto;margin-bottom:clamp(1.4rem,3vw,2rem)}
+.bt-ct-copy .sec-head+.copy{width:auto;max-width:62ch}
 .bt-click{grid-column:6/13;margin:0}
 .bt-cstage{position:relative;aspect-ratio:16/11;border-radius:16px;overflow:hidden;background:#6E8280;box-shadow:0 0 0 1.5px rgba(80,140,155,.45),0 30px 60px -30px rgba(10,9,30,.85)}
 .bt-cemail{position:absolute;top:0;bottom:0;left:50%;width:46%;transform:translateX(-50%);overflow:hidden;box-shadow:0 0 40px rgba(20,19,42,.35);transition:transform 1s cubic-bezier(.6,0,.2,1)}
@@ -166,7 +168,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 .bt-n{margin:0;font:600 clamp(1.35rem,2vw,1.7rem)/1.05 var(--hand);color:var(--sun);transform:rotate(-3deg);opacity:0;transition:opacity .4s}
 .bt-n2{text-align:right;transform:rotate(2deg)}
 .bt-click.n1 .bt-n1,.bt-click.n2 .bt-n2{opacity:1}
-.bt-cbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.4rem}
+.bt-cbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.5rem}
 .bt-click figcaption{font-size:.9rem;color:var(--muted);margin-top:.3rem}
 /* reduced motion: both states side by side, a drawn arrow, both notes, no cursor */
 .calm .bt-cstage{display:grid;grid-template-columns:.62fr 40px 1fr;align-items:center;gap:12px;padding:16px;aspect-ratio:auto}
@@ -194,7 +196,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 .bt-nums li{display:grid;grid-template-columns:minmax(7.5rem,auto) minmax(0,1fr);align-items:baseline;gap:1.1rem;padding:1rem 1.3rem;border-radius:14px;background:rgba(26,24,56,.94);box-shadow:inset 0 0 0 1.5px rgba(182,156,255,.35);backdrop-filter:blur(6px)}
 .bt-nums b{font:800 clamp(2.4rem,4.6vw,3.8rem)/.9 var(--head);letter-spacing:-.04em;color:var(--sun);text-align:right;font-variant-numeric:tabular-nums}
 .bt-nums span{font:600 1.1rem/1.3 var(--head)}
-.bt-limits .bt-st{grid-row:2}
+.bt-limits .bt-st{grid-row:2;grid-column:1/-1;text-align:center;justify-self:center;max-width:none}
 
 /* ----- 03 the transformation ----- */
 .bt-c-intro{grid-column:1/7;margin-top:clamp(1.2rem,2.4vw,1.8rem)}
@@ -259,7 +261,6 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 
 /* ----- 04 creative problem-solving ----- */
 .bt-c6{grid-column:1/8;margin-top:clamp(1.2rem,2.4vw,1.8rem)}
-.bt-04b{margin-top:clamp(3rem,6vw,4.5rem)}
 .bt-boxes{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:2rem;margin-top:clamp(2.5rem,5vw,3.5rem);align-items:start}
 .bt-box{margin:0;min-width:0}
 .bt-box1{grid-column:1/9}
@@ -387,22 +388,16 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   .bt-m-col{grid-column:1/-1}
 }
 .statement span{color:var(--spot,var(--sun))}
-a.ext{color:inherit;padding:.75em 0;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}a.ext:hover{text-decoration-thickness:3px}
+a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}a.ext:hover{text-decoration-thickness:3px}
 
 /* ----- 08 work with me ----- */
 .bt-08{padding-top:clamp(5rem,10vw,8rem)}
 .bt-svc{align-items:start;row-gap:2rem}
 .bt-svc-copy{grid-column:1/6}
 .bt-svc-copy .btn{margin-top:.6rem}
-.bt-svc-list{grid-column:7/13;list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
-.bt-svc-list li{border-bottom:1.5px solid var(--line)}
-.bt-svc-list a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px;padding:1.2rem .2rem;color:var(--paper);text-decoration:none}
-.bt-svc-list b{display:block;font:700 clamp(1.1rem,1.6vw,1.35rem)/1.2 var(--head)}
-.bt-svc-list small{display:block;margin-top:.35rem;font-size:.95rem;line-height:1.4;color:var(--muted)}
-.bt-svc-list svg{flex:none;width:1.5rem;height:1.5rem;fill:none;stroke:var(--teal-text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s,stroke .2s}
-.bt-svc-list a:hover b{color:var(--sun)}.bt-svc-list a:hover svg{stroke:var(--sun);transform:translateX(4px)}
-@media (max-width:1024px){.bt-svc-copy{grid-column:1/7}.bt-svc-list{grid-column:7/13}}
-@media (max-width:767px){.bt-svc-copy,.bt-svc-list{grid-column:1/-1}}
+
+@media (max-width:1024px){.bt-svc-copy{grid-column:1/9}}
+@media (max-width:767px){.bt-svc-copy{grid-column:1/-1}}
 
 </style>
 </head>
@@ -456,15 +451,18 @@ a.ext{color:inherit;padding:.75em 0;text-decoration:underline;text-decoration-th
   <!-- 02 The challenge -->
   <section class="sec bt-02" id="challenge" data-nav="The challenge" aria-labelledby="s02">
     <div class="wrap">
-      <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s02">The challenge</p><h2 data-fit="28,96" id="s02">When the brand stops <span class="spot">at the banner.</span></h2></div></div>
       <div class="bt-g bt-ct">
-        <div class="copy bt-ct-copy rise">
+        <div class="bt-ct-copy rise">
+          <div class="sec-head bt-ct-head"><p class="label" data-track="#s02">The challenge</p><h2 data-fit="28,96" id="s02">When the brand stops <br class="hb"><span class="spot">at the banner.</span></h2></div>
+          <div class="copy">
           <p>Our creative team puts a tremendous amount of thought into developing unique visual identities for our events. From email invitations to social graphics, every touchpoint is carefully considered.</p>
           <p>And then you click through to the event website.</p>
           <p>Suddenly, much of that personality disappears into a generic template.</p>
           <p>I wanted to close that gap, creating websites that felt like a natural extension of the original branding without changing the platform itself.</p>
+          </div>
         </div>
         <figure class="bt-click rise" data-click>
+          <div class="bt-cbar"><span class="bt-ev" data-cl>Original brand materials</span><button class="bt-pp" type="button" data-cpp aria-label="Pause the animation"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button></div>
           <div class="bt-cstage" aria-hidden="true">
             <div class="bt-cemail"><img src="images/btt/brand-email-2.webp" width="800" height="1270" loading="lazy" decoding="async" alt=""></div>
             <img class="bt-csite" src="images/btt/before-fold-1440.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="">
@@ -473,7 +471,6 @@ a.ext{color:inherit;padding:.75em 0;text-decoration:underline;text-decoration-th
           </div>
           <p class="sr">An email invitation for Elevate Together, full of the event's branding, and the original event website it led to: a plain template with a banner image.</p>
           <div class="bt-cnotes" aria-hidden="true"><p class="bt-n bt-n1"><span class="bt-hw">So much personality conveyed through the invitation...</span></p><p class="bt-n bt-n2"><span class="bt-hw">...where did it all go?</span></p></div>
-          <div class="bt-cbar"><span class="bt-ev" data-cl>Original brand materials</span><button class="bt-pp" type="button" data-cpp aria-label="Pause the animation"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button></div>
           <figcaption>Portfolio animation using the original invitation and website.</figcaption>
         </figure>
       </div>
@@ -484,7 +481,7 @@ a.ext{color:inherit;padding:.75em 0;text-decoration:underline;text-decoration-th
           <li><img src="images/btt/brand-email-4.webp" width="800" height="2590" loading="lazy" decoding="async" alt="The Full Schedule email on a botanical background"></li>
           <li class="wide"><img src="images/btt/brand-social.webp" width="1200" height="628" loading="lazy" decoding="async" alt="The Elevate Together social graphic"></li>
         </ul>
-        <figcaption><span class="bt-ev">Original brand materials</span> Designed by Creative Associate <a class="ext" href="https://sophiajang.com/" rel="noopener">Sophia Jang</a>.<!-- Claude draft: credit line --></figcaption>
+        <figcaption><span class="bt-ev">Original brand materials</span> <span>Designed by Creative Associate <a class="ext" href="https://sophiajang.com/" rel="noopener">Sophia Jang</a>.</span><!-- Claude draft: credit line --></figcaption>
       </figure>
       <div class="bt-g bt-limits">
         <figure class="bt-dlg rise">
@@ -541,7 +538,7 @@ a.ext{color:inherit;padding:.75em 0;text-decoration:underline;text-decoration-th
       <div class="bt-stories">
         <article class="bt-story rise">
           <div class="bt-sc"><h3>Inspired by the surroundings.</h3><p>The architectural arches of Elkins Estate became a recurring visual motif, connecting the website to the physical event experience.</p>
-            <figure class="bt-bef"><img src="images/btt/story-arches-before.webp" width="800" height="385" loading="lazy" decoding="async" alt="Elkins Estate's arched facade, as photographed in the invitation"><figcaption><b>Before</b> <span class="bt-ev">Original brand materials</span></figcaption></figure></div>
+            <figure class="bt-bef"><img src="images/btt/story-arches-before.webp" width="800" height="385" loading="lazy" decoding="async" alt="Elkins Estate's arched facade, as photographed in the invitation"><figcaption><b>The inspiration</b> <span class="bt-ev">The venue, as photographed for the invitation</span><!-- Claude draft: venue label --></figcaption></figure></div>
           <figure class="bt-sv"><div class="bt-vf"><video class="reel" muted loop playsinline preload="none" poster="images/btt/story-arches.webp" aria-label="The keynote section opening in an arch, then the panelist portraits building inside arches"><source src="images/btt/story-arches.mp4" type="video/mp4"></video><button class="bt-pp" type="button" aria-label="Pause the video"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button></div><figcaption class="bt-ev">Redesign, test copy</figcaption></figure>
         </article>
         <article class="bt-story bt-flip rise">
@@ -603,12 +600,6 @@ a.ext{color:inherit;padding:.75em 0;text-decoration:underline;text-decoration-th
         </figure>
       </div>
 
-      <div class="bt-g bt-04b">
-        <div class="copy bt-c6 rise">
-          <p>But what happens if those externally hosted files become unavailable?</p>
-          <p>I tested exactly that. The layout, typography and color remained intact. Only the motion and some decorative artwork were lost.</p>
-        </div>
-      </div>
       <p class="statement bt-st rise">More room for creativity, <span>without compromising the core experience.</span></p>
     </div>
   </section>
@@ -672,18 +663,13 @@ a.ext{color:inherit;padding:.75em 0;text-decoration:underline;text-decoration-th
   <!-- 08 Work with me: leads to the services pages (Aja asked for an ending that leads to services, Dec 7). All wording here is Claude draft. -->
   <section class="sec bt-08" id="work-with-me" data-nav="Work with me" aria-labelledby="s08">
     <div class="wrap">
-      <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s08">Work with me</p><h2 data-fit="28,96" id="s08">Stuck inside a template? <span class="spot">Let's make it yours.</span></h2></div></div>
+      <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s08">Work with me</p><h2 data-fit="28,96" id="s08">Stuck inside a template? <br class="hb"><span class="spot">Let's make it yours.</span></h2></div></div>
       <div class="bt-g bt-svc">
         <div class="copy bt-svc-copy rise">
           <p>The same approach works anywhere a brand has to live inside someone else's system, from event platforms to website builders.</p>
           <p>If your event, venue or organization deserves more than the default, let's talk about what it could become.</p>
           <p><a class="btn" href="index.html#contact">Start a conversation <span aria-hidden="true">&rarr;</span></a></p>
         </div>
-        <ul class="bt-svc-list rise" aria-label="Related services">
-          <li><a href="/web-design/attractions-events/"><span><b>Attraction &amp; Event Venue Website Design</b><small>Websites for venues, attractions and events</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="/web-design/presentations/"><span><b>Interactive Presentation Design</b><small>Pitch decks and browser-based presentations</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li>
-          <li><a href="/services/"><span><b>All services</b><small>Websites, presentations and digital graphics</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></li>
-        </ul>
       </div>
     </div>
   </section>
@@ -845,7 +831,7 @@ document.querySelectorAll(".bt-vf .bt-pp,.bt-rframe .bt-pp").forEach(b => {
   };
   const finish = () => { if(linked) return; linked = true; show1(t1.length); B.classList.add("full"); mk.classList.add("on"); draw(); requestAnimationFrame(() => B.classList.add("link"));
     if(rm){ show2(t2.length); return; } const t0 = performance.now() + 900; const f = now => { const p = Math.max(0, Math.min(1, (now - t0) / 1600)); show2(Math.round(t2.length * (1 - Math.pow(1 - p, 2)))); if(p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
-  const tick = () => { if(!ready || linked) return; const r = p1.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (innerHeight * .95 - r.top) / (innerHeight * .75))); show1(Math.round(t1.length * p)); if(p >= 1) finish(); };
+  const tick = () => { if(!ready || linked) return; const r = p1.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (innerHeight * .95 - r.top) / (innerHeight * .35))); show1(Math.round(t1.length * p)); if(p >= 1) finish(); };
   const init = () => Promise.all([p1.dataset.src, p2.dataset.src].map(u => fetch(u).then(r => r.text()))).then(([a, b]) => {
     t1 = a; t2 = b; const i = t1.indexOf("@import url('https://aja-design.com"); imp = [i, t1.indexOf(";", i) + 1];
     n1 = document.createTextNode(""); mk = document.createElement("mark"); n3 = document.createTextNode(""); p1.append(n1, mk, n3); n2 = document.createTextNode(""); p2.append(n2);
@@ -920,7 +906,7 @@ function prep(h){
     if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();
       parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){const sp=document.createElement("span");sp.className="fsp";sp.textContent=" ";f.appendChild(sp);}else{const s=document.createElement("span");s.className="fw";s.textContent=p;f.appendChild(s);}});
       c.replaceWith(f);}
-    else if(c.nodeType===1&&c.tagName==="BR"){const sp=document.createElement("span");sp.className="fsp";sp.textContent=" ";c.replaceWith(sp);}
+    else if(c.nodeType===1&&c.tagName==="BR"){const sp=document.createElement("span");sp.className=c.classList.contains("hb")?"fsp hb":"fsp";sp.textContent=" ";c.replaceWith(sp);} /* br.hb: a line break the fit always keeps */
     /* an animated word (.spot) is kept whole: page scripts rebuild its letters, so it carries its own size */
     else if(c.nodeType===1&&c.classList.contains("spot")){c.classList.add("fw");}
     else if(c.nodeType===1&&!c.classList.contains("fw")&&!c.classList.contains("sr"))walk(c);});};
@@ -947,8 +933,22 @@ function fit(h){
   const lineW=(a,b)=>r[b].right-r[a].left; /* words a..b inclusive, spaces included */
   const n=ws.length,starts=[0];for(let i=1;i<n;i++)if(gp[i])starts.push(i);
   /* candidate break points are only where there is a space */
-  const S=starts.length;let best=null;
-  for(let k=Math.min(ml||1,S);k<=Math.min(4,S);k++){
+  /* hard breaks (br.hb) split the heading into segments; each segment is balanced on its own */
+  const hard=new Set(ws.map((w,i)=>{let x=w;while(x&&!x.previousSibling)x=x.parentNode;const p=x&&x.previousSibling;return i&&p&&p.nodeType===1&&p.classList.contains("hb")?i:-1;}).filter(i=>i>0));
+  if(hard.size){const segs=[];let cur=[];starts.forEach(i=>{if(hard.has(i)&&cur.length){segs.push(cur);cur=[];}cur.push(i);});segs.push(cur);
+    const lines=[],sizes=[];
+    segs.forEach((st,si)=>{const end=si+1<segs.length?segs[si+1][0]-1:n-1,S=st.length;let pick=null;
+      for(let k=1;k<=Math.min(4,S);k++){const memo=new Map();
+        const go=(i,left)=>{const key=i+","+left;if(memo.has(key))return memo.get(key);let res;
+          if(left===1)res={cost:lineW(st[i],end),cuts:[]};
+          else{res={cost:Infinity,cuts:[]};for(let j=i+1;j<=S-left+1;j++){const c=Math.max(lineW(st[i],st[j]-1),go(j,left-1).cost);if(c<res.cost)res={cost:c,cuts:[j,...go(j,left-1).cuts]};}}
+          memo.set(key,res);return res;};
+        const g=go(0,k),idx=[0,...g.cuts].map(j=>st[j]),ls=idx.map((a,q)=>[a,q+1<idx.length?idx[q+1]-1:end]),sz=ls.map(([a,b])=>100*W/lineW(a,b));
+        if(Math.min(...sz)>=mn||k===Math.min(4,S)){pick={ls,sz};break;}}
+      lines.push(...pick.ls);sizes.push(...pick.sz);});
+    var bestHard={lines,sizes};}
+  const S=starts.length;let best=bestHard||null;
+  if(!best)for(let k=Math.min(ml||1,S);k<=Math.min(4,S);k++){
     /* balanced split into k lines over break points: minimise the largest line width */
     const memo=new Map();
     const go=(i,left)=>{const key=i+","+left;if(memo.has(key))return memo.get(key);
