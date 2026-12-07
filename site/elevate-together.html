@@ -1367,10 +1367,12 @@ function gaps(ws){ /* true where a space comes before word i */
 }
 function fit(h){
   const ws=prep(h);if(!ws.length)return;
-  const [mn,mx,ml]=(h.dataset.fit||"34,190,1").split(",").map(Number);
+  const [mn0,mx,ml]=(h.dataset.fit||"34,190,1").split(",").map(Number);
   h.querySelectorAll("br.fbr").forEach(b=>b.remove());
   const W=h.clientWidth-parseFloat(getComputedStyle(h).paddingLeft)-parseFloat(getComputedStyle(h).paddingRight);
   if(W<40)return;
+  /* phones: a lower minimum, so lines restack into fewer, fuller lines instead of one word each */
+  const mn=W<600?Math.min(mn0,44):mn0;
   /* measure every word at 100px on one line */
   const sps=[...h.querySelectorAll(".fsp")];
   /* each space takes the size of the next word, so word spacing scales with the line */
@@ -1392,7 +1394,9 @@ function fit(h){
           else{res={cost:Infinity,cuts:[]};for(let j=i+1;j<=S-left+1;j++){const c=Math.max(lineW(st[i],st[j]-1),go(j,left-1).cost);if(c<res.cost)res={cost:c,cuts:[j,...go(j,left-1).cuts]};}}
           memo.set(key,res);return res;};
         const g=go(0,k),idx=[0,...g.cuts].map(j=>st[j]),ls=idx.map((a,q)=>[a,q+1<idx.length?idx[q+1]-1:end]),sz=ls.map(([a,b])=>100*W/lineW(a,b));
-        if(Math.min(...sz)>=mn||k===Math.min(4,S)){pick={ls,sz};break;}}
+        const lo=Math.min(...sz);if(lo>=mn){pick={ls,sz};break;}
+        /* no split reaches the minimum (a long unbreakable word): keep the fewest lines that get the best size, rather than isolating short words */
+        if(!pick||lo>pick.lo*1.03)pick={ls,sz,lo};}
       lines.push(...pick.ls);sizes.push(...pick.sz);});
     var bestHard={lines,sizes};}
   const S=starts.length;let best=bestHard||null;
@@ -1408,9 +1412,12 @@ function fit(h){
     const idx=[0,...g.cuts.map(j=>starts[j])],lines=idx.map((a,q)=>[a,(q+1<idx.length?idx[q+1]:n)-1]);
     const sizes=lines.map(([a,b])=>100*W/lineW(a,b));
     const lo=Math.min(...sizes);
-    if(lo>=mn||k===Math.min(4,S)){best={lines,sizes};break;}
+    if(lo>=mn){best={lines,sizes};break;}
+    if(!best||lo>best.lo*1.03)best={lines,sizes,lo}; /* same fallback as above */
   }
-  best.lines.forEach(([a,b],q)=>{const fs=Math.min(mx,best.sizes[q]);for(let i=a;i<=b;i++)ws[i].style.fontSize=fs.toFixed(2)+"px";
+  /* on phones a short word alone on a line would blow up to the max size: hold every line to 1.8x the smallest one */
+  const lo0=Math.min(...best.sizes),cap=W<600?Math.min(mx,lo0*1.8):mx;
+  best.lines.forEach(([a,b],q)=>{const fs=Math.min(cap,best.sizes[q]);for(let i=a;i<=b;i++)ws[i].style.fontSize=fs.toFixed(2)+"px";
     if(q){const br=document.createElement("br");br.className="fbr";
       /* break outside any wrapper the line starts in (a <br> inside an inline-block would only break inside it) */
       let at=ws[a];const prev=n=>{let p=n.previousSibling;while(p&&p.nodeType===3&&!p.textContent.trim())p=p.previousSibling;return p;};
@@ -1418,7 +1425,7 @@ function fit(h){
   /* second pass: correct for rounding so each line lands on the edge to the pixel */
   sizeSpaces();
   for(let pass=0;pass<2;pass++){const r2=ws.map(w=>w.getBoundingClientRect());
-    best.lines.forEach(([a,b],q)=>{if(best.sizes[q]>mx)return;const w=r2[b].right-r2[a].left;if(!w)return;const k=W/w;
+    best.lines.forEach(([a,b],q)=>{if(best.sizes[q]>cap)return;const w=r2[b].right-r2[a].left;if(!w)return;const k=W/w;
       for(let i=a;i<=b;i++)ws[i].style.fontSize=(parseFloat(ws[i].style.fontSize)*k).toFixed(3)+"px";});sizeSpaces();}
   /* fit-on stays: lines are set with <br>s, and nowrap stops a line that fits to the pixel from wrapping on rounding */
 }
