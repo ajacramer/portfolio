@@ -408,3 +408,11 @@ html.dlg-open{overflow:hidden}
   .ev-dlgh .ev-vbtn span{font-size:.85rem}
 }
 a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}a.ext:hover{text-decoration-thickness:3px}
+/* Dec 7 (round 3) */
+.ev-three-c{text-align:center}
+.ev-three-c .ev-3w{justify-items:center}
+.ev-wide-copy{max-width:none}
+.ev-wide-copy p{max-width:none}
+.ev-mood .m6 .hand.ev-n{align-self:flex-end;margin:3.4rem 1.5rem 0 0;padding:0;text-align:center;max-width:none}
+.ev-mood .m6 .hand.ev-n::before{left:50%;right:auto;top:-2.9rem;width:1.5rem;height:2.6rem;transform:translateX(-50%);-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 48'%3E%3Cpath d='M14 45c-1.5-12-1-26 .5-39M5 15l9.5-10 8.5 10.5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 48'%3E%3Cpath d='M14 45c-1.5-12-1-26 .5-39M5 15l9.5-10 8.5 10.5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media (min-width:1101px){.ev-gal[data-dp=p] .ev-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4rem 24px}}

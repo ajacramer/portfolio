@@ -103,7 +103,7 @@
 .bt-arch.in.off .bt-archs path{animation-play-state:paused}
 @keyframes btArch{0%{stroke-dashoffset:1;fill:rgba(182,156,255,0);opacity:1}18%{stroke-dashoffset:0;fill:rgba(182,156,255,0)}30%{fill:rgba(182,156,255,.22)}68%{stroke-dashoffset:0;fill:rgba(182,156,255,.22);opacity:1}82%,100%{stroke-dashoffset:0;fill:rgba(182,156,255,0);opacity:0}}
 .calm .bt-archs path{animation:none!important;stroke-dashoffset:0;fill:rgba(182,156,255,.18)}
-.bt-02b .bt-limits{margin-top:clamp(1.8rem,3.5vw,2.8rem)}
+.bt-04 .bt-limits{margin-top:clamp(1.8rem,3.5vw,2.8rem)}
 .bt-04 .bt-more{text-align:center;max-width:none}
 
 /* ----- 03 the transformation ----- */
@@ -307,3 +307,7 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
 @media (max-width:1024px){.bt-svc-copy{grid-column:1/9}}
 @media (max-width:767px){.bt-svc-copy{grid-column:1/-1}}
 .spot-w{color:var(--sun)} /* like .spot, but the fit may break it across lines */
+/* Dec 7 (round 3) */
+.copy p.bt-lead{font:800 clamp(1.35rem,2.2vw,1.9rem)/1.15 var(--head);letter-spacing:-.02em;color:var(--paper)}
+.bt-proc{margin-top:clamp(3rem,6vw,4.5rem)}
+.bt-hfoot .bt-disc{max-width:calc((100% - 11*24px)/12*6 + 5*24px)}

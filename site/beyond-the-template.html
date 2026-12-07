@@ -204,7 +204,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 .bt-arch.in.off .bt-archs path{animation-play-state:paused}
 @keyframes btArch{0%{stroke-dashoffset:1;fill:rgba(182,156,255,0);opacity:1}18%{stroke-dashoffset:0;fill:rgba(182,156,255,0)}30%{fill:rgba(182,156,255,.22)}68%{stroke-dashoffset:0;fill:rgba(182,156,255,.22);opacity:1}82%,100%{stroke-dashoffset:0;fill:rgba(182,156,255,0);opacity:0}}
 .calm .bt-archs path{animation:none!important;stroke-dashoffset:0;fill:rgba(182,156,255,.18)}
-.bt-02b .bt-limits{margin-top:clamp(1.8rem,3.5vw,2.8rem)}
+.bt-04 .bt-limits{margin-top:clamp(1.8rem,3.5vw,2.8rem)}
 .bt-04 .bt-more{text-align:center;max-width:none}
 
 /* ----- 03 the transformation ----- */
@@ -408,6 +408,10 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
 @media (max-width:1024px){.bt-svc-copy{grid-column:1/9}}
 @media (max-width:767px){.bt-svc-copy{grid-column:1/-1}}
 .spot-w{color:var(--sun)} /* like .spot, but the fit may break it across lines */
+/* Dec 7 (round 3) */
+.copy p.bt-lead{font:800 clamp(1.35rem,2.2vw,1.9rem)/1.15 var(--head);letter-spacing:-.02em;color:var(--paper)}
+.bt-proc{margin-top:clamp(3rem,6vw,4.5rem)}
+.bt-hfoot .bt-disc{max-width:calc((100% - 11*24px)/12*6 + 5*24px)}
 
 </style>
 </head>
@@ -452,7 +456,7 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
       <div class="bt-hero" data-btt="hero"></div>
       <noscript><ul class="bt-nojs"><li><a href="elevate-together.html">Elevate Together</a></li><li><a href="endless-horizon.html">Endless Horizon</a></li></ul></noscript>
       <div class="bt-hfoot">
-        <p class="bt-disc">Each redesign was completed on a test copy after the 2026 event.</p>
+        <p class="bt-disc">Inspired by two past events. These redesigns were never used for real registration, and the original event websites stayed as they were.</p><!-- Claude draft (Aja, Dec 7: "inspired by previous events, not used during the real registration") -->
         <button class="bt-pp bt-hpp" type="button" aria-label="Pause the videos"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button>
       </div>
     </div>
@@ -496,23 +500,6 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
   </section>
 
   <!-- 02b The platform: Aja asked for a header here (Dec 7). Her closing line became the heading; the label "The platform" is a Claude draft. -->
-  <section class="sec bt-02b" id="platform" data-nav="The platform" aria-labelledby="s02b">
-    <div class="wrap">
-      <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s02b">The platform</p><h2 data-fit="28,96" id="s02b">Not exactly a designer's playground. <br class="hb"><span class="spot-w">But that's what made it interesting.</span></h2></div></div>
-      <div class="bt-g bt-limits">
-        <figure class="bt-dlg rise">
-          <img src="images/btt/ef-custom-css-empty.webp" width="900" height="580" loading="lazy" decoding="async" alt="The Eventsforce Custom CSS dialog, empty, with the note Maximum 32000 characters">
-          <figcaption><span class="bt-ev">Eventsforce admin</span></figcaption>
-        </figure>
-        <ul class="bt-nums rise">
-          <li><b>32,000</b><span>custom CSS characters</span></li>
-          <li><b>0</b><span>custom JavaScript</span></li>
-          <li><b>1</b><span>very restrictive content editor</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <!-- 03 The transformation -->
   <section class="sec bt-03" id="transformation" data-nav="The transformation" aria-labelledby="s03">
     <div class="wrap">
@@ -590,8 +577,20 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
   <section class="sec bt-04" id="problem-solving" data-nav="Problem-solving" aria-labelledby="s04">
     <div class="wrap">
       <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s04">Creative problem-solving</p><h2 data-fit="28,96" id="s04">A big design vision. <span class="spot">A very small CSS box.</span></h2></div></div>
+      <div class="bt-g bt-limits">
+        <figure class="bt-dlg rise">
+          <img src="images/btt/ef-custom-css-empty.webp" width="900" height="580" loading="lazy" decoding="async" alt="The Eventsforce Custom CSS dialog, empty, with the note Maximum 32000 characters">
+          <figcaption><span class="bt-ev">Eventsforce admin</span></figcaption>
+        </figure>
+        <ul class="bt-nums rise">
+          <li><b>32,000</b><span>custom CSS characters</span></li>
+          <li><b>0</b><span>custom JavaScript</span></li>
+          <li><b>1</b><span>very restrictive content editor</span></li>
+        </ul>
+      </div>
       <div class="bt-g">
         <div class="copy bt-c6 rise">
+          <p class="bt-lead">Not exactly a designer's playground. But that's what made it interesting.</p><!-- Aja's line; was the heading of "The platform" (folded in here, Dec 7) -->
           <p>As my ideas got bigger, my available CSS got smaller.</p>
           <p>Every new design detail came with a trade-off. Until I discovered I could host additional CSS on my own website and call it from within Eventsforce.</p>
           <p>Suddenly, there was room to play. I could explore more elaborate animations and decorative details while keeping the essential design within the platform itself.</p>
@@ -663,13 +662,7 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
           </ol>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- 07 Closing -->
-  <section class="sec bt-07" aria-label="Closing">
-    <div class="wrap">
-      <p class="bt-close rise" data-fit="34,220,1">Standardize the process, <span class="spot">not the personality.</span></p>
+      <p class="statement bt-st bt-proc rise">Standardize the process, <span>not the personality.</span></p><!-- moved from its own closing section (Aja, Dec 7) -->
     </div>
   </section>
 
