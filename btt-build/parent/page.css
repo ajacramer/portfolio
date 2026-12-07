@@ -268,7 +268,7 @@
   .calm .bt-cstage{grid-template-columns:1fr;justify-items:center}
   .calm .bt-cemail{width:70%}
   .calm .bt-carr{transform:rotate(90deg)}
-  .bt-cnotes{grid-template-columns:1fr}.bt-n2{text-align:left}
+  .bt-cnotes{grid-template-columns:1fr}.bt-n2{text-align:right;margin-top:.4rem}
   .bt-strip ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--gutter));padding:0 var(--gutter);gap:12px;scrollbar-width:none}
   .bt-strip li{flex:0 0 62%;scroll-snap-align:start}
   .bt-strip li.wide{flex-basis:86%;aspect-ratio:1200/628;align-self:center}
