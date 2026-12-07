@@ -1,0 +1,9 @@
+<script>/*HWARR*/
+(()=>{const n=document.querySelector('.intro .hero-art .hnote'),sv=n&&n.querySelector('svg');if(!sv)return;
+const place=()=>{if(innerWidth<=900){sv.style.cssText='';return}let W;const ic=[...n.querySelectorAll('.ic')];if(ic.length){const q=ic.findIndex((e,i)=>e.textContent==='W');if(q<0)return;W=(ic[q-1]&&/[‘']/.test(ic[q-1].textContent)?ic[q-1]:ic[q]).getBoundingClientRect()}else{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t,node,idx=-1;while(t=w.nextNode()){const i=t.data.search(/[‘']?Why/);if(i>=0){node=t;idx=i;break}}if(!node)return;const r=document.createRange();r.setStart(node,idx);r.setEnd(node,idx+1);W=r.getBoundingClientRect()}
+const _=0,N=n.getBoundingClientRect(),sw=sv.getBoundingClientRect().width||66;
+sv.style.setProperty('right','auto','important');let L=W.left-N.left-sw,T=W.top-N.top;sv.style.setProperty('top',T+'px','important');sv.style.setProperty('left',L+'px','important');
+const pth=sv.querySelector('path'),m=pth.getScreenCTM(),pt=pth.getPointAtLength(0),sx=m.a*pt.x+m.c*pt.y+m.e,sy=m.b*pt.x+m.d*pt.y+m.f,tx=W.left-4,ty=W.top+W.height*.5;
+sv.style.setProperty('left',(L+tx-sx)+'px','important');sv.style.setProperty('top',(T+ty-sy)+'px','important');};
+place();addEventListener('resize',place);document.fonts&&document.fonts.ready.then(place);setTimeout(place,1200);setTimeout(place,3000);})();
+</script>

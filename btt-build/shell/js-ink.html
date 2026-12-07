@@ -1,0 +1,45 @@
+<script>
+//INK
+window.realDash = window.realDash || (p => { let L = 0; try { L = Math.ceil(p.getTotalLength()) + 2; } catch(e) {} if(!L) return; p.removeAttribute("pathLength"); p.style.strokeDasharray = L + " " + L; if(!p.style.strokeDashoffset) p.style.strokeDashoffset = L; });
+document.querySelectorAll('path[pathLength="1"]').forEach(window.realDash);
+(()=>{
+  const SEL = ".hnote,.hand,.endnote,.note,.pnote,.smnote .chg";
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("inkon");
+  const busy = new WeakSet();
+  const prep = el => {
+    busy.add(el);
+    const plain = el.querySelectorAll(".iw");
+    if(plain.length){ plain.forEach(w => w.replaceWith(document.createTextNode(w.textContent))); el.normalize(); }
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentNode.closest("svg") ? 2 : 1});
+    const nodes = []; while(walk.nextNode()) nodes.push(walk.currentNode);
+    let i = 0;
+    nodes.forEach(t => {
+      if(!t.textContent.trim()) return;
+      const f = document.createDocumentFragment();
+      t.textContent.split(/(\s+)/).forEach(part => {
+        if(!part) return;
+        if(/^\s+$/.test(part)){ f.appendChild(document.createTextNode(part)); return; }
+        const w = document.createElement("span"); w.className = "iw";
+        [...part].forEach(c => { const s = document.createElement("span"); s.className = "ic"; s.style.setProperty("--i", i++); s.textContent = c; w.appendChild(s); });
+        f.appendChild(w);
+      });
+      t.replaceWith(f);
+    });
+    el.style.setProperty("--n", i);
+    el.style.setProperty("--d", Math.max(16, Math.min(42, Math.round(2400 / Math.max(i,1)))));
+    el.querySelectorAll("svg path").forEach(window.realDash);
+    el.classList.add("ink");
+    if(getComputedStyle(el).position === "static") el.style.position = "relative";
+    setTimeout(() => busy.delete(el), 0);
+  };
+  const go = el => { el.classList.remove("go"); void el.offsetWidth; el.classList.add("go"); };
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ go(e.target); io.unobserve(e.target); } }), {threshold: .6, rootMargin: "0px 0px -8% 0px"});
+  const add = el => { if(el._ink) return; el._ink = 1; prep(el); io.observe(el); };
+  window.inkRe = el => { if(!el._ink){ add(el); return; } prep(el); const r = el.getBoundingClientRect(); if(r.bottom > 0 && r.top < innerHeight) go(el); else { el.classList.remove("go"); io.observe(el); } };
+  const scan = root => { if(root.matches && root.matches(SEL)) add(root); root.querySelectorAll && root.querySelectorAll(SEL).forEach(add); };
+  scan(document);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if(n.nodeType === 1 && !(n.classList && (n.classList.contains("iw") || n.classList.contains("ic")))) scan(n); }))).observe(document.body, {childList: true, subtree: true});
+})();
+//INK-END
+</script>

@@ -32,11 +32,15 @@ Raw captures live outside the repo, in the session folder that made them (`after
 - Collection is built to grow: one entry list drives the parent's hero and 05 and each mini's "In this collection" row.
 - Each page keeps its own personality (Elevate zone: linen, Noto Serif Display, Archivo, copper vine; Endless Horizon zone: midnight to dawn steps, League Gothic, Michroma, horizon line). The portfolio's nav, body type, buttons and focus stay the same.
 
+## How the pages are built
+
+See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/assemble.py <page>`; never hand-edit the output pages. The collection list is `site/js/btt-collection.js`. Web cuts are in `site/images/btt/`.
+
 ## Checklist
 
 - [x] Briefs final; ENDLESS 390 checked (invisible trailing tracking, no change, no recapture)
 - [x] Branch created from PR 3, rebased on main
-- [ ] Parent page `beyond-the-template.html`
+- [x] Parent page `beyond-the-template.html`: first build done (commit 665f701), checked at 1440 and 390, zones verified on real scroll. Still to check: 1024, 768, 320, reduced motion, keyboard.
 - [ ] Elevate Together `elevate-together.html`
 - [ ] Endless Horizon `endless-horizon.html` rebuilt
 - [ ] Home card (second in the deck), `PROJECTS` array, next-project loop (Dashboard → BtT → Membership Journey → FFH → LCG → BB → Dashboard), sitemap, share images
@@ -45,6 +49,23 @@ Raw captures live outside the repo, in the session folder that made them (`after
 - [ ] Field-guide check at 1440, 1024, 768, 390, 320; reduced motion; keyboard; no sideways scroll
 - [ ] Push, draft PR open, Aja reviews
 
+## Decisions made while building (tell Aja; marked for her review)
+
+- Click-through uses the "Save Your Seat" email (`brand-email-2`), not email 1: email 1 has no Register/Get Tickets button for the cursor to click.
+- The colleague's contact email is cropped off the bottom of every brand email (private data).
+- Fold wipe hint: the brief says "eases to about 80%"; built as the divider moving to show 80% of the redesign (divider at 20% from the left). Flip in `btt-build/parent/page.js` if she meant the other way.
+- Claude-draft wording on the parent (each marked `<!-- Claude draft -->` or listed here): strip credit "Designed by Creative Associate Sophia Jang."; screen-reader summary of the CSS box; section labels "The challenge", "Creative problem-solving", "Creative versatility", "The methodology" (from the brief's section names); small labels "From my Design Field Guide", "The growing playbook"; frame/alt text; "You're here" on the minis' collection row; section-nav names.
+- Elevate card at the end of 03 keeps linen colors on its own so it reads whichever zone is active.
+
+## Next steps (in order)
+
+1. Elevate Together page (`btt-build/elevate/`, from the Elevate brief). Pay particular attention to pacing, whitespace and hierarchy.
+2. Endless Horizon rebuild (`btt-build/eh/`, from the EH brief).
+3. Wiring: home card, loop, sitemap, share images, CLAUDE.md.
+4. Checks at 1440, 1024, 768, 390, 320; reduced motion; keyboard.
+
 ## Log (newest first)
+
+- Dec 6: parent page first build (665f701); build parts moved into `btt-build/`.
 
 - Dec 6: branch created, handoff written.
