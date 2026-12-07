@@ -511,6 +511,8 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
 @media (min-width:1101px){.ev-gal[data-dp=p] .ev-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4rem 24px}}
 /* register sliders: the middle 10 columns, so the tabs, caption and slider fit one laptop screen (Aja, Dec 7) */
 @media (min-width:900px){.ev-panel>.ev-pbar,.ev-panel>.ev-rw[data-v=d],.ev-panel[data-dp=d]>.ev-rcap{width:min(calc((100% - 11*24px)/12*10 + 9*24px),calc((100svh - 18.5rem)*1.6));margin-inline:auto}}
+/* "The typography became…": a step smaller on desktop so phrases stay together (Aja, Dec 7) */
+@media (min-width:1101px){.ev-copy p.ev-big-s{font-size:clamp(1.6rem,2.05vw,1.82rem)}}
 
 </style>
 </head>
@@ -673,7 +675,7 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
           <p>Rather than treating the original banner as the extent of the branding, I pulled its visual elements apart and gave them new roles throughout the website.</p>
         </div>
         <div class="ev-copy rise" style="--c:8/13">
-          <p class="ev-big">The typography became part of the composition. The photography became a focal point. The botanical details became a recurring visual language.</p>
+          <p class="ev-big ev-big-s">The typography became part of the composition. The&nbsp;photography became a focal point. The&nbsp;botanical details became a recurring visual&nbsp;language.</p>
         </div>
       </div>
 
