@@ -16,7 +16,7 @@ Branch `eventsforce-services`, draft PR. Page: `/web-design/eventsforce/`. Nothi
 2. ~~Commercial-use permission~~ Done Dec 7: Aja has permission to show the two VFTCB event examples on this sales page.
 3. Netlify: after the first deploy with the new form, check that "eventsforce-inquiry" sends notifications to the same email as "work-with-me" (Netlify can set notifications per form).
 4. Hosting: the page makes no hosting promise. Externally hosted CSS needs long-term hosting, ownership and maintenance terms before it's offered.
-5. Review every line marked "Claude draft" or "Claude edit" in `main.html` comments.
+5. ~~Review every line marked "Claude draft" or "Claude edit"~~ Done Dec 7: Aja approved all of it ("All is approved").
 
 ## Decisions (newest first)
 | Date | Decision | Why | Decided by |
@@ -36,6 +36,7 @@ Branch `eventsforce-services`, draft PR. Page: `/web-design/eventsforce/`. Nothi
 | Dec 7 | Photo: aja-kasi | Aja's preference | Aja |
 
 ## Log (newest first)
+- **Dec 7, wording approved (Aja: "All is approved").** Every Claude draft and Claude edit on the page is approved as it stands, including the form errors and the pricing builder lines.
 - **Dec 7, permission (Aja: "Yes, I have it").** Aja has permission to show the VFTCB event examples on the services page.
 - **Dec 7, terms confirmed (Aja: "Yes, both final").** The dashed "to confirm" marks are gone from the Essentials list, Process step 04 and the two FAQ answers; the build no longer lists anything to confirm.
 - **Dec 7, links (Aja).** Elevate Together and Endless Horizon now end with the same line and button as Beyond the Template ("Have an event website that could use a little more personality?" / "Explore my Eventsforce design services"), under the collection list. The services hub, home page, every footer and Beyond the Template already linked here.
