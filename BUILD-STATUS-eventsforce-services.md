@@ -37,6 +37,7 @@ Branch `eventsforce-services`, draft PR. Page: `/web-design/eventsforce/`. Nothi
 | Dec 7 | Photo: aja-kasi | Aja's preference | Aja |
 
 ## Log (newest first)
+- **Dec 7, recurring-event FAQ (Aja: "needs to be careful with its answer").** New answer (Claude draft from Aja's rule): a new look (branding, colors or imagery) is a complete redesign at new-design pricing; the same look and imagery as last year can be a returning-event refresh at refresh pricing (custom quote).
 - **Dec 7, What you get layout (Aja).** The eyebrow, "More than a pretty homepage." and the intro now sit directly above the annotated visual, in the same grid; the six benefits run down the right beside both, centered on them. Tablets and phones stack heading, visual, list as before.
 - **Dec 7, handwritten note and hero nudge (Aja).** A handwritten note beside the Examples intro: "check out some of my recent Eventsforce re-designs!" (Aja wrote "Eventbrite"; these are Eventsforce redesigns), with an arrow pointing down at the rows. It writes itself in and the arrow draws after it (the shared ink script, now loaded on this page); on tablets and phones it sits under the intro, right-aligned. The hero lede moved down (about 21px on desktop), so the copy block now sits level with the middle of the screens.
 - **Dec 7, problem copy centered (Aja).** The paragraphs beside the slider are centered vertically on the slider (its caption hangs below it on desktop so it doesn't pull the center down; where the text is taller, the slider centers on the text). Stacks as before under 900px.
