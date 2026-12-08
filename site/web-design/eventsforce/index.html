@@ -135,7 +135,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 /* the stage: one pair per event (desktop and its phone), stacked and kept apart */
 .ef-stage{grid-column:6/13;margin:0}
 .ef-st{position:relative;display:grid}
-.ef-pair{grid-area:1/1;position:relative;aspect-ratio:100/56;transition:opacity .7s ease,visibility 0s .7s}
+.ef-pair{grid-area:1/1;position:relative;aspect-ratio:100/51.3;transition:opacity .7s ease,visibility 0s .7s}
 .ef-pair:not(.on){opacity:0;visibility:hidden}
 .ef-pair.on{transition:opacity .7s ease}
 .ef-dk,.ef-ph{position:absolute;overflow:hidden;background:var(--navy-2)}
@@ -153,8 +153,8 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 .ef-hsw button::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:2px;border-radius:2px;background:var(--sun);transform-origin:left;transform:scaleX(0)}
 .ef-hsw.auto button[aria-pressed=true]::after{animation:ef-sw var(--sw-t,7s) linear forwards}
 @keyframes ef-sw{to{transform:scaleX(1)}}
-.ef-stage figcaption{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:clamp(1.4rem,3vw,2rem);font-size:.9rem;line-height:1.5;color:var(--muted)}
-.ef-stage figcaption a{color:var(--paper);text-underline-offset:3px}
+.ef-stcap{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:clamp(1rem,2.2vw,1.5rem);font-size:.9rem;line-height:1.5;color:var(--muted)}
+.ef-stcap a{color:var(--paper);text-underline-offset:3px}
 .ef-pp{position:relative;flex:none;width:2rem;height:2rem;border-radius:50%;border:0;cursor:pointer;background:rgba(80,140,155,.28);color:var(--paper);display:grid;place-items:center}
 .ef-pp::before{content:"";position:absolute;inset:-6px}
 .ef-pp svg{width:12px;height:12px;fill:currentColor}
@@ -607,12 +607,12 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
               <div class="ef-ph"><img src="/images/btt/eh-fold-390.webp" width="780" height="1688" decoding="async" alt="Endless Horizon on a phone: the fitted wordmark over the sunrise sky"></div>
             </div>
           </div>
+          <div class="ef-stcap" id="ef-stcap"><span>Two past events, two very different personalities.</span>
+            <button class="ef-pp" type="button" data-pp aria-label="Pause the videos"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button></div>
           <div class="ef-hsw" role="group" aria-label="Show an event"><!-- switches the stage between the two events -->
             <button type="button" aria-pressed="true" aria-controls="ef-pa" data-show="0">Elevate Together</button>
             <button type="button" aria-pressed="false" aria-controls="ef-pb" data-show="1">Endless Horizon</button>
           </div>
-          <figcaption id="ef-stcap"><span>Two past events, two very different personalities: <a href="/elevate-together.html">Elevate Together</a> and <a href="/endless-horizon.html">Endless Horizon</a>, each designed for desktop and phone.</span><!-- Claude draft -->
-            <button class="ef-pp" type="button" data-pp aria-label="Pause the videos"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button></figcaption>
         </figure>
       </div>
     </div>
