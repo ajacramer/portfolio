@@ -130,17 +130,20 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 .ef-price{margin:1.8rem 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem;padding-top:1.1rem;border-top:1px solid var(--line)}
 .ef-price b{font:800 1.5rem/1 var(--head);color:var(--sun);letter-spacing:-.01em}
 .ef-price span{font:600 .98rem/1.3 var(--body);color:var(--muted)}
-/* the stage: two desktop screens and two phones, overlapping */
+/* the stage: one pair per event (desktop and its phone), stacked and kept apart */
 .ef-stage{grid-column:6/13;margin:0}
-.ef-st{position:relative;aspect-ratio:100/76}
+.ef-st{position:relative;display:grid;row-gap:clamp(1.6rem,3.5vw,2.6rem)}
+.ef-pair{position:relative;aspect-ratio:100/44}
 .ef-dk,.ef-ph{position:absolute;overflow:hidden;background:var(--navy-2)}
-.ef-dk{border-radius:14px;aspect-ratio:16/10;box-shadow:0 0 0 1.5px var(--line),0 34px 60px -30px rgba(10,9,30,.9)}
+.ef-dk{top:0;width:68%;border-radius:14px;aspect-ratio:16/10;box-shadow:0 0 0 1.5px var(--line),0 34px 60px -30px rgba(10,9,30,.9)}
 .ef-dk video,.ef-ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.ef-d1{top:0;right:0;width:70%}
-.ef-d2{left:0;bottom:0;width:74%;z-index:2}
-.ef-ph{aspect-ratio:780/1688;border-radius:clamp(14px,2vw,26px);box-shadow:0 0 0 clamp(3px,.5vw,6px) #0E0D22,0 0 0 calc(clamp(3px,.5vw,6px) + 1.5px) var(--line),0 30px 50px -20px rgba(10,9,30,.9)}
-.ef-p1{top:5%;left:5%;width:17%;z-index:3;transform:rotate(-4deg)}
-.ef-p2{right:3%;bottom:-4%;width:18.5%;z-index:3;transform:rotate(3deg)}
+.ef-ph{top:7%;width:16.5%;z-index:2;aspect-ratio:780/1688;border-radius:clamp(12px,1.8vw,24px);box-shadow:0 0 0 clamp(3px,.5vw,6px) #0E0D22,0 0 0 calc(clamp(3px,.5vw,6px) + 1.5px) var(--line),0 30px 50px -20px rgba(10,9,30,.9)}
+.ef-pa .ef-dk{left:0}.ef-pa .ef-ph{left:60%;transform:rotate(3deg)}
+.ef-pb .ef-dk{right:0}.ef-pb .ef-ph{right:60%;transform:rotate(-3deg)}
+.ef-tag{position:absolute;bottom:6%;max-width:20%;font:700 clamp(.9rem,1.3vw,1.05rem)/1.2 var(--head);color:var(--paper);text-decoration:none;padding:.5rem 0;min-height:44px;display:flex;align-items:flex-end}
+.ef-tag:hover{color:var(--sun)}
+.ef-pa .ef-tag{right:0;text-align:right;justify-content:flex-end}
+.ef-pb .ef-tag{left:0}
 .ef-stage figcaption{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:clamp(1.4rem,3vw,2rem);font-size:.9rem;line-height:1.5;color:var(--muted)}
 .ef-stage figcaption a{color:var(--paper);text-underline-offset:3px}
 .ef-pp{position:relative;flex:none;width:2rem;height:2rem;border-radius:50%;border:0;cursor:pointer;background:rgba(80,140,155,.28);color:var(--paper);display:grid;place-items:center}
@@ -178,7 +181,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 /* ----- 03 showcase ----- */
 .ef-shead{row-gap:1.4rem;align-items:end}
 .ef-shh{grid-column:1/9}
-.ef-scopy{grid-column:9/13}
+.ef-scopy{margin-top:1.3rem;max-width:40rem}
 .ef-scopy p:last-child{margin-bottom:0}
 .ef-rows{margin-top:clamp(2.6rem,5vw,4rem);display:grid;gap:clamp(3.4rem,7vw,5.6rem)}
 .ef-row{align-items:center;row-gap:1.8rem}
@@ -206,7 +209,8 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 /* ----- 04 benefits, annotated ----- */
 .ef-bhead{row-gap:1.2rem;align-items:end}
 .ef-bhh{grid-column:1/9}
-.ef-bint{grid-column:9/13;margin:0;color:var(--muted);font-size:1.06rem;line-height:1.6}
+.ef-bint{margin:1.1rem 0 0;color:var(--muted);font-weight:500}
+.ef-bint .fw,.ef-bint .fsp{line-height:1.3}
 .ef-anat{margin-top:clamp(2.4rem,5vw,3.6rem);row-gap:2rem;align-items:center}
 .ef-ast{grid-column:1/9;position:relative;margin:0;padding-bottom:9%}
 .ef-ahome{width:82%;border-radius:14px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 0 0 1.5px var(--line),0 34px 60px -30px rgba(10,9,30,.9)}
@@ -351,9 +355,36 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 
 /* ----- 07 about ----- */
 .ef-ag{align-items:center;row-gap:2rem}
-.ef-me{grid-column:1/6;margin:0;position:relative}
-.ef-me::before{content:"";position:absolute;inset:14% 0 0 0;border-radius:999px 999px 24px 24px;background:radial-gradient(ellipse at 50% 30%,rgba(182,156,255,.4),rgba(19,75,112,.45) 75%);box-shadow:inset 0 0 0 1.5px var(--line)}
-.ef-me img{position:relative;width:100%;height:auto;border-radius:0 0 24px 24px}
+/* headshot: copied from the home page About (index.html), Space Mono swapped for League Spartan per the services-page rule */
+.ef-me{grid-column:1/6}
+.photo{position:relative;max-width:28rem;width:100%;aspect-ratio:25/29;margin:1rem 0 0}
+.photo img{position:absolute;z-index:3;left:6%;bottom:0;width:72%;height:auto;-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
+.ph-dots{position:absolute;z-index:1;left:0;top:2%;width:68%;height:72%;background-image:radial-gradient(circle,var(--paper) 1.6px,transparent 2.2px);background-size:12px 12px;-webkit-mask:linear-gradient(135deg,#000,transparent 75%);mask:linear-gradient(135deg,#000,transparent 75%);opacity:.75}
+.ph-c{position:absolute;z-index:2;aspect-ratio:1;border-radius:50%}
+.ph-a{width:74%;left:4%;top:14%;background:var(--sun);animation:ph-ea 9s ease-in-out 1s infinite}
+.ph-b{width:60%;left:34%;top:30%;background:var(--teal);opacity:.92;animation:ph-eb 9s ease-in-out 1.2s infinite}
+.ph-ghost{position:absolute;z-index:2;width:60%;left:34%;top:30%;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(231,227,241,.7);animation:ph-eb 9s ease-in-out 2.1s infinite}
+.ph-ghost::after{content:"";position:absolute;inset:-9%;border-radius:50%;border:1px dashed rgba(182,156,255,.6);animation:ph-spin 40s linear infinite}
+@keyframes ph-ea{50%{transform:translate(8%,3%)}}
+@keyframes ph-eb{50%{transform:translate(-10%,-4%)}}
+@keyframes ph-spin{to{transform:rotate(360deg)}}
+.ph-rule{position:absolute;z-index:4;left:0;right:0;bottom:0;height:4px;background:var(--teal);transform-origin:0 50%}
+.ph-name{position:absolute;z-index:4;right:4%;top:0;text-align:right;font:800 1.2rem/1 var(--head);text-transform:uppercase;letter-spacing:.14em;color:var(--paper)}
+.ph-name b{display:block;font:700 .72rem/1 var(--head);letter-spacing:.12em;color:#C4B0FF;margin-top:.45rem}
+.motion .ph-a,.motion .ph-b{clip-path:inset(100% 0 0 0 round 50%)}
+.motion .photo.in .ph-a{animation:ph-up .9s cubic-bezier(.6,0,.2,1) .1s forwards,ph-ea 9s ease-in-out 1s infinite}
+.motion .photo.in .ph-b{animation:ph-up .9s cubic-bezier(.6,0,.2,1) .3s forwards,ph-eb 9s ease-in-out 1.2s infinite}
+@keyframes ph-up{to{clip-path:inset(0 0 0 0 round 50%)}}
+.motion .ph-ghost,.motion .ph-name{opacity:0}
+.motion .photo.in .ph-ghost{transition:opacity .6s ease 1.2s;opacity:1}
+.motion .photo.in .ph-name{transition:opacity .8s ease 1s;opacity:1}
+.motion .ph-dots{opacity:0;transform:translate(-14px,-14px)}
+.motion .photo.in .ph-dots{transition:opacity 1s ease .5s,transform 1.2s cubic-bezier(.2,.8,.2,1) .5s;opacity:.75;transform:none}
+.motion .ph-rule{transform:scaleX(0)}
+.motion .photo.in .ph-rule{transition:transform .9s cubic-bezier(.6,0,.2,1) .2s;transform:none}
+.motion .photo img{transform:translateY(24px)}
+.motion .photo.in img{transition:transform .9s cubic-bezier(.2,.8,.2,1) .3s;transform:none}
+@media (prefers-reduced-motion:reduce){.ph-a,.ph-b,.ph-ghost,.ph-ghost::after{animation:none!important;clip-path:none!important}}
 .ef-acopy{grid-column:7/13}
 .ef-acopy h2{margin-bottom:1.4rem}
 .ef-appr{margin:1.6rem 0 0;font:600 1.05rem/1.4 var(--body);color:var(--muted)}
@@ -361,9 +392,9 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 .ef-ind{margin:1.4rem 0 0;font-size:.86rem;line-height:1.5;color:var(--muted)}
 
 /* ----- 08 FAQ and inquiry ----- */
-.ef-fh{grid-column:1/5}
-.ef-fh h2{font-size:clamp(2rem,3.4vw,2.8rem)}
-.ef-qs{grid-column:5/13;padding-left:19px}
+.ef-fh{grid-column:1/-1}
+.ef-fh h2{margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.ef-qs{grid-column:1/-1;padding-left:19px}
 .ef-qs details{border-bottom:1px solid #2E2B5C;padding:1rem 0}
 .ef-qs summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1.2rem;min-height:44px;align-items:center;font:700 1.2rem/1.25 var(--head)}
 .ef-qs summary::-webkit-details-marker{display:none}
@@ -430,7 +461,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   .ef-pkg .ef-inc{grid-row:1/5;margin-top:0}
   .ef-xs{grid-column:1/-1}.ef-brand{grid-column:1/-1}
   .ef-ast{grid-column:1/-1}.ef-blist{grid-column:1/-1;grid-template-columns:1fr 1fr;column-gap:24px}
-  .ef-bhh,.ef-shh,.ef-prhh{grid-column:1/-1}.ef-bint,.ef-scopy,.ef-prl{grid-column:1/10}
+  .ef-bhh,.ef-shh,.ef-prhh{grid-column:1/-1}.ef-prl{grid-column:1/10}
   .ef-steps{grid-template-columns:1fr 1fr;row-gap:2.6rem}
   .ef-steps::before{display:none}
   .ef-fh{grid-column:1/-1}.ef-qs{grid-column:1/-1}
@@ -449,7 +480,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 /* ----- phones ----- */
 @media (max-width:767px){
   .bt-g>*{grid-column:1/-1!important}
-  .ef-me{max-width:22rem}
+  .ef-me.photo{margin:1rem auto 2.5rem;max-width:20rem}
   .ef-blist{grid-template-columns:1fr}
   .ef-steps{grid-template-columns:1fr;row-gap:2rem}
   .ef-steps li{padding:0 0 0 4.2rem}
@@ -460,7 +491,6 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   .ef-branches{row-gap:.2rem}
   .ef-branches::before{display:none}
   .cform .f2{grid-template-columns:1fr}
-  .ef-st{aspect-ratio:100/82}
   .ef-ctas .btn{flex:1 1 auto;justify-content:center}
 }
 @media (max-width:420px){
@@ -516,16 +546,21 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
             <a class="btn" href="#inquiry">Let's talk about your event</a>
             <a class="btn btn-q" href="#examples">Explore what's possible</a>
           </div>
-          <p class="ef-price"><b>Starting at $495</b><span>First design ready to review in one week</span></p><!-- Claude edit: "One-week standard turnaround" made specific (Aja, Dec 7: one week = first completed design ready for review) -->
         </div>
         <figure class="ef-stage" aria-labelledby="ef-stcap">
           <div class="ef-st" data-stage>
-            <div class="ef-dk ef-d1"><video class="reel" muted loop playsinline preload="none" poster="/images/btt/hero-eh.webp" width="1280" height="800" aria-label="The Endless Horizon redesign on a desktop screen, scrolling down the home page"><source src="/images/btt/hero-eh.mp4" type="video/mp4"></video></div>
-            <div class="ef-dk ef-d2"><video class="reel" muted loop playsinline preload="none" poster="/images/btt/after-fold-1440.webp" width="1280" height="800" aria-label="The Elevate Together redesign on a desktop screen, scrolling down the home page"><source src="/images/btt/hero-elevate.mp4#t=0.9" type="video/mp4"></video></div>
-            <div class="ef-ph ef-p1"><img src="/images/btt/eh-fold-390.webp" width="780" height="1688" decoding="async" alt="Endless Horizon on a phone: the fitted wordmark over the sunrise sky"></div>
-            <div class="ef-ph ef-p2"><img src="/images/btt/after-fold-390.webp" width="780" height="1688" decoding="async" alt="Elevate Together on a phone: the wordmark, the arched estate photo and the date"></div>
+            <div class="ef-pair ef-pa">
+              <div class="ef-dk"><video class="reel" muted loop playsinline preload="none" poster="/images/btt/after-fold-1440.webp" width="1280" height="800" aria-label="The Elevate Together redesign on a desktop screen, scrolling down the home page"><source src="/images/btt/hero-elevate.mp4#t=0.9" type="video/mp4"></video></div>
+              <div class="ef-ph"><img src="/images/btt/after-fold-390.webp" width="780" height="1688" decoding="async" alt="Elevate Together on a phone: the wordmark, the arched estate photo and the date"></div>
+              <a class="ef-tag" href="/elevate-together.html">Elevate Together</a>
+            </div>
+            <div class="ef-pair ef-pb">
+              <div class="ef-dk"><video class="reel" muted loop playsinline preload="none" poster="/images/btt/hero-eh.webp" width="1280" height="800" aria-label="The Endless Horizon redesign on a desktop screen, scrolling down the home page"><source src="/images/btt/hero-eh.mp4" type="video/mp4"></video></div>
+              <div class="ef-ph"><img src="/images/btt/eh-fold-390.webp" width="780" height="1688" decoding="async" alt="Endless Horizon on a phone: the fitted wordmark over the sunrise sky"></div>
+              <a class="ef-tag" href="/endless-horizon.html">Endless Horizon</a>
+            </div>
           </div>
-          <figcaption id="ef-stcap"><span>Two past events, two very different personalities: <a href="/elevate-together.html">Elevate Together</a> and <a href="/endless-horizon.html">Endless Horizon</a>, redesigned on test copies of their Eventsforce websites.</span><!-- Claude draft -->
+          <figcaption id="ef-stcap"><span>Two past events, two very different personalities: <a href="/elevate-together.html">Elevate Together</a> and <a href="/endless-horizon.html">Endless Horizon</a>, each designed for desktop and phone.</span><!-- Claude draft -->
             <button class="ef-pp" type="button" data-pp aria-label="Pause the videos"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button></figcaption>
         </figure>
       </div>
@@ -554,8 +589,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
             <span class="bt-wh" aria-hidden="true"><i></i></span>
             <input class="bt-wr" type="range" min="0" max="100" step="5" value="50" aria-label="Compare the original Elevate Together home page with my redesign">
           </div>
-          <figcaption><b>Same platform. An entirely different experience.</b>
-            <span>Elevate Together, a past event: its original Eventsforce home page, and my redesign on a test copy. The redesign was never used for real registration.</span></figcaption><!-- Claude draft (disclosure, from the collection page's wording) -->
+          <figcaption><b>Same platform. An entirely different experience.</b></figcaption>
         </figure>
       </div>
     </div>
@@ -568,10 +602,10 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
         <div class="ef-shh rise">
           <p class="label">The possibilities</p>
           <h2 id="ef-s2" data-fit="34,130,1">Different events. <br class="hb"><span class="spot-w">Different personalities.</span></h2>
-        </div>
-        <div class="copy ef-scopy rise">
+          <div class="copy ef-scopy">
           <p>A networking event shouldn't feel like a gala. A music festival shouldn't feel like a conference. Your website should reflect the experience you're creating.</p>
           <p>Every design starts with your event's unique identity, audience and purpose.</p>
+          </div>
         </div>
       </div>
       <div class="ef-rows" data-svc-show></div>
@@ -590,8 +624,8 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
         <div class="ef-bhh rise">
           <p class="label">What you get</p>
           <h2 id="ef-s3" data-fit="34,130,1">More than a <span class="spot-w">pretty homepage.</span></h2>
+          <p class="ef-bint" data-fit="17,52,3">From the first impression to the final step of registration, I'll create a cohesive digital experience that feels like an extension of your event's brand.</p>
         </div>
-        <p class="ef-bint rise">From the first impression to the final step of registration, I'll create a cohesive digital experience that feels like an extension of your event's brand.</p>
       </div>
       <div class="bt-g ef-anat" data-anat>
         <figure class="ef-ast rise" aria-label="Annotated Elevate Together redesign: the home page on a desktop screen and three registration steps on phones">
@@ -615,7 +649,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
           <li data-n="3" tabindex="0"><b>Cohesive registration</b><span>A visually consistent experience across ticket selection, attendee details and checkout.</span></li>
           <li data-n="4" tabindex="0"><b>Responsive design</b><span>Layouts designed and tested at desktop, tablet and mobile screen widths.</span></li>
           <li data-n="5" tabindex="0"><b>A little extra personality</b><span>Thoughtful animations and creative details where appropriate to your brand and platform constraints.</span></li>
-          <li data-n="6" tabindex="0"><b>Built within Eventsforce</b><span>Keep your existing event management platform and registration functionality.</span></li>
+          <li data-n="6" tabindex="0"><b>Cohesive navigation</b><span>Keep your existing event management platform and registration functionality.</span></li>
         </ol>
       </div>
     </div>
@@ -755,7 +789,15 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   <section class="sec ef-about" id="about-me" data-nav="About" aria-labelledby="ef-s6">
     <div class="wrap">
       <div class="bt-g ef-ag">
-        <figure class="ef-me rise"><img src="/images/aja-kasi.webp" width="640" height="671" loading="lazy" decoding="async" alt="Aja smiling beside her German shepherd"></figure>
+        <div class="ef-me photo"><!-- the home page headshot and its decorations (Aja, Dec 7) -->
+          <span class="ph-dots" aria-hidden="true"></span>
+          <span class="ph-c ph-a" aria-hidden="true"></span>
+          <span class="ph-c ph-b" aria-hidden="true"></span>
+          <span class="ph-ghost" aria-hidden="true"></span>
+          <img loading="lazy" decoding="async" src="/images/aja-headshot.webp" alt="Aja smiling with her arms crossed" width="451" height="670">
+          <span class="ph-rule" aria-hidden="true"></span>
+          <span class="ph-name" aria-hidden="true">Aja Cramer<b>Digital designer</b></span>
+        </div>
         <div class="ef-acopy rise">
           <p class="label">About</p>
           <h2 id="ef-s6" data-fit="30,110,1">A designer who <br class="hb"><span class="spot-w">understands events.</span></h2>
@@ -778,7 +820,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
       <div class="bt-g">
         <div class="ef-fh rise">
           <p class="label">FAQ</p>
-          <h2 id="ef-s7">A few things you might be wondering</h2><!-- the services pages' FAQ heading -->
+          <h2 id="ef-s7" data-fit="30,110,1">A few things <span class="spot-w">you might be wondering</span></h2><!-- the services pages' FAQ heading -->
         </div>
         <div class="ef-qs">
           <details open><summary>Do I need an existing Eventsforce account?</summary><p>Yes. This service is designed for organizations already using Eventsforce. Platform subscriptions and licensing are not included.</p></details>
@@ -913,7 +955,7 @@ const money = n => "$" + n.toLocaleString("en-US");
         <p class="ef-words">${e.svc.words.map(w => `<span>${esc(w)}</span>`).join("")}</p>
         <p class="ef-desc">${esc(e.desc)}</p>
         <ul class="ef-sw" aria-label="${esc(e.name)} color palette">${e.svc.palette.map(c => `<li style="--c:${c}"><span class="sr">${c}</span></li>`).join("")}</ul>
-        <p class="ef-cred">${esc(e.credit || "")}. Redesigned on a test copy; never used for real registration.</p>
+        <p class="ef-cred">${esc(e.credit || "")}.</p>
         <a class="ef-link" href="${u(e.href)}">See the case study <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="ef-rm">
@@ -1063,6 +1105,8 @@ document.querySelectorAll("[data-interest]").forEach(a => a.addEventListener("cl
     }
   });
 })();
+
+once(document.querySelectorAll(".photo"));
 
 </script>
 <script>/*REEL*/(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('video.reel').forEach(v=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(v.dataset.user)return;if(e.isIntersecting&&!rm){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.25});io.observe(v)});

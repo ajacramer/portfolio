@@ -22,6 +22,8 @@ Branch `eventsforce-services`, draft PR. Page: `/web-design/eventsforce/`. Nothi
 ## Decisions (newest first)
 | Date | Decision | Why | Decided by |
 |---|---|---|---|
+| Dec 7 | No test-site wording on the services page | Aja's direction | Aja |
+| Dec 7 | Home page headshot (with its decorations) instead of aja-kasi | Aja's direction | Aja |
 | Dec 7 | One week means the first completed design is ready for review, once all materials and access are in | Aja's definition | Aja |
 | Dec 7 | $495 starting price, $50 per extra content page | Pricing | Aja |
 | Dec 7 | 14 days of design-only support; 50/50 payment: both proposed, marked to confirm | Not final yet | Aja |
@@ -34,6 +36,13 @@ Branch `eventsforce-services`, draft PR. Page: `/web-design/eventsforce/`. Nothi
 | Dec 7 | Photo: aja-kasi | Aja's preference | Aja |
 
 ## Log (newest first)
+- **Dec 7, round 2 (Aja's review on her phone).**
+  - Hero: each event is now its own pair (desktop with its phone beside it, name underneath), Elevate Together on top and Endless Horizon below, kept apart. The price line is out of the hero (pricing section unchanged).
+  - No test-site wording on this page (Aja): removed from the hero caption, the line under the slider and the showcase credit. The collection pages keep their labels.
+  - About: the home page headshot with its dots, circles, rule, name tag and entrance animation replaces the photo with Kasi (name tag subtitle in League Spartan, not Space Mono, per the services-page rule).
+  - What you get: the intro sits under "More than a pretty homepage." and is fitted to the heading's width. Benefit 6 is now "Cohesive navigation" (its description still says "Keep your existing event management platform and registration functionality.": ask Aja).
+  - Examples: the two paragraphs sit under "Different personalities." FAQ: the heading is on top, fitted full width, questions below.
+  - Checked at 1440, 1024, 768, 390 and 320: no sideways scroll, fitted text on the grid edges, no contrast failures or em dashes.
 - **Dec 7, form overlap on phones (Aja's screenshot).** The form intro ("Let's give your event a little more personality.") was pinned while scrolling; where the form stacks under it (1100px and narrower) the form slid over it. It now scrolls normally there and stays pinned beside the form on desktop. Checked 320 to 1440.
 - **Dec 7, first build.** Page built with all eight sections. Hero: fitted headline across the grid, copy and price at left, two desktop reels and two phones overlapping at right. Problem: before/after wipe of the Elevate home page with the test-copy disclosure. Showcase: one row per collection entry. Benefits: numbered pins on the Elevate home page and three registration phones, linked to the list (hover, focus or tap lights the pin). Pricing: package card, sitemap estimator (chips and an "other pages" counter grow the tree; total updates live; "Use this estimate" fills the form), extras list and the event branding panel. Process: four steps with a drawing line. About with the independence note. FAQ (nine), then the form.
   - Checked at 1440, 1024, 768, 390 and 320 in headless Chrome: no sideways scroll, fitted headings on the grid edges, no em dashes, no contrast failures, body copy at 16px. Estimator maths tested ($645 for three pages; counter and reset work). Form: errors beside fields, focus moves to the first one; a failed send shows the error state. Reduced motion: videos don't play, the wipe becomes side by side, the steps show at once. Not tested on a real phone, and the Netlify form only works once deployed.

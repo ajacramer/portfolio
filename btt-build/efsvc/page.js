@@ -15,7 +15,7 @@ const money = n => "$" + n.toLocaleString("en-US");
         <p class="ef-words">${e.svc.words.map(w => `<span>${esc(w)}</span>`).join("")}</p>
         <p class="ef-desc">${esc(e.desc)}</p>
         <ul class="ef-sw" aria-label="${esc(e.name)} color palette">${e.svc.palette.map(c => `<li style="--c:${c}"><span class="sr">${c}</span></li>`).join("")}</ul>
-        <p class="ef-cred">${esc(e.credit || "")}. Redesigned on a test copy; never used for real registration.</p>
+        <p class="ef-cred">${esc(e.credit || "")}.</p>
         <a class="ef-link" href="${u(e.href)}">See the case study <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="ef-rm">
@@ -165,3 +165,5 @@ document.querySelectorAll("[data-interest]").forEach(a => a.addEventListener("cl
     }
   });
 })();
+
+once(document.querySelectorAll(".photo"));
