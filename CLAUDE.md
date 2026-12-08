@@ -141,5 +141,5 @@ Claude then:
 - Generated like the collection pages: parts in `btt-build/efsvc/`, run `python3 btt-build/assemble.py efsvc`. Don't edit the output by hand.
 - Its showcase reads each collection entry's `svc` block in `js/btt-collection.js`, so a new event example appears there automatically.
 - Separate Netlify form `eventsforce-inquiry` (same destination email as `work-with-me`).
-- Terms marked `.tbc` (dashed underline) are not final; the build lists them. See `BUILD-STATUS-eventsforce-services.md`.
+- Proposed terms can be wrapped in `<span class="tbc" data-tbc="...">` while unconfirmed (add a `.tbc` style back to page.css); the build lists them. None are open now (Aja confirmed support and payment terms, Dec 7). See `BUILD-STATUS-eventsforce-services.md`.
 

@@ -12,9 +12,7 @@ Branch `eventsforce-services`, draft PR. Page: `/web-design/eventsforce/`. Nothi
 - Share image: `btt-build/share.py share-eventsforce.jpg`.
 
 ## Before publishing (Aja)
-1. Confirm the terms marked "to confirm" (dashed underline on the preview; the build lists them):
-   - post-launch support: 14 days, design-related issues only (proposed)
-   - payment: 50% upfront, 50% on final approval before launch (proposed)
+1. ~~Confirm the terms~~ Done Dec 7: Aja confirmed 14 days of design-related post-launch support and 50% upfront, 50% on final approval before launch.
 2. Commercial-use permission for showing the two VFTCB event examples on a sales page.
 3. Netlify: after the first deploy with the new form, check that "eventsforce-inquiry" sends notifications to the same email as "work-with-me" (Netlify can set notifications per form).
 4. Hosting: the page makes no hosting promise. Externally hosted CSS needs long-term hosting, ownership and maintenance terms before it's offered.
@@ -28,7 +26,7 @@ Branch `eventsforce-services`, draft PR. Page: `/web-design/eventsforce/`. Nothi
 | Dec 7 | One week means the first completed design is ready for review, once all materials and access are in | Aja's definition | Aja |
 | Dec 7 | Additional content pages are quoted with the project, not priced per page; the estimator becomes a sitemap builder sent with the inquiry | Pages vary too much in content for one flat price | Claude suggestion Aja approved |
 | Dec 7 | $495 starting price | Pricing | Aja |
-| Dec 7 | 14 days of design-only support; 50/50 payment: both proposed, marked to confirm | Not final yet | Aja |
+| Dec 7 | 14 days of design-only support; 50% upfront, 50% on final approval before launch: confirmed final | Aja: "Yes, both final" | Aja |
 | Dec 7 | Separate Netlify form, same destination email | New fields (event and launch dates, estimate) need saving | Aja |
 | Dec 7 | `/web-design/eventsforce/` and an "Event websites" group on the services hub | Fits the existing services structure | Claude suggestion Aja approved |
 | Dec 7 | Eight sections (problem and proof merged; branding folded into pricing as a feature panel) | Less repetition; branding stays a visible extra | Claude suggestion Aja approved |
@@ -38,6 +36,7 @@ Branch `eventsforce-services`, draft PR. Page: `/web-design/eventsforce/`. Nothi
 | Dec 7 | Photo: aja-kasi | Aja's preference | Aja |
 
 ## Log (newest first)
+- **Dec 7, terms confirmed (Aja: "Yes, both final").** The dashed "to confirm" marks are gone from the Essentials list, Process step 04 and the two FAQ answers; the build no longer lists anything to confirm.
 - **Dec 7, links (Aja).** Elevate Together and Endless Horizon now end with the same line and button as Beyond the Template ("Have an event website that could use a little more personality?" / "Explore my Eventsforce design services"), under the collection list. The services hub, home page, every footer and Beyond the Template already linked here.
 - **Dec 7, teal accents (Aja: "that's what's missing on the recent pages... feel free to add those in on the 4 pages").** Like the other case studies, two sections on each page now sit on the full-width teal band (the shell's `decisions` band): here What you get and Process; Beyond the Template: Creative problem-solving and The methodology; Elevate Together: The source and The afternoon; Endless Horizon: Brand and Design language. Code text inside a band uses the lighter lilac to keep AA contrast. Audit at 1440, 1024, 768, 390, 320: no new contrast failures (the Before/After labels it flags on Beyond the Template's section 03 sit on images and were there before).
 - **Dec 7, hero panel (Aja chose idea 2, "maybe just a transparent teal background like I've used on my main portfolio page").** The intro, buttons, caption, pause button and event buttons sit in one teal panel (the home page's `rgba(80,140,155,.13)` with its thin teal edge) across columns 1 to 8; the screens sit on top of its right side, columns 6 to 12. On tablets and phones the screens come first and overlap the top of the panel, so phones see the work in the first view.

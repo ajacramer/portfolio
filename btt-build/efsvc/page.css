@@ -16,7 +16,6 @@
 .ef-link{font:700 1rem/1 var(--head);color:var(--sun);text-decoration:none;display:inline-flex;gap:.4rem;padding:.8rem 0;min-height:44px;align-items:center}
 .ef-link:hover{text-decoration:underline;text-underline-offset:4px}
 /* proposed terms, to confirm before publishing: a quiet dashed underline on the draft */
-.tbc{text-decoration:underline dashed rgba(182,156,255,.75) 1.5px;text-underline-offset:4px}
 
 /* ----- 01 hero ----- */
 .ef-intro{padding-bottom:clamp(3rem,7vw,5rem)}
