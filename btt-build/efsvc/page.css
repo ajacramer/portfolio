@@ -218,7 +218,7 @@
 .ef-tot dd{margin:0;font-variant-numeric:tabular-nums;color:var(--paper);font-weight:600}
 .ef-tot .ef-sum{align-items:baseline;margin-top:.4rem;padding-top:.8rem;border-top:1px dashed rgba(127,181,194,.4)}
 .ef-tot .ef-sum dt{font:700 1.1rem/1 var(--head);color:var(--paper)}
-.ef-tot .ef-sum output{font:800 clamp(2.6rem,4.4vw,3.6rem)/.9 var(--head);letter-spacing:-.04em;color:var(--sun);font-variant-numeric:tabular-nums;display:inline-block}
+.ef-tot .ef-sum output{white-space:nowrap;font:800 clamp(2.6rem,4.4vw,3.6rem)/.9 var(--head);letter-spacing:-.04em;color:var(--sun);font-variant-numeric:tabular-nums;display:inline-block}
 .motion .ef-sum output.bump{animation:ef-bump .4s cubic-bezier(.3,1.5,.5,1)}
 @keyframes ef-bump{40%{transform:scale(1.08) rotate(-1.5deg)}}
 .ef-tbtns{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1.3rem}
@@ -421,6 +421,7 @@
 }
 /* ----- phones ----- */
 @media (max-width:767px){
+  .ef-hn,.ef-sw{display:none}
   .bt-g>*{grid-column:1/-1!important}
   .ef-me.photo{margin:1rem auto 2.5rem;max-width:20rem}
   .ef-blist{grid-template-columns:1fr}
@@ -441,8 +442,10 @@
   .ef-branches::before{display:none}
   .cform .f2{grid-template-columns:1fr}
   .ef-ctas .btn{flex:1 1 auto;justify-content:center}
+  .ef-tot dl>div:not(.ef-sum){display:grid;gap:.15rem}
 }
 @media (max-width:420px){
+  .ef-tot .ef-sum{display:grid;gap:.5rem}
   .ef-pin{width:1.9rem;height:1.9rem;margin:-.95rem 0 0 -.95rem;font-size:.9rem}
   .ef-blist li::before{width:2rem;height:2rem}
 }

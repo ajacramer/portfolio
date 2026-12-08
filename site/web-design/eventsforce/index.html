@@ -319,7 +319,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 .ef-tot dd{margin:0;font-variant-numeric:tabular-nums;color:var(--paper);font-weight:600}
 .ef-tot .ef-sum{align-items:baseline;margin-top:.4rem;padding-top:.8rem;border-top:1px dashed rgba(127,181,194,.4)}
 .ef-tot .ef-sum dt{font:700 1.1rem/1 var(--head);color:var(--paper)}
-.ef-tot .ef-sum output{font:800 clamp(2.6rem,4.4vw,3.6rem)/.9 var(--head);letter-spacing:-.04em;color:var(--sun);font-variant-numeric:tabular-nums;display:inline-block}
+.ef-tot .ef-sum output{white-space:nowrap;font:800 clamp(2.6rem,4.4vw,3.6rem)/.9 var(--head);letter-spacing:-.04em;color:var(--sun);font-variant-numeric:tabular-nums;display:inline-block}
 .motion .ef-sum output.bump{animation:ef-bump .4s cubic-bezier(.3,1.5,.5,1)}
 @keyframes ef-bump{40%{transform:scale(1.08) rotate(-1.5deg)}}
 .ef-tbtns{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1.3rem}
@@ -522,6 +522,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
 }
 /* ----- phones ----- */
 @media (max-width:767px){
+  .ef-hn,.ef-sw{display:none}
   .bt-g>*{grid-column:1/-1!important}
   .ef-me.photo{margin:1rem auto 2.5rem;max-width:20rem}
   .ef-blist{grid-template-columns:1fr}
@@ -542,8 +543,10 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
   .ef-branches::before{display:none}
   .cform .f2{grid-template-columns:1fr}
   .ef-ctas .btn{flex:1 1 auto;justify-content:center}
+  .ef-tot dl>div:not(.ef-sum){display:grid;gap:.15rem}
 }
 @media (max-width:420px){
+  .ef-tot .ef-sum{display:grid;gap:.5rem}
   .ef-pin{width:1.9rem;height:1.9rem;margin:-.95rem 0 0 -.95rem;font-size:.9rem}
   .ef-blist li::before{width:2rem;height:2rem}
 }
@@ -732,14 +735,14 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
             <li>First design ready to review within one week of receiving all required assets, content and access</li><!-- Claude edit (Aja, Dec 7: one week = first completed design) -->
             <li><span class="tbc" data-tbc="Post-launch support length (proposed: 14 days)">14 days</span> of post-launch support for design-related issues</li>
           </ul>
-          <p class="ef-addl"><b>Additional content pages</b><span>+$50 per page</span></p>
+          <p class="ef-addl"><b>Additional content pages</b><span>Quoted based on your content</span></p><!-- Aja, Dec 7: no published per-page price -->
           <p class="ef-req">Requires an existing Eventsforce account. Platform subscription, event setup and licensing are not included in the design fee.</p><!-- Claude edit (brief: "Existing Eventsforce account required...") -->
         </article>
 
         <div class="ef-est rise" data-est aria-labelledby="ef-est-h">
           <div class="ef-esth">
             <h3 id="ef-est-h">Build your event website</h3>
-            <p>Your four core pages are included. Add the content pages your event needs and watch your sitemap, and your estimate, take shape.</p><!-- Claude draft -->
+            <p>Your homepage and three registration pages are included. Add the content pages your event needs, watch your sitemap take shape, then send it to me with your inquiry.</p><!-- Claude draft -->
           </div>
           <div class="ef-map" aria-hidden="true">
             <div class="ef-node ef-root"><i></i>Homepage</div>
@@ -755,7 +758,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
             </div>
           </div>
           <fieldset class="ef-chips">
-            <legend>Add content pages <span>+$50 each</span></legend>
+            <legend>Add content pages</legend>
             <div class="ef-chipset" data-est-chips>
               <button type="button" aria-pressed="false" data-page="Agenda or schedule">Agenda or schedule</button>
               <button type="button" aria-pressed="false" data-page="Speakers or keynotes">Speakers or keynotes</button>
@@ -782,15 +785,15 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
           </fieldset>
           <div class="ef-tot">
             <dl>
-              <div><dt>Core design</dt><dd>$495</dd></div>
-              <div><dt data-est-line>Additional pages</dt><dd data-est-add>$0</dd></div>
-              <div class="ef-sum"><dt>Your estimate</dt><dd><output data-est-total aria-live="polite">$495</output></dd></div>
+              <div><dt>Homepage and registration (4 pages)</dt><dd>From $495</dd></div>
+              <div><dt>Additional pages</dt><dd data-est-add>None yet</dd></div>
+              <div class="ef-sum"><dt>Your event site</dt><dd><output data-est-total aria-live="polite">4 pages</output></dd></div>
             </dl>
             <div class="ef-tbtns">
-              <a class="btn" href="#inquiry" data-est-use>Use this estimate</a>
+              <a class="btn" href="#inquiry" data-est-use>Send me your sitemap</a>
               <button class="ef-reset" type="button" data-est-reset>Reset</button>
             </div>
-            <p class="ef-fine">An estimate, not a quote. Optional services aren't included, and there's no limit on pages.</p><!-- Claude draft -->
+            <p class="ef-fine">Additional pages are quoted based on their content, and there's no limit on how many you add.</p><!-- Claude draft -->
           </div>
           <div class="ef-xs">
             <h4>Need a little extra?</h4><!-- Claude draft -->
@@ -899,12 +902,12 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
           <input type="hidden" name="form-name" value="eventsforce-inquiry">
           <input type="hidden" name="subject" id="ef-subj" value="**NEW EVENTSFORCE INQUIRY** from the portfolio site">
           <input type="hidden" name="source-page" value="Eventsforce Website Design">
-          <input type="hidden" name="estimate-pages" id="ef-ep" value="">
-          <input type="hidden" name="estimate-total" id="ef-et" value="">
+          <input type="hidden" name="sitemap-pages" id="ef-ep" value="">
+          <input type="hidden" name="sitemap-size" id="ef-et" value="">
           <p class="hp"><label>Leave this empty <input name="company-url" tabindex="-1" autocomplete="off"></label></p>
           <p class="ck">Tell me about your event</p>
           <div class="ef-ebox" data-ebox hidden>
-            <p><b>Your estimate</b> <span data-ebox-t></span></p>
+            <p><b>Your sitemap</b> <span data-ebox-t></span></p>
             <a href="#pricing" class="ef-link">Change it</a>
           </div>
           <div class="f2">
@@ -991,7 +994,6 @@ once(document.querySelectorAll(".rise,.stagebox"));
 /* Eventsforce website design (services) */
 const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.toggle("calm", rm);
-const money = n => "$" + n.toLocaleString("en-US");
 
 /* 03 showcase: one row per collection entry that has an svc block (js/btt-collection.js). A new event = a new entry there. */
 (() => {
@@ -1070,15 +1072,15 @@ document.querySelectorAll("[data-wipe]").forEach(w => {
   items.forEach(i => i.addEventListener("click", () => { lite(i.dataset.n); const st = A.querySelector(".ef-ast"), r = st.getBoundingClientRect(); if(r.bottom < 80 || r.top > innerHeight - 80) st.scrollIntoView({behavior: rm ? "auto" : "smooth", block: "center"}); }));
 })();
 
-/* 05 the sitemap estimator: $495 plus $50 per content page; no optional services, no cap */
-const EST = { base: 495, per: 50, pages: [], more: 0 };
+/* 05 the sitemap builder: homepage and registration from $495; additional pages quoted, no cap */
+const EST = { core: 4, pages: [], more: 0 }; /* homepage + 3 registration pages; additional pages are quoted, not priced here (Aja, Dec 7) */
 (() => {
   const E = document.querySelector("[data-est]"); if(!E) return;
   const chips = [...E.querySelectorAll("[data-est-chips] button")], map = E.querySelector("[data-est-map]"), nOut = E.querySelector("[data-est-n]");
   const moreOut = E.querySelector("[data-more-n]"), moreMinus = E.querySelector('[data-more="-1"]');
-  const addOut = E.querySelector("[data-est-add]"), line = E.querySelector("[data-est-line]"), tot = E.querySelector("[data-est-total]");
+  const addOut = E.querySelector("[data-est-add]"), tot = E.querySelector("[data-est-total]");
   const count = () => EST.pages.length + EST.more;
-  const total = () => EST.base + EST.per * count();
+  const pages = n => n + " page" + (n === 1 ? "" : "s");
   const node = (t, cls) => { const li = document.createElement("li"); li.className = "ef-node" + (cls ? " " + cls : ""); li.textContent = t; return li; };
   let last = -1;
   const draw = added => {
@@ -1086,11 +1088,10 @@ const EST = { base: 495, per: 50, pages: [], more: 0 };
     map.replaceChildren(...(n ? [...EST.pages.map(p => node(p, p === added ? "new" : "")), ...Array.from({length: EST.more}, (_, i) => node("Another page", added === "more" && i === EST.more - 1 ? "new" : ""))] : [Object.assign(document.createElement("li"), {className: "ef-ghost", textContent: "Add a page"})]));
     nOut.textContent = n + " added";
     moreOut.textContent = EST.more; moreMinus.disabled = !EST.more;
-    line.textContent = n ? `${n} additional page${n > 1 ? "s" : ""} × $50` : "Additional pages";
-    addOut.textContent = money(EST.per * n);
-    tot.textContent = money(total());
-    if(total() !== last && last > 0){ tot.classList.remove("bump"); void tot.offsetWidth; tot.classList.add("bump"); }
-    last = total();
+    addOut.textContent = n ? pages(n) + ", quoted with your project" : "None yet";
+    tot.textContent = pages(EST.core + n);
+    if(n !== last && last >= 0){ tot.classList.remove("bump"); void tot.offsetWidth; tot.classList.add("bump"); }
+    last = n;
   };
   chips.forEach(b => b.addEventListener("click", () => {
     const p = b.dataset.page, on = b.getAttribute("aria-pressed") !== "true";
@@ -1101,18 +1102,18 @@ const EST = { base: 495, per: 50, pages: [], more: 0 };
   E.querySelectorAll("[data-more]").forEach(b => b.addEventListener("click", () => { const d = +b.dataset.more; EST.more = Math.max(0, Math.min(99, EST.more + d)); draw(d > 0 ? "more" : null); }));
   E.querySelector("[data-est-reset]").addEventListener("click", () => { EST.pages = []; EST.more = 0; chips.forEach(b => b.setAttribute("aria-pressed", "false")); draw(); fillForm(false); });
   E.querySelector("[data-est-use]").addEventListener("click", () => fillForm(true));
-  draw(); last = total();
+  draw(); last = 0;
 })();
 
-/* the estimate travels into the inquiry form (shown in the form, and sent as two fields) */
+/* the sitemap travels into the inquiry form (shown in the form, and sent as two fields) */
 function fillForm(use){
   const box = document.querySelector("[data-ebox]"), ep = document.getElementById("ef-ep"), et = document.getElementById("ef-et"); if(!box) return;
-  const n = EST.pages.length + EST.more, t = EST.base + EST.per * n;
+  const n = EST.pages.length + EST.more, all = EST.core + n;
   const list = [...EST.pages, ...(EST.more ? [EST.more + " other page" + (EST.more > 1 ? "s" : "")] : [])];
   if(!use){ box.hidden = true; ep.value = ""; et.value = ""; return; }
-  ep.value = n ? list.join(", ") : "Core design only";
-  et.value = money(t);
-  box.querySelector("[data-ebox-t]").textContent = n ? `${money(t)}: core design plus ${n} page${n > 1 ? "s" : ""} (${list.join(", ")})` : `${money(t)}: core design`;
+  ep.value = n ? "Homepage, registration, " + list.join(", ") : "Homepage and registration only";
+  et.value = all + " pages (" + n + " additional)";
+  box.querySelector("[data-ebox-t]").textContent = n ? `${all} pages: homepage and registration, plus ${list.join(", ")}` : `4 pages: homepage and registration`;
   box.hidden = false;
   const add = document.querySelector('input[name=interest][value="Additional pages"]'); if(add && n) add.checked = true;
 }

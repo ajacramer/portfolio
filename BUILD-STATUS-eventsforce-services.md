@@ -26,7 +26,8 @@ Branch `eventsforce-services`, draft PR. Page: `/web-design/eventsforce/`. Nothi
 | Dec 7 | No test-site wording on the services page | Aja's direction | Aja |
 | Dec 7 | Home page headshot (with its decorations) instead of aja-kasi | Aja's direction | Aja |
 | Dec 7 | One week means the first completed design is ready for review, once all materials and access are in | Aja's definition | Aja |
-| Dec 7 | $495 starting price, $50 per extra content page | Pricing | Aja |
+| Dec 7 | Additional content pages are quoted with the project, not priced per page; the estimator becomes a sitemap builder sent with the inquiry | Pages vary too much in content for one flat price | Claude suggestion Aja approved |
+| Dec 7 | $495 starting price | Pricing | Aja |
 | Dec 7 | 14 days of design-only support; 50/50 payment: both proposed, marked to confirm | Not final yet | Aja |
 | Dec 7 | Separate Netlify form, same destination email | New fields (event and launch dates, estimate) need saving | Aja |
 | Dec 7 | `/web-design/eventsforce/` and an "Event websites" group on the services hub | Fits the existing services structure | Claude suggestion Aja approved |
@@ -37,6 +38,8 @@ Branch `eventsforce-services`, draft PR. Page: `/web-design/eventsforce/`. Nothi
 | Dec 7 | Photo: aja-kasi | Aja's preference | Aja |
 
 ## Log (newest first)
+- **Dec 7, phones (Aja).** Under 768px the handwritten "check out some of my recent Eventsforce re-designs!" note and the color palette circles in each event row are hidden. Tablets and desktop keep both.
+- **Dec 7, no per-page price (Aja: "lets do that").** The estimator is now a sitemap builder: "Build your event website" shows the homepage and three registration pages as included ("From $495"), people add content pages and watch the sitemap grow, and the total counts pages, not dollars. "Send me your sitemap" carries the page list into the form. The only prices left on the page are the two "$495" lines. The form's hidden fields are renamed `sitemap-pages` and `sitemap-size` (fine, since the form isn't registered with Netlify yet). New lines are Claude drafts: the builder intro, "quoted with your project", the fine print ("Additional pages are quoted based on their content, and there's no limit on how many you add.") and the Essentials line "Quoted based on your content". On phones the summary rows stack and the page count stays on one line; checked at 1440, 768, 390 and 320.
 - **Dec 7, What you get, shorter list (Aja: "more horizontal space to the 1-6 so they can take up less vertical space").** The heading runs across the full grid with the intro under it; below, the annotated visual takes columns 1 to 6 and the six benefits columns 7 to 12 in two columns. Each number sits beside its title and the description runs the full width under both. The list went from about 765px to 456px tall at 1440. Tablets keep two columns under the visual; phones one.
 - **Dec 7, hero caption (Aja).** The caption now reads only "Two past events, two very different personalities." and sits right under the screens (the stage was trimmed to the desktop screen's bottom edge), with the pause button beside it and the event buttons below. It is no longer a figcaption, since a figcaption has to come first or last in its figure.
 - **Dec 7, recurring-event FAQ (Aja: "needs to be careful with its answer").** New answer (Claude draft from Aja's rule): a new look (branding, colors or imagery) is a complete redesign at new-design pricing; the same look and imagery as last year can be a returning-event refresh at refresh pricing (custom quote).

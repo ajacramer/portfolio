@@ -1,7 +1,6 @@
 /* Eventsforce website design (services) */
 const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.toggle("calm", rm);
-const money = n => "$" + n.toLocaleString("en-US");
 
 /* 03 showcase: one row per collection entry that has an svc block (js/btt-collection.js). A new event = a new entry there. */
 (() => {
@@ -80,15 +79,15 @@ document.querySelectorAll("[data-wipe]").forEach(w => {
   items.forEach(i => i.addEventListener("click", () => { lite(i.dataset.n); const st = A.querySelector(".ef-ast"), r = st.getBoundingClientRect(); if(r.bottom < 80 || r.top > innerHeight - 80) st.scrollIntoView({behavior: rm ? "auto" : "smooth", block: "center"}); }));
 })();
 
-/* 05 the sitemap estimator: $495 plus $50 per content page; no optional services, no cap */
-const EST = { base: 495, per: 50, pages: [], more: 0 };
+/* 05 the sitemap builder: homepage and registration from $495; additional pages quoted, no cap */
+const EST = { core: 4, pages: [], more: 0 }; /* homepage + 3 registration pages; additional pages are quoted, not priced here (Aja, Dec 7) */
 (() => {
   const E = document.querySelector("[data-est]"); if(!E) return;
   const chips = [...E.querySelectorAll("[data-est-chips] button")], map = E.querySelector("[data-est-map]"), nOut = E.querySelector("[data-est-n]");
   const moreOut = E.querySelector("[data-more-n]"), moreMinus = E.querySelector('[data-more="-1"]');
-  const addOut = E.querySelector("[data-est-add]"), line = E.querySelector("[data-est-line]"), tot = E.querySelector("[data-est-total]");
+  const addOut = E.querySelector("[data-est-add]"), tot = E.querySelector("[data-est-total]");
   const count = () => EST.pages.length + EST.more;
-  const total = () => EST.base + EST.per * count();
+  const pages = n => n + " page" + (n === 1 ? "" : "s");
   const node = (t, cls) => { const li = document.createElement("li"); li.className = "ef-node" + (cls ? " " + cls : ""); li.textContent = t; return li; };
   let last = -1;
   const draw = added => {
@@ -96,11 +95,10 @@ const EST = { base: 495, per: 50, pages: [], more: 0 };
     map.replaceChildren(...(n ? [...EST.pages.map(p => node(p, p === added ? "new" : "")), ...Array.from({length: EST.more}, (_, i) => node("Another page", added === "more" && i === EST.more - 1 ? "new" : ""))] : [Object.assign(document.createElement("li"), {className: "ef-ghost", textContent: "Add a page"})]));
     nOut.textContent = n + " added";
     moreOut.textContent = EST.more; moreMinus.disabled = !EST.more;
-    line.textContent = n ? `${n} additional page${n > 1 ? "s" : ""} × $50` : "Additional pages";
-    addOut.textContent = money(EST.per * n);
-    tot.textContent = money(total());
-    if(total() !== last && last > 0){ tot.classList.remove("bump"); void tot.offsetWidth; tot.classList.add("bump"); }
-    last = total();
+    addOut.textContent = n ? pages(n) + ", quoted with your project" : "None yet";
+    tot.textContent = pages(EST.core + n);
+    if(n !== last && last >= 0){ tot.classList.remove("bump"); void tot.offsetWidth; tot.classList.add("bump"); }
+    last = n;
   };
   chips.forEach(b => b.addEventListener("click", () => {
     const p = b.dataset.page, on = b.getAttribute("aria-pressed") !== "true";
@@ -111,18 +109,18 @@ const EST = { base: 495, per: 50, pages: [], more: 0 };
   E.querySelectorAll("[data-more]").forEach(b => b.addEventListener("click", () => { const d = +b.dataset.more; EST.more = Math.max(0, Math.min(99, EST.more + d)); draw(d > 0 ? "more" : null); }));
   E.querySelector("[data-est-reset]").addEventListener("click", () => { EST.pages = []; EST.more = 0; chips.forEach(b => b.setAttribute("aria-pressed", "false")); draw(); fillForm(false); });
   E.querySelector("[data-est-use]").addEventListener("click", () => fillForm(true));
-  draw(); last = total();
+  draw(); last = 0;
 })();
 
-/* the estimate travels into the inquiry form (shown in the form, and sent as two fields) */
+/* the sitemap travels into the inquiry form (shown in the form, and sent as two fields) */
 function fillForm(use){
   const box = document.querySelector("[data-ebox]"), ep = document.getElementById("ef-ep"), et = document.getElementById("ef-et"); if(!box) return;
-  const n = EST.pages.length + EST.more, t = EST.base + EST.per * n;
+  const n = EST.pages.length + EST.more, all = EST.core + n;
   const list = [...EST.pages, ...(EST.more ? [EST.more + " other page" + (EST.more > 1 ? "s" : "")] : [])];
   if(!use){ box.hidden = true; ep.value = ""; et.value = ""; return; }
-  ep.value = n ? list.join(", ") : "Core design only";
-  et.value = money(t);
-  box.querySelector("[data-ebox-t]").textContent = n ? `${money(t)}: core design plus ${n} page${n > 1 ? "s" : ""} (${list.join(", ")})` : `${money(t)}: core design`;
+  ep.value = n ? "Homepage, registration, " + list.join(", ") : "Homepage and registration only";
+  et.value = all + " pages (" + n + " additional)";
+  box.querySelector("[data-ebox-t]").textContent = n ? `${all} pages: homepage and registration, plus ${list.join(", ")}` : `4 pages: homepage and registration`;
   box.hidden = false;
   const add = document.querySelector('input[name=interest][value="Additional pages"]'); if(add && n) add.checked = true;
 }
