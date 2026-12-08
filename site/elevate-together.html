@@ -516,6 +516,10 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
 /* "The typography became…": a step smaller on desktop so phrases stay together (Aja, Dec 7) */
 @media (min-width:1101px){.ev-copy p.ev-big-s{font-size:clamp(1.6rem,2.05vw,1.82rem)}}
 
+/* link to the Eventsforce services page, as on Beyond the Template (Aja, Dec 7) */
+.bt-svc{margin-top:clamp(2.6rem,5vw,3.6rem);padding-top:1.6rem;border-top:1px solid rgba(80,140,155,.35);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem}
+.bt-svc p{margin:0;font:700 clamp(1.3rem,2.2vw,1.8rem)/1.2 var(--head);letter-spacing:-.01em;max-width:30ch;text-wrap:balance;color:var(--paper)}
+
 </style>
 </head>
 <body>
@@ -1031,6 +1035,10 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
         <div data-btt="nav" data-current="elevate"></div>
         <noscript><ul class="btt-list"><li><a href="elevate-together.html" aria-current="page">Elevate Together</a></li><li><a href="endless-horizon.html">Endless Horizon</a></li></ul></noscript>
       </nav>
+      <div class="bt-svc rise"><!-- Aja's services line (Dec 7), same as Beyond the Template -->
+        <p>Have an event website that could use a little more personality?</p>
+        <a class="btn" href="/web-design/eventsforce/">Explore my Eventsforce design services <span aria-hidden="true">&rarr;</span></a>
+      </div>
     </div>
   </section>
 

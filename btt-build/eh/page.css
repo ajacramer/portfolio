@@ -415,3 +415,7 @@ html.dlg-open{overflow:hidden}
 
 /* teal bands like the other case studies (Aja, Dec 7) */
 .sec.decisions{background:var(--blue)}
+
+/* link to the Eventsforce services page, as on Beyond the Template (Aja, Dec 7) */
+.bt-svc{margin-top:clamp(2.6rem,5vw,3.6rem);padding-top:1.6rem;border-top:1px solid rgba(80,140,155,.35);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem}
+.bt-svc p{margin:0;font:700 clamp(1.3rem,2.2vw,1.8rem)/1.2 var(--head);letter-spacing:-.01em;max-width:30ch;text-wrap:balance;color:var(--paper)}
