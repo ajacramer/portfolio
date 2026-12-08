@@ -47,7 +47,7 @@ figcaption{margin-top:.7rem;display:flex;flex-wrap:wrap;align-items:baseline;gap
 .ev-vbtn:hover{box-shadow:inset 0 0 0 1.5px var(--sun);color:var(--sun)}
 /* Desktop / Phone toggles: two aria-pressed buttons; the container's data-dp picks which [data-v] shows */
 .ev-dp{display:inline-flex;padding:4px;border-radius:999px;background:rgba(20,19,42,.55);box-shadow:inset 0 0 0 1.5px rgba(182,156,255,.45);gap:2px}
-.ev-dp button{min-height:40px;min-width:5.5rem;padding:0 1rem;border:0;border-radius:999px;background:none;color:var(--muted);font:700 .88rem/1 var(--head);cursor:pointer;position:relative}
+.ev-dp button{min-height:44px;min-width:5.5rem;padding:0 1rem;border:0;border-radius:999px;background:none;color:var(--muted);font:700 .88rem/1 var(--head);cursor:pointer;position:relative}
 .ev-dp button::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 .ev-dp button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
 .ev-dpw[data-dp=d] [data-v=p],.ev-dpw[data-dp=p] [data-v=d]{display:none!important}
@@ -413,3 +413,7 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
 @media (min-width:900px){.ev-panel>.ev-pbar,.ev-panel>.ev-rw[data-v=d],.ev-panel[data-dp=d]>.ev-rcap{width:min(calc((100% - 11*24px)/12*10 + 9*24px),calc((100svh - 18.5rem)*1.6));margin-inline:auto}}
 /* "The typography became…": a step smaller on desktop so phrases stay together (Aja, Dec 7) */
 @media (min-width:1101px){.ev-copy p.ev-big-s{font-size:clamp(1.6rem,2.05vw,1.82rem)}}
+
+/* link to the Eventsforce services page, as on Beyond the Template (Aja, Dec 7) */
+.bt-svc{margin-top:clamp(2.6rem,5vw,3.6rem);padding-top:1.6rem;border-top:1px solid rgba(80,140,155,.35);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem}
+.bt-svc p{margin:0;font:700 clamp(1.3rem,2.2vw,1.8rem)/1.2 var(--head);letter-spacing:-.01em;max-width:30ch;text-wrap:balance;color:var(--paper)}

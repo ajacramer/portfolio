@@ -137,3 +137,9 @@ Claude then:
 - Adding a project to the collection: one entry in `js/btt-collection.js` with finished assets. No placeholders.
 - `btt-build/README.md` and `BUILD-STATUS-beyond-the-template.md` record how the pages were built and what is still open.
 
+## Eventsforce website design page (`site/web-design/eventsforce/`)
+- Generated like the collection pages: parts in `btt-build/efsvc/`, run `python3 btt-build/assemble.py efsvc`. Don't edit the output by hand.
+- Its showcase reads each collection entry's `svc` block in `js/btt-collection.js`, so a new event example appears there automatically.
+- Separate Netlify form `eventsforce-inquiry` (same destination email as `work-with-me`).
+- Proposed terms can be wrapped in `<span class="tbc" data-tbc="...">` while unconfirmed (add a `.tbc` style back to page.css); the build lists them. None are open now (Aja confirmed support and payment terms, Dec 7). See `BUILD-STATUS-eventsforce-services.md`.
+

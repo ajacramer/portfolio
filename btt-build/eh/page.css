@@ -68,7 +68,7 @@ figcaption{margin-top:.8rem;display:flex;flex-wrap:wrap;align-items:baseline;gap
 .eh-sw2:hover{background:rgba(255,255,232,.14)}
 /* Desktop / Phone toggles: the container's data-dp picks which [data-v] shows */
 .eh-dp{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,232,.1);gap:2px}
-.eh-dp button{min-height:40px;min-width:5.5rem;padding:0 1rem;border:0;border-radius:999px;background:none;color:var(--wl);font:700 .88rem/1 var(--head);cursor:pointer;position:relative}
+.eh-dp button{min-height:44px;min-width:5.5rem;padding:0 1rem;border:0;border-radius:999px;background:none;color:var(--wl);font:700 .88rem/1 var(--head);cursor:pointer;position:relative}
 .eh-dp button::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 .eh-dp button[aria-pressed=true]{background:var(--gold);color:var(--mid)}
 .eh-dpw[data-dp=d] [data-v=p],.eh-dpw[data-dp=p] [data-v=d]{display:none!important}
@@ -412,3 +412,10 @@ html.dlg-open{overflow:hidden}
 .eh-regi+.eh-phones{margin-top:clamp(2.6rem,5vw,3.6rem)}
 /* design language intro: bold line over the first two cards, paragraph over the third (Aja, Dec 7) */
 .eh-langi .eh-copy p{max-width:none}
+
+/* teal bands like the other case studies (Aja, Dec 7) */
+.sec.decisions{background:var(--blue)}
+
+/* link to the Eventsforce services page, as on Beyond the Template (Aja, Dec 7) */
+.bt-svc{margin-top:clamp(2.6rem,5vw,3.6rem);padding-top:1.6rem;border-top:1px solid rgba(80,140,155,.35);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem}
+.bt-svc p{margin:0;font:700 clamp(1.3rem,2.2vw,1.8rem)/1.2 var(--head);letter-spacing:-.01em;max-width:30ch;text-wrap:balance;color:var(--paper)}

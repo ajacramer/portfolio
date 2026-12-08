@@ -1,5 +1,6 @@
 /* Beyond the Template: the collection.
-   One list drives the parent's hero row, its section 05 rows and the "In this collection" row on every mini page.
+   One list drives the parent's hero row, its section 05 rows, the "In this collection" row on every mini page,
+   and the showcase on the Eventsforce services page (each entry's svc block).
    Adding a project = one entry here, its assets in images/btt/<slug>/ (or images/<slug>/), and nothing else: the parent page keeps the portfolio's look, so projects show their personality only in their media and names.
    Copy in this list is Aja's unless marked "Claude draft". No placeholders: only real, finished entries go here. */
 window.BTT = [
@@ -23,7 +24,21 @@ window.BTT = [
     still: "images/btt/elevate-card.webp",
     reelAlt: "The Elevate Together redesign: the home page loads, then scrolls slowly down to the schedule",
     phoneAlt: "The Elevate Together redesign on a phone: the first screen of the home page",
-    stillAlt: "The Elevate Together panelists page: arched portraits on linen"
+    stillAlt: "The Elevate Together panelists page: arched portraits on linen",
+    credit: "Original visual identity: Sophia Jang, VFTCB",
+    /* Eventsforce services page showcase (web-design/eventsforce/). words: Aja's services brief */
+    svc: {
+      /* reels: several page scrolls joined by btt-build/efsvc/make_reels.py */
+      reel: "images/btt/svc-elevate-1440.mp4",
+      poster: "images/btt/svc-elevate-1440.jpg",
+      reelAlt: "The Elevate Together redesign on a desktop screen: the home, keynote, agenda, panelists and sponsorship pages scrolling in turn",
+      full: "elevate-together.html#finished",
+      words: ["Elegant.", "Editorial.", "Empowering."],
+      palette: ["#D61969", "#6E8280", "#B9CAC6", "#F8F3EC", "#C67D58"],
+      phoneReel: "images/btt/svc-elevate-390.mp4",
+      phonePoster: "images/btt/svc-elevate-390.jpg",
+      phoneAlt: "The Elevate Together redesign on a phone: the home, keynote, agenda, panelists and sponsorship pages scrolling in turn"
+    }
   },
   {
     slug: "eh",
@@ -46,6 +61,18 @@ window.BTT = [
     reelAlt: "The Endless Horizon redesign: the home page loads, then scrolls evenly down the page",
     phoneAlt: "The Endless Horizon redesign on a phone: the fitted wordmark over the sunrise sky",
     stillAlt: "The Endless Horizon home page: the fitted headline over the sky",
+    credit: "Original visual identity: Joel Hoffman, VFTCB",
+    svc: {
+      words: ["Bold.", "Cinematic.", "Expansive."],
+      palette: ["#0D1B3D", "#243B73", "#F5B74F", "#FFD68A", "#FFFFE8"],
+      reel: "images/btt/svc-eh-1440.mp4",
+      poster: "images/btt/svc-eh-1440.jpg",
+      reelAlt: "The Endless Horizon redesign on a desktop screen: the home, keynote, band and sponsorship pages scrolling in turn",
+      full: "endless-horizon.html#finished",
+      phoneReel: "images/btt/svc-eh-390.mp4",
+      phonePoster: "images/btt/svc-eh-390.jpg",
+      phoneAlt: "The Endless Horizon redesign on a phone: the home, keynote, band and sponsorship pages scrolling in turn"
+    },
     /* section 05 row (parent page) */
     row: {
       intro: [

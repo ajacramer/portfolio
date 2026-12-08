@@ -149,7 +149,7 @@ figcaption{margin-top:.7rem;display:flex;flex-wrap:wrap;align-items:baseline;gap
 .ev-vbtn:hover{box-shadow:inset 0 0 0 1.5px var(--sun);color:var(--sun)}
 /* Desktop / Phone toggles: two aria-pressed buttons; the container's data-dp picks which [data-v] shows */
 .ev-dp{display:inline-flex;padding:4px;border-radius:999px;background:rgba(20,19,42,.55);box-shadow:inset 0 0 0 1.5px rgba(182,156,255,.45);gap:2px}
-.ev-dp button{min-height:40px;min-width:5.5rem;padding:0 1rem;border:0;border-radius:999px;background:none;color:var(--muted);font:700 .88rem/1 var(--head);cursor:pointer;position:relative}
+.ev-dp button{min-height:44px;min-width:5.5rem;padding:0 1rem;border:0;border-radius:999px;background:none;color:var(--muted);font:700 .88rem/1 var(--head);cursor:pointer;position:relative}
 .ev-dp button::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 .ev-dp button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
 .ev-dpw[data-dp=d] [data-v=p],.ev-dpw[data-dp=p] [data-v=d]{display:none!important}
@@ -516,6 +516,10 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
 /* "The typography became…": a step smaller on desktop so phrases stay together (Aja, Dec 7) */
 @media (min-width:1101px){.ev-copy p.ev-big-s{font-size:clamp(1.6rem,2.05vw,1.82rem)}}
 
+/* link to the Eventsforce services page, as on Beyond the Template (Aja, Dec 7) */
+.bt-svc{margin-top:clamp(2.6rem,5vw,3.6rem);padding-top:1.6rem;border-top:1px solid rgba(80,140,155,.35);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem}
+.bt-svc p{margin:0;font:700 clamp(1.3rem,2.2vw,1.8rem)/1.2 var(--head);letter-spacing:-.01em;max-width:30ch;text-wrap:balance;color:var(--paper)}
+
 </style>
 </head>
 <body>
@@ -577,7 +581,7 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
   </section>
 
   <!-- II. The source -->
-  <section class="sec ev-band" id="source" data-nav="The source" aria-labelledby="ev-s2">
+  <section class="sec decisions ev-band" id="source" data-nav="The source" aria-labelledby="ev-s2">
     <div class="wrap">
       <p class="ev-eb rise">II / The source</p><!-- Claude draft -->
       <h2 class="ev-h rise" id="ev-s2" data-fit="52,150,2">A beautiful identity, waiting to be <span class="spot">brought online.</span></h2>
@@ -804,7 +808,7 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
   </section>
 
   <!-- IV. An afternoon, not a list -->
-  <section class="sec ev-band" id="afternoon" data-nav="The afternoon" aria-labelledby="ev-s4">
+  <section class="sec decisions ev-band" id="afternoon" data-nav="The afternoon" aria-labelledby="ev-s4">
     <div class="wrap">
       <p class="ev-eb rise">IV / The afternoon</p><!-- Claude draft -->
       <h2 class="ev-h rise" id="ev-s4" data-fit="52,170,1">An afternoon, <span class="spot">not a list.</span></h2>
@@ -1031,6 +1035,10 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
         <div data-btt="nav" data-current="elevate"></div>
         <noscript><ul class="btt-list"><li><a href="elevate-together.html" aria-current="page">Elevate Together</a></li><li><a href="endless-horizon.html">Endless Horizon</a></li></ul></noscript>
       </nav>
+      <div class="bt-svc rise"><!-- Aja's services line (Dec 7), same as Beyond the Template -->
+        <p>Have an event website that could use a little more personality?</p>
+        <a class="btn" href="/web-design/eventsforce/">Explore my Eventsforce design services <span aria-hidden="true">&rarr;</span></a>
+      </div>
     </div>
   </section>
 
@@ -1055,7 +1063,7 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
       <a href="index.html#work">Work</a><a href="/services/">Services</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="https://www.linkedin.com/in/ajacramer/" rel="noopener">LinkedIn</a>
     </nav>
     <small>Aja Cramer Designs | Digital Designer</small>
-    <nav class="fsvc" aria-label="Services"><a class="fsvc-h" href="/services/">Services</a><a href="/web-design/restaurants/">Restaurant Website Design</a><a href="/web-design/breweries-wineries-distilleries/">Brewery, Winery &amp; Distillery Website Design</a><a href="/web-design/retail/">Retail &amp; Small Shop Website Design</a><a href="/web-design/attractions-events/">Attraction &amp; Event Venue Website Design</a><a href="/web-design/contractors-home-services/">Contractor &amp; Home Services Website Design</a><a href="/web-design/presentations/">Interactive Presentation Design</a></nav>
+    <nav class="fsvc" aria-label="Services"><a class="fsvc-h" href="/services/">Services</a><a href="/web-design/eventsforce/">Eventsforce Website Design</a><a href="/web-design/restaurants/">Restaurant Website Design</a><a href="/web-design/breweries-wineries-distilleries/">Brewery, Winery &amp; Distillery Website Design</a><a href="/web-design/retail/">Retail &amp; Small Shop Website Design</a><a href="/web-design/attractions-events/">Attraction &amp; Event Venue Website Design</a><a href="/web-design/contractors-home-services/">Contractor &amp; Home Services Website Design</a><a href="/web-design/presentations/">Interactive Presentation Design</a></nav>
   </div>
 </footer>
 

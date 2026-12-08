@@ -416,6 +416,9 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
 @media (min-width:768px){.bt-hfoot .bt-disc{max-width:calc((100% - 11*24px)/12*6 + 5*24px)}}
 /* In this collection (same cards as the project pages) */
 .bt-coll{padding-bottom:0}
+/* the way to the services page (Aja's services brief, Dec 7) */
+.bt-svc{margin-top:clamp(2.6rem,5vw,3.6rem);padding-top:1.6rem;border-top:1px solid rgba(80,140,155,.35);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem}
+.bt-svc p{margin:0;font:700 clamp(1.3rem,2.2vw,1.8rem)/1.2 var(--head);letter-spacing:-.01em;max-width:30ch;text-wrap:balance}
 .bt-eb{font:700 .8rem/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-text);margin:0 0 1.1rem}
 .btt-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));grid-auto-rows:1fr;gap:24px}
 .btt-list li{display:flex}
@@ -432,6 +435,7 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
 @media (min-width:768px){.bt-hcopy p.bt-tag{font-size:min(4.31cqi,1.875rem);white-space:nowrap}}
 /* field guide review: at tablet widths the challenge heading fits eight columns, like the other section headings */
 @media (min-width:900px) and (max-width:1100px){.sec .bt-ct-head h2{width:calc((100% - 11*24px)/12*8 + 7*24px)}}
+.decisions .bt-pb code{color:var(--sun-text)}
 
 </style>
 </head>
@@ -569,7 +573,7 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
         </article>
         <article class="bt-story rise">
           <div class="bt-sc"><h3>A little unexpected delight.</h3><p>Growing botanicals, unfolding portraits and animated timelines make the pages feel as though they're being built as visitors explore them.</p></div>
-          <figure class="bt-sv"><div class="bt-vf"><video class="reel bt-dsk" muted loop playsinline preload="none" poster="images/btt/story-motion-schedule.webp" aria-label="The schedule's arc drawing across the page, then copper vines growing through the experiences section"><source src="images/btt/story-motion-schedule.mp4" type="video/mp4"></video><video class="reel bt-mob" muted loop playsinline preload="none" poster="images/btt/story-motion-schedule-390.webp" aria-label="The schedule's timeline drawing down the page on a phone"><source src="images/btt/story-motion-schedule-390.mp4" type="video/mp4"></video><button class="bt-pp" type="button" aria-label="Pause the video"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button></div><figcaption class="bt-ev">Redesign, test copy</figcaption></figure>
+          <figure class="bt-sv"><div class="bt-vf"><video class="reel bt-dsk" muted loop playsinline preload="none" poster="images/btt/story-motion-schedule.webp" aria-label="The schedule's arc drawing across the page, then copper vines growing through the experiences section"><source src="images/btt/story-motion-schedule.mp4" type="video/mp4"></video><video class="reel bt-mob" muted loop playsinline preload="none" poster="images/btt/story-motion-schedule-390.webp" aria-label="The schedule's timeline drawing down the page on a phone, then the experience icons growing in"><source src="images/btt/story-motion-schedule-390.mp4" type="video/mp4"></video><button class="bt-pp" type="button" aria-label="Pause the video"><svg viewBox="0 0 16 16" aria-hidden="true"></svg></button></div><figcaption class="bt-ev">Redesign, test copy</figcaption></figure>
         </article>
         <article class="bt-story bt-flip rise">
           <div class="bt-sc"><h3>All the way to checkout.</h3><p>The design doesn't stop when someone clicks Register. I carried the event's visual identity through ticket selection, attendee details and checkout, even on pages that don't allow custom HTML.</p></div>
@@ -594,7 +598,7 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
   </section>
 
   <!-- 04 Creative problem-solving -->
-  <section class="sec bt-04" id="problem-solving" data-nav="Problem-solving" aria-labelledby="s04">
+  <section class="sec decisions bt-04" id="problem-solving" data-nav="Problem-solving" aria-labelledby="s04">
     <div class="wrap">
       <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s04">Creative problem-solving</p><h2 data-fit="28,96" id="s04">A big design vision. <span class="spot">A very small CSS box.</span></h2></div></div>
       <div class="bt-g bt-limits">
@@ -646,7 +650,7 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
   </section>
 
   <!-- 06 The methodology -->
-  <section class="sec bt-06" id="method" data-nav="Method" aria-labelledby="s06">
+  <section class="sec decisions bt-06" id="method" data-nav="Method" aria-labelledby="s06">
     <div class="wrap">
       <div class="cols head-row head-stack rise"><div class="sec-head"><p class="label" data-track="#s06">The methodology</p><h2 data-fit="28,96" id="s06">Building something <span class="spot">I can build on.</span></h2></div></div>
       <div class="bt-g">
@@ -708,6 +712,10 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
         <div data-btt="nav"></div>
         <noscript><ul class="btt-list"><li><a href="elevate-together.html">Elevate Together</a></li><li><a href="endless-horizon.html">Endless Horizon</a></li></ul></noscript>
       </nav>
+      <div class="bt-svc rise"><!-- Aja's services brief (Dec 7), word for word -->
+        <p>Have an event website that could use a little more personality?</p>
+        <a class="btn" href="/web-design/eventsforce/">Explore my Eventsforce design services <span aria-hidden="true">&rarr;</span></a>
+      </div>
     </div>
   </section>
 
@@ -726,7 +734,7 @@ a.ext{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;te
       <a href="index.html#work">Work</a><a href="/services/">Services</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="https://www.linkedin.com/in/ajacramer/" rel="noopener">LinkedIn</a>
     </nav>
     <small>Aja Cramer Designs | Digital Designer</small>
-    <nav class="fsvc" aria-label="Services"><a class="fsvc-h" href="/services/">Services</a><a href="/web-design/restaurants/">Restaurant Website Design</a><a href="/web-design/breweries-wineries-distilleries/">Brewery, Winery &amp; Distillery Website Design</a><a href="/web-design/retail/">Retail &amp; Small Shop Website Design</a><a href="/web-design/attractions-events/">Attraction &amp; Event Venue Website Design</a><a href="/web-design/contractors-home-services/">Contractor &amp; Home Services Website Design</a><a href="/web-design/presentations/">Interactive Presentation Design</a></nav>
+    <nav class="fsvc" aria-label="Services"><a class="fsvc-h" href="/services/">Services</a><a href="/web-design/eventsforce/">Eventsforce Website Design</a><a href="/web-design/restaurants/">Restaurant Website Design</a><a href="/web-design/breweries-wineries-distilleries/">Brewery, Winery &amp; Distillery Website Design</a><a href="/web-design/retail/">Retail &amp; Small Shop Website Design</a><a href="/web-design/attractions-events/">Attraction &amp; Event Venue Website Design</a><a href="/web-design/contractors-home-services/">Contractor &amp; Home Services Website Design</a><a href="/web-design/presentations/">Interactive Presentation Design</a></nav>
   </div>
 </footer>
 

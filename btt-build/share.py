@@ -8,7 +8,11 @@ CARDS = [  # out file, title (line breaks as <br>), cover layers (laptop and pho
     ("share-beyond-the-template.jpg", "Beyond the<br>Template", ["cover-btt.webp"]),
     ("share-elevate-together.jpg", "Elevate<br>Together", ["cover-btt-0.webp"]),
     ("share-endless-horizon.jpg", "Endless<br>Horizon", ["cover-eh.webp"]),
+    ("share-eventsforce.jpg", "Eventsforce<br>Website Design", ["cover-btt.webp"]),
 ]
+import sys
+if len(sys.argv) > 1:  # only the named cards, e.g. share.py share-eventsforce.jpg
+    CARDS = [c for c in CARDS if c[0] in sys.argv[1:]]
 HTML = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:'League Spartan';src:url(/fonts/league-spartan.woff2) format('woff2');font-weight:100 900}
 @font-face{font-family:'Instrument Sans';src:url(/fonts/instrument-sans.woff2) format('woff2');font-weight:400 700}
