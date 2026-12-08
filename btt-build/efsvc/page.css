@@ -23,7 +23,12 @@
 .ef-eye{margin-bottom:.9rem}
 .intro h1#ef-h1{max-width:none;line-height:.92}
 .ef-hgrid{margin-top:clamp(1.6rem,3.4vw,2.6rem);row-gap:2.4rem;align-items:start}
-.ef-hcopy{grid-column:1/6;padding-top:clamp(1rem,2.6vw,2.4rem)}
+/* the info panel: the home page's transparent teal; the screens overlap its top right corner (Aja, Dec 7) */
+.ef-hcopy{grid-column:1/9;grid-row:1;display:grid;grid-template-columns:subgrid;align-content:center;padding:clamp(1.6rem,3vw,2.6rem) 0 clamp(1.6rem,3vw,2.6rem) clamp(1.4rem,2.6vw,2.4rem);border-radius:18px;background:rgba(80,140,155,.13);box-shadow:inset 0 0 0 1.5px rgba(80,140,155,.38)}
+.ef-hcopy>*{grid-column:1/6}
+.ef-hpick{margin-top:clamp(1.6rem,2.6vw,2.2rem);padding-top:clamp(1.1rem,1.8vw,1.4rem);border-top:1px solid rgba(80,140,155,.38)}
+.ef-hpick .ef-stcap{margin-top:0}
+.ef-hpick .ef-hsw{margin-top:.9rem}
 .ef-lede{margin:0;font:500 clamp(1.15rem,1.55vw,1.32rem)/1.5 var(--body);color:var(--paper);max-width:34rem}
 .ef-ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
 .ef-price{margin:1.8rem 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem;padding-top:1.1rem;border-top:1px solid var(--line)}
@@ -32,7 +37,7 @@
 .ef-racts{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin-top:1.4rem}
 .ef-racts .ef-link{margin:0}
 /* the stage: one pair per event (desktop and its phone), stacked and kept apart */
-.ef-stage{grid-column:6/13;margin:0}
+.ef-stage{grid-column:6/13;grid-row:1;z-index:2;align-self:center;margin:0}
 .ef-st{position:relative;display:grid}
 .ef-pair{grid-area:1/1;position:relative;aspect-ratio:100/51.3;transition:opacity .7s ease,visibility 0s .7s}
 .ef-pair:not(.on){opacity:0;visibility:hidden}
@@ -389,7 +394,7 @@
 
 /* ----- tablets ----- */
 @media (max-width:1100px){
-  .ef-hcopy{grid-column:1/7}.ef-stage{grid-column:7/13}
+  .ef-hcopy{grid-column:1/-1;margin-top:0}.ef-hcopy>*{grid-column:1/7}.ef-stage{grid-column:7/13;align-self:center}
   .ef-dcopy{grid-column:1/7}.ef-wipe{grid-column:7/13}
   .ef-ri{grid-column:1/6}.ef-rm{grid-column:6/13}
   .ef-row:nth-child(even) .ef-ri{grid-column:8/13}.ef-row:nth-child(even) .ef-rm{grid-column:1/8}
@@ -411,8 +416,11 @@
   .ef-me{grid-column:1/6}.ef-acopy{grid-column:6/13}
 }
 @media (max-width:900px){
-  .ef-hcopy,.ef-stage,.ef-dcopy,.ef-wipe{grid-column:1/-1}
-  .ef-stage{max-width:44rem}
+  .ef-dcopy,.ef-wipe{grid-column:1/-1}
+  .ef-hgrid{row-gap:0}
+  .ef-stage{grid-column:1/-1;grid-row:1;max-width:44rem;width:92%;justify-self:center}
+  .ef-hcopy{grid-row:2;margin-top:clamp(-4rem,-8vw,-2.5rem);padding-top:clamp(4rem,10vw,5.5rem)}
+  .ef-hcopy{padding-right:clamp(1.4rem,2.6vw,2.4rem)}.ef-hcopy>*{grid-column:1/-1}
   .ef-ri,.ef-rm,.ef-row:nth-child(even) .ef-ri,.ef-row:nth-child(even) .ef-rm{grid-column:1/-1;grid-row:auto}
   .ef-row:nth-child(even) .ef-rm{padding-left:0;padding-right:9%}
   .ef-row:nth-child(even) .ef-rph{left:auto;right:0}
