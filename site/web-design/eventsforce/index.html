@@ -915,7 +915,7 @@ input[type=range]{padding-block:14px;margin-block:-14px;background-clip:content-
             <label><span>Email</span><input type="email" name="email" autocomplete="email" required aria-describedby="er-email"><small class="ef-err" id="er-email"></small></label>
           </div>
           <div class="f2">
-            <label><span>Phone <em>(optional)</em></span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="er-phone"><small class="ef-err" id="er-phone"></small></label>
+            <label><span>Phone</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required aria-describedby="er-phone"><small class="ef-err" id="er-phone"></small></label>
             <label><span>Organization</span><input name="organization" autocomplete="organization" required aria-describedby="er-org"><small class="ef-err" id="er-org"></small></label>
           </div>
           <div class="f2">
@@ -1133,7 +1133,7 @@ document.querySelectorAll("[data-interest]").forEach(a => a.addEventListener("cl
   const rules = [
     ["name", v => v.trim() ? "" : "Please add your name."],
     ["email", (v, el) => !v.trim() ? "Please add your email so I can reply." : el.validity.typeMismatch ? "That email doesn't look quite right." : ""],
-    ["phone", v => v.trim() && v.replace(/\D/g, "").length < 7 ? "That phone number looks a little short." : ""],
+    ["phone", v => !v.trim() ? "Please add a phone number." : v.replace(/\D/g, "").length < 7 ? "That phone number looks a little short." : ""],
     ["organization", v => v.trim() ? "" : "Please add your organization."],
     ["event-name", v => v.trim() ? "" : "Please add your event's name."],
     ["current-site", (v, el) => v.trim() && el.validity.typeMismatch ? "Please use a full web address, starting with https://" : ""],
