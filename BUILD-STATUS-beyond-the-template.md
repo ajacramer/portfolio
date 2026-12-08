@@ -88,6 +88,7 @@ See `btt-build/README.md`. Edit `btt-build/<page>/` and run `python3 btt-build/a
 3. Merge only when Aja says so (she merges).
 
 ## Log (newest first)
+- **Dec 7, delight reel re-recorded (Aja: it started too late and ended too early).** Re-recorded from the Elevate test copy after Aja signed in. Desktop (16 s) now starts before the schedule arc draws and ends after the vines and all experience icons are in; phone (20 s) runs from before the timeline draws through every experience icon. The phone reel's description now mentions the icons. Posters taken once the arc is drawn.
 
 - **Dec 7, published.** Aja: "can we push this live for now". PR 17 merged to main (3b3635e); all three pages serve on aja-design.com. Still open: the delight reel and arc reel (need her sign-in), small labels on hold, the "Redesign, test copy" label question.
 
