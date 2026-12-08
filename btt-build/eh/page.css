@@ -412,3 +412,6 @@ html.dlg-open{overflow:hidden}
 .eh-regi+.eh-phones{margin-top:clamp(2.6rem,5vw,3.6rem)}
 /* design language intro: bold line over the first two cards, paragraph over the third (Aja, Dec 7) */
 .eh-langi .eh-copy p{max-width:none}
+
+/* teal bands like the other case studies (Aja, Dec 7) */
+.sec.decisions{background:var(--blue)}
