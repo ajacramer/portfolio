@@ -29,6 +29,8 @@
 .ef-price{margin:1.8rem 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem;padding-top:1.1rem;border-top:1px solid var(--line)}
 .ef-price b{font:800 1.5rem/1 var(--head);color:var(--sun);letter-spacing:-.01em}
 .ef-price span{font:600 .98rem/1.3 var(--body);color:var(--muted)}
+.ef-racts{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin-top:1.4rem}
+.ef-racts .ef-link{margin:0}
 /* the stage: one pair per event (desktop and its phone), stacked and kept apart */
 .ef-stage{grid-column:6/13;margin:0}
 .ef-st{position:relative;display:grid}
@@ -43,12 +45,12 @@
 .motion .ef-pair .ef-ph{transform:translate(18px,10px) rotate(7deg);transition:transform .9s cubic-bezier(.2,.8,.2,1) .1s}
 .motion .ef-pair.on .ef-dk{transform:none}
 .motion .ef-pair.on .ef-ph{transform:rotate(3deg)}
-.ef-sw{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(1rem,2.4vw,1.6rem)}
-.ef-sw button{position:relative;min-height:44px;padding:.55rem 1.05rem;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--muted);font:700 .98rem/1 var(--head);cursor:pointer;overflow:hidden}
-.ef-sw button:hover{color:var(--paper)}
-.ef-sw button[aria-pressed=true]{background:rgba(182,156,255,.16);box-shadow:inset 0 0 0 1.5px var(--sun);color:var(--paper)}
-.ef-sw button::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:2px;border-radius:2px;background:var(--sun);transform-origin:left;transform:scaleX(0)}
-.ef-sw.auto button[aria-pressed=true]::after{animation:ef-sw var(--sw-t,7s) linear forwards}
+.ef-hsw{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(1rem,2.4vw,1.6rem)}
+.ef-hsw button{position:relative;min-height:44px;padding:.55rem 1.05rem;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--muted);font:700 .98rem/1 var(--head);cursor:pointer;overflow:hidden}
+.ef-hsw button:hover{color:var(--paper)}
+.ef-hsw button[aria-pressed=true]{background:rgba(182,156,255,.16);box-shadow:inset 0 0 0 1.5px var(--sun);color:var(--paper)}
+.ef-hsw button::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:2px;border-radius:2px;background:var(--sun);transform-origin:left;transform:scaleX(0)}
+.ef-hsw.auto button[aria-pressed=true]::after{animation:ef-sw var(--sw-t,7s) linear forwards}
 @keyframes ef-sw{to{transform:scaleX(1)}}
 .ef-stage figcaption{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:clamp(1.4rem,3vw,2rem);font-size:.9rem;line-height:1.5;color:var(--muted)}
 .ef-stage figcaption a{color:var(--paper);text-underline-offset:3px}

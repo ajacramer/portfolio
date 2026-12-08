@@ -16,10 +16,10 @@ const money = n => "$" + n.toLocaleString("en-US");
         <p class="ef-desc">${esc(e.desc)}</p>
         <ul class="ef-sw" aria-label="${esc(e.name)} color palette">${e.svc.palette.map(c => `<li style="--c:${c}"><span class="sr">${c}</span></li>`).join("")}</ul>
         <p class="ef-cred">${esc(e.credit || "")}.</p>
-        <a class="ef-link" href="${u(e.href)}">See the case study <span aria-hidden="true">&rarr;</span></a>
+        <div class="ef-racts"><a class="btn" href="${u(e.svc.full || e.href)}">See the full redesign <span aria-hidden="true">&rarr;</span></a><a class="ef-link" href="${u(e.href)}">Read the case study</a></div>
       </div>
       <div class="ef-rm">
-        <div class="ef-rdk"><video class="reel" muted loop playsinline preload="none" poster="${u(e.svc.poster || e.poster)}" width="1280" height="800" aria-label="${esc(e.reelAlt)}"><source src="${u(e.reel)}${e.svc.poster ? "#t=0.9" : ""}" type="video/mp4"></video></div>
+        <div class="ef-rdk"><video class="reel" muted loop playsinline preload="none" poster="${u(e.svc.poster || e.poster)}" width="1280" height="800" aria-label="${esc(e.svc.reelAlt || e.reelAlt)}"><source src="${u(e.svc.reel || e.reel)}" type="video/mp4"></video></div>
         <div class="ef-rph"><video class="reel" muted loop playsinline preload="none" poster="${u(e.svc.phonePoster)}" width="780" height="1688" aria-label="${esc(e.svc.phoneAlt)}"><source src="${u(e.svc.phoneReel)}" type="video/mp4"></video></div>
       </div>
     </article>`).join("");
@@ -170,7 +170,7 @@ once(document.querySelectorAll(".photo"));
 
 /* hero: one stage that switches between the events (auto every 7 s while in view; a click picks one and stops it) */
 (() => {
-  const sw = document.querySelector(".ef-sw"); if(!sw) return;
+  const sw = document.querySelector(".ef-hsw"); if(!sw) return;
   const btns = [...sw.querySelectorAll("button")], pairs = [...document.querySelectorAll("[data-pair]")];
   const calm = !document.documentElement.classList.contains("motion");
   let i = 0, t = 0, auto = !calm, vis = false;

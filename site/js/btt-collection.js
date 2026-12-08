@@ -28,12 +28,16 @@ window.BTT = [
     credit: "Original visual identity: Sophia Jang, VFTCB",
     /* Eventsforce services page showcase (web-design/eventsforce/). words: Aja's services brief */
     svc: {
-      poster: "images/btt/after-fold-1440.webp", /* hero-elevate.webp is the reel's blank first frame */
+      /* reels: several page scrolls joined by btt-build/efsvc/make_reels.py */
+      reel: "images/btt/svc-elevate-1440.mp4",
+      poster: "images/btt/svc-elevate-1440.jpg",
+      reelAlt: "The Elevate Together redesign on a desktop screen: the home, keynote, agenda, panelists and sponsorship pages scrolling in turn",
+      full: "elevate-together.html#finished",
       words: ["Elegant.", "Editorial.", "Empowering."],
       palette: ["#D61969", "#6E8280", "#B9CAC6", "#F8F3EC", "#C67D58"],
-      phoneReel: "images/btt/after-home-scroll-390.mp4",
-      phonePoster: "images/btt/after-home-scroll-390.webp",
-      phoneAlt: "The Elevate Together home page scrolling on a phone"
+      phoneReel: "images/btt/svc-elevate-390.mp4",
+      phonePoster: "images/btt/svc-elevate-390.jpg",
+      phoneAlt: "The Elevate Together redesign on a phone: the home, keynote, agenda, panelists and sponsorship pages scrolling in turn"
     }
   },
   {
@@ -61,9 +65,13 @@ window.BTT = [
     svc: {
       words: ["Bold.", "Cinematic.", "Expansive."],
       palette: ["#0D1B3D", "#243B73", "#F5B74F", "#FFD68A", "#FFFFE8"],
-      phoneReel: "images/btt/eh-home-scroll-390.mp4",
-      phonePoster: "images/btt/eh-home-scroll-390.webp",
-      phoneAlt: "The Endless Horizon home page scrolling on a phone"
+      reel: "images/btt/svc-eh-1440.mp4",
+      poster: "images/btt/svc-eh-1440.jpg",
+      reelAlt: "The Endless Horizon redesign on a desktop screen: the home, keynote, band and sponsorship pages scrolling in turn",
+      full: "endless-horizon.html#finished",
+      phoneReel: "images/btt/svc-eh-390.mp4",
+      phonePoster: "images/btt/svc-eh-390.jpg",
+      phoneAlt: "The Endless Horizon redesign on a phone: the home, keynote, band and sponsorship pages scrolling in turn"
     },
     /* section 05 row (parent page) */
     row: {

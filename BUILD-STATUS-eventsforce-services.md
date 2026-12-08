@@ -8,6 +8,7 @@ Branch `eventsforce-services`, draft PR. Page: `/web-design/eventsforce/`. Nothi
 - The showcase reads `site/js/btt-collection.js`: each entry's `svc` block (three words, palette, phone reel, optional poster) plus its name, font, reel, credit and link. A new event example is one new entry there, nothing else.
 - Hub, footers and "Looking for something else?": `landing-pages/build.py` (`CUSTOM` list and the new "Event websites" group). Run `python3 build.py --repo ../site` from `landing-pages/`; it also syncs the footer in `btt-build/shell/footer.html` and this page.
 - Inquiry form: separate Netlify form `eventsforce-inquiry` (honeypot, source page, estimate fields). A failed send shows an error with an email link; it never shows a fake success.
+- Showcase reels: `python3 btt-build/efsvc/make_reels.py` joins each event's page scrolls (from `site/images/elevate/` and `site/images/eh/`, never the EH FAQ) into `site/images/btt/svc-<event>-<1440|390>.mp4`.
 - Share image: `btt-build/share.py share-eventsforce.jpg`.
 
 ## Before publishing (Aja)
@@ -36,6 +37,7 @@ Branch `eventsforce-services`, draft PR. Page: `/web-design/eventsforce/`. Nothi
 | Dec 7 | Photo: aja-kasi | Aja's preference | Aja |
 
 ## Log (newest first)
+- **Dec 7, showcase reels and buttons (Aja: "show more of the sites... longer recordings or multiple merged together").** Each event row now plays a joined reel with short crossfades: Elevate Together home, keynote, agenda, panelists and sponsorship (34 s desktop, 44 s phone); Endless Horizon home, keynote, band and sponsorship (24 s, 31 s). Each row has a "See the full redesign" button to the case study's finished-site gallery (`#finished`), plus a "Read the case study" link. The sponsorship pages show a staff contact, as they already do on the case studies.
 - **Dec 7, round 3 (Aja).**
   - Hero: one stage that switches between Elevate Together and Endless Horizon every 7 seconds while it's in view, with two buttons to pick one (a click stops the auto-switch; the pause button stops it too; reduced motion shows Elevate and never switches). Trimmed copies of both hero reels (`hero-*-svc.mp4`) so neither starts or loops on a blank frame.
   - The problem: eyebrow and "Great event. Generic website?" on one line across the grid; the paragraphs start level with the top of the slider. The caption under the slider is just "Same platform. An entirely different experience."
