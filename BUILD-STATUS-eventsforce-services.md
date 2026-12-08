@@ -36,6 +36,15 @@ Branch `eventsforce-services`, draft PR. Page: `/web-design/eventsforce/`. Nothi
 | Dec 7 | Photo: aja-kasi | Aja's preference | Aja |
 
 ## Log (newest first)
+- **Dec 7, round 3 (Aja).**
+  - Hero: one stage that switches between Elevate Together and Endless Horizon every 7 seconds while it's in view, with two buttons to pick one (a click stops the auto-switch; the pause button stops it too; reduced motion shows Elevate and never switches). Trimmed copies of both hero reels (`hero-*-svc.mp4`) so neither starts or loops on a blank frame.
+  - The problem: eyebrow and "Great event. Generic website?" on one line across the grid; the paragraphs start level with the top of the slider. The caption under the slider is just "Same platform. An entirely different experience."
+  - What you get and Process: the intros sit under their headings at lede size (about 21px), in a box as wide as the heading. The fitted version read too big.
+  - Benefit 6 description: "Menus, buttons and links styled to match, so attendees always know where they are and where to go next." (Claude draft, Aja asked for one.)
+  - Pricing: the branding box sits under the Essentials card and stretches to the estimator's bottom edge (the swatch tile shows only on tablets and phones, where the box is wide). "Need a little extra?" is the last block inside the estimator.
+  - Process: the line draws, each number pops in as the line reaches it, then a light runs along the line and each number glows as it passes (every 6 s). On phones a short line draws down between the numbers. "One week" pops in last. The payment line is gone (still in the FAQ, marked to confirm); "Let's get started" is large and centered.
+  - FAQ: questions span the middle 8 columns on desktop, centered under the full-width heading.
+  - Audit at 1440, 1024, 768, 390, 320: no sideways scroll, no contrast failures, em dashes or orphans; fitted headings on the grid edges.
 - **Dec 7, round 2 (Aja's review on her phone).**
   - Hero: each event is now its own pair (desktop with its phone beside it, name underneath), Elevate Together on top and Endless Horizon below, kept apart. The price line is out of the hero (pricing section unchanged).
   - No test-site wording on this page (Aja): removed from the hero caption, the line under the slider and the showcase credit. The collection pages keep their labels.

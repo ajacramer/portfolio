@@ -167,3 +167,23 @@ document.querySelectorAll("[data-interest]").forEach(a => a.addEventListener("cl
 })();
 
 once(document.querySelectorAll(".photo"));
+
+/* hero: one stage that switches between the events (auto every 7 s while in view; a click picks one and stops it) */
+(() => {
+  const sw = document.querySelector(".ef-sw"); if(!sw) return;
+  const btns = [...sw.querySelectorAll("button")], pairs = [...document.querySelectorAll("[data-pair]")];
+  const calm = !document.documentElement.classList.contains("motion");
+  let i = 0, t = 0, auto = !calm, vis = false;
+  const show = k => {
+    i = k;
+    pairs.forEach((p, n) => { p.classList.toggle("on", n === k); const v = p.querySelector("video");
+      if(v){ if(n === k && !document.documentElement.dataset.paused && !v.dataset.user) v.play().catch(() => {}); else if(n !== k) v.pause(); } });
+    btns.forEach((b, n) => b.setAttribute("aria-pressed", n === k));
+    sw.classList.remove("auto"); void sw.offsetWidth; if(auto && vis && !document.documentElement.dataset.paused) sw.classList.add("auto");
+  };
+  const tick = () => { clearTimeout(t); if(auto && vis && !document.documentElement.dataset.paused) t = setTimeout(() => { show((i + 1) % pairs.length); tick(); }, 7000); };
+  btns.forEach((b, n) => b.addEventListener("click", () => { auto = false; clearTimeout(t); show(n); }));
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if(vis){ show(i); tick(); } else { clearTimeout(t); sw.classList.remove("auto"); } }, {threshold: .3}).observe(document.querySelector("[data-stage]"));
+  document.querySelector("[data-pp]")?.addEventListener("click", () => setTimeout(() => { if(document.documentElement.dataset.paused){ clearTimeout(t); sw.classList.remove("auto"); } else { show(i); tick(); } }));
+  show(0);
+})();
