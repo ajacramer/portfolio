@@ -137,6 +137,9 @@ document.querySelectorAll("[data-interest]").forEach(a => a.addEventListener("cl
   const rules = [
     ["name", v => v.trim() ? "" : "Please add your name."],
     ["email", (v, el) => !v.trim() ? "Please add your email so I can reply." : el.validity.typeMismatch ? "That email doesn't look quite right." : ""],
+    ["phone", v => v.trim() && v.replace(/\D/g, "").length < 7 ? "That phone number looks a little short." : ""],
+    ["organization", v => v.trim() ? "" : "Please add your organization."],
+    ["event-name", v => v.trim() ? "" : "Please add your event's name."],
     ["current-site", (v, el) => v.trim() && el.validity.typeMismatch ? "Please use a full web address, starting with https://" : ""],
     ["message", v => v.trim() ? "" : "Tell me a little about your event."]
   ];

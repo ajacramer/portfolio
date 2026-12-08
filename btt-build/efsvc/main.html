@@ -343,14 +343,17 @@
             <label><span>Email</span><input type="email" name="email" autocomplete="email" required aria-describedby="er-email"><small class="ef-err" id="er-email"></small></label>
           </div>
           <div class="f2">
-            <label><span>Organization <em>(optional)</em></span><input name="organization" autocomplete="organization"></label>
-            <label><span>Event name <em>(optional)</em></span><input name="event-name"></label>
+            <label><span>Phone <em>(optional)</em></span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="er-phone"><small class="ef-err" id="er-phone"></small></label>
+            <label><span>Organization</span><input name="organization" autocomplete="organization" required aria-describedby="er-org"><small class="ef-err" id="er-org"></small></label>
           </div>
           <div class="f2">
+            <label><span>Event name</span><input name="event-name" required aria-describedby="er-event"><small class="ef-err" id="er-event"></small></label>
             <label><span>Event date <em>(optional)</em></span><input type="date" name="event-date"></label>
-            <label><span>Event site launch date <em>(optional)</em></span><input type="date" name="launch-date"></label>
           </div>
-          <label><span>Current Eventsforce website <em>(optional)</em></span><input type="url" name="current-site" inputmode="url" placeholder="https://" aria-describedby="er-site"><small class="ef-err" id="er-site"></small></label>
+          <div class="f2">
+            <label><span>Event site launch date <em>(optional)</em></span><input type="date" name="launch-date"></label>
+            <label><span>Current Eventsforce website <em>(optional)</em></span><input type="url" name="current-site" inputmode="url" placeholder="https://" aria-describedby="er-site"><small class="ef-err" id="er-site"></small></label>
+          </div>
           <fieldset><legend>I'm interested in <em>(optional)</em></legend>
             <div class="chipset">
               <label><input type="checkbox" name="interest" value="Custom website design" checked><span>Custom website design</span></label>
